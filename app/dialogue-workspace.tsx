@@ -621,9 +621,9 @@ function NativeWorkspace(props: DialogueWorkspaceProps) {
             {snapshot.error && snapshot.selectedId && <button type="button" onClick={() => void session.refresh()}>Обновить диалог</button>}
           </div>
         )}
-        <DialogueAssistantThread key={snapshot.view} session={session} snapshot={snapshot} tool={selectedTool === "image" && generationSettings.imageKind === "carousel" ? "carousel" : selectedTool} onTool={(tool) => { if (imageUploading) return; session.setImageSource(null); setSelectedTool(tool); if (tool === "image" || tool === "carousel") changeSetting("imageKind", tool === "carousel" ? "carousel" : "single"); setSettingsExpanded(false); }} onSend={sendText} busy={actionBusy || imageUploading} onAction={(type, cardId, slideIndex) => { if (activeThreadId) void handleWidgetAction({ type, payload: { threadId: activeThreadId, cardId, slideIndex } }); }} onProfile={(messageId) => void applyProfile(messageId)} options={
+        <DialogueAssistantThread key={snapshot.view} session={session} snapshot={snapshot} tool={selectedTool === "image" && generationSettings.imageKind === "carousel" ? "carousel" : selectedTool} onTool={(tool) => { if (imageUploading) return; session.setImageSource(null); setSelectedTool(tool); if (tool === "image" || tool === "carousel") changeSetting("imageKind", tool === "carousel" ? "carousel" : "single"); setSettingsExpanded(false); }} attachment={<DialogueImageAttachment key={snapshot.view} source={imageSource} url={imageSource ? dialogueImageSourceUrl(imageSource, snapshot.thread?.data) : ""} busy={imageUploading || actionBusy || snapshot.sending} onBusy={(busy) => setUpload({ view: snapshot.view, busy })} onChange={source => { session.setImageSource(source); if (source) { setSelectedTool("image"); changeSetting("imageKind", "single"); } }} />} onSend={sendText} busy={actionBusy || imageUploading} onAction={(type, cardId, slideIndex) => { if (activeThreadId) void handleWidgetAction({ type, payload: { threadId: activeThreadId, cardId, slideIndex } }); }} onProfile={(messageId) => void applyProfile(messageId)} options={
 <div className="klio-chatkit-composer-options">
-          {selectedTool === "image" && generationSettings.imageKind !== "carousel" && <DialogueImageAttachment key={snapshot.view} source={imageSource} url={imageSource ? dialogueImageSourceUrl(imageSource, snapshot.thread?.data) : ""} busy={imageUploading} onBusy={(busy) => setUpload({ view: snapshot.view, busy })} onChange={session.setImageSource} />}
+
           <label className="klio-chatkit-brand-context">
             <input type="checkbox" role="switch" aria-label="Использовать профиль бренда" checked={useBrandContext} disabled={!props.brandId} onChange={(event) => setUseBrandContext(event.target.checked)} />
             <span>Профиль бренда</span>
@@ -734,7 +734,7 @@ function NativeWorkspace(props: DialogueWorkspaceProps) {
       {previewResult && props.visible && <DialogueResultPreview card={previewResult.card} onClose={closeResult} onImage={() => void handleWidgetAction({ type: "klio.open_image", payload: { threadId: previewResult.threadId, cardId: previewResult.card.id } })}
         actions={<DialogueResultActions card={previewResult.card} pureImage={false} busy={actionBusy} error={error} notice={notice} onAction={(type) => void handleWidgetAction({ type, payload: { threadId: previewResult.threadId, cardId: previewResult.card.id } })} />} />}
       {threadAction && props.visible && <DialogueThreadDialog key={`${threadAction.action}:${threadAction.thread.id}`} thread={threadAction.thread} action={threadAction.action} onClose={() => setThreadAction(null)} onSubmit={submitThreadAction} />}
-      {historyOpen && props.visible && <DialogueHistory brandId={props.brandId} onClose={() => setHistoryOpen(false)} onOpen={(id) => { setHistoryOpen(false); void openRecentThread(id); }} />}
+      {historyOpen && props.visible && <DialogueHistory activeThreadId={activeThreadId || undefined} brandId={props.brandId} onClose={() => setHistoryOpen(false)} onOpen={(id) => { setHistoryOpen(false); void openRecentThread(id); }} />}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { russianPlural } from "./russian-plural.mjs";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CalendarDays, X, PenLine, Sparkles } from "lucide-react";
 import "./editorial-motion.css";
@@ -32,7 +33,7 @@ export function EditorialDesk({ material, publication, count, tools, statistics,
         <span className="editorial-desk-feature-head">{material ? "Продолжить работу" : "Следующая история начинается здесь"}<ArrowUpRight size={23}/></span>
         <div><span>КЛИО / Редакционный стол</span><h2>{material?.title || "Дайте вашей идее форму."}</h2><p>{material?.body || "Создайте текст, найдите визуальный образ и подготовьте публикацию."}</p><span className="editorial-desk-feature-cta">{material ? "Открыть материал" : "Начать с идеи"}<ArrowUpRight size={18}/></span></div>
       </button>
-      <div className="editorial-desk-note"><span><Sparkles size={18}/>В фокусе</span><h3>От замысла<br/>до публикации.</h3><p>Выберите следующий шаг — всё нужное уже на столе.</p><button type="button" onClick={onCreate}>Написать текст<ArrowUpRight size={22}/></button><footer><span>{count} материалов в коллекции</span><button type="button" onClick={()=>onTool("history")} aria-label="Открыть коллекцию"><ArrowUpRight size={22}/></button></footer></div>
+      <div className="editorial-desk-note"><span><Sparkles size={18}/>В фокусе</span><h3>От замысла<br/>до публикации.</h3><p>Выберите следующий шаг — всё нужное уже на столе.</p><button type="button" onClick={onCreate}>Написать текст<ArrowUpRight size={22}/></button><footer><span>{count} {russianPlural(count, ["материал", "материала", "материалов"])} в коллекции</span><button type="button" onClick={()=>onTool("history")} aria-label="Открыть коллекцию"><ArrowUpRight size={22}/></button></footer></div>
     </div>
     <section className="editorial-desk-statistics" aria-label="Ваша статистика">
       <h3>Ваша статистика</h3>

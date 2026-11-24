@@ -4,7 +4,7 @@ import type { DialogueThread } from "./dialogue-model";
 import { DialogueModal } from "./dialogue-modal";
 import { dialogueRequest } from "./dialogue-session";
 
-export function DialogueHistory({ brandId, onOpen, onClose }: { brandId: string; onOpen: (id: string) => void; onClose: () => void }) {
+export function DialogueHistory({ brandId, activeThreadId, onOpen, onClose }: { brandId: string; activeThreadId?: string; onOpen: (id: string) => void; onClose: () => void }) {
   const [rows, setRows] = useState<DialogueThread[]>([]);
   const [next, setNext] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -28,7 +28,7 @@ export function DialogueHistory({ brandId, onOpen, onClose }: { brandId: string;
   }, [brandId]);
   useEffect(() => { live.current = true; const timer = setTimeout(() => { void load(); }, 0); return () => { live.current = false; clearTimeout(timer); }; }, [load]);
   return <DialogueModal title="История диалогов" onClose={onClose}>
-    <ul className="klio-aui-history-list">{rows.map((row) => <li key={row.id}><button type="button" onClick={() => onOpen(row.id)}>{row.title || "Новый диалог"}</button></li>)}</ul>
+    <ul className="klio-aui-history-list">{rows.map((row) => <li key={row.id}><button type="button" aria-current={row.id === activeThreadId ? "page" : undefined} onClick={() => onOpen(row.id)}>{row.title || "Новый диалог"}</button></li>)}</ul>
     {busy && <p role="status">Загружаю…</p>}
     {!busy && !rows.length && !error && <p>Пока нет диалогов</p>}
     {error && <p role="alert">{error}</p>}

@@ -270,8 +270,8 @@ test("uploading a reference attaches the stored file without triggering a paid g
     if (path !== "/api/uploads") return null;
     assert.equal(init.body.get("file").name, "reference.png"); return Response.json({ url }, { status: 201 });
   } });
-  await ui.click(ui.findButton("Создать изображение"));
-  const input = ui.document.querySelector('[aria-label="Загрузить референс"]');
+  const input = ui.document.querySelector('.composer-file-attachment [aria-label="Добавить файл"]');
+  assert.ok(input, "attachment is available before choosing an image tool");
   Object.defineProperty(input, "files", { configurable: true, value: [new File(["fixture"], "reference.png", { type: "image/png" })] });
   await React.act(async () => input.dispatchEvent(new ui.window.Event("change", { bubbles: true })));
   assert.equal(ui.calls.filter(c => c.action === "send").length, 0);

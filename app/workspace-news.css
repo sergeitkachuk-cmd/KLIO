@@ -115,3 +115,24 @@ html:root body .news-drawer-foot { padding-top:8px; }
 html:root body .news-drawer-foot { height:auto; min-height:0; margin:0; padding:8px 12px 0; line-height:1.4; }
 html:root body .news-card { gap:8px; padding:14px; }
 html:root body .news-card strong { font-size:18px; }
+
+/* Scroll within each pane, including narrow touch screens. */
+html:root body :is(.news-drawer-scroll,.workspace-news-reader) {
+  scrollbar-width:thin; scrollbar-color:#9b7b95 #eadde8;
+  -webkit-overflow-scrolling:touch; touch-action:pan-y; overscroll-behavior:contain;
+}
+html:root body :is(.news-drawer-scroll,.workspace-news-reader)::-webkit-scrollbar { width:7px; }
+html:root body :is(.news-drawer-scroll,.workspace-news-reader)::-webkit-scrollbar-track { background:#eadde8; border-radius:8px; }
+html:root body :is(.news-drawer-scroll,.workspace-news-reader)::-webkit-scrollbar-thumb { background:#9b7b95; border:2px solid #eadde8; border-radius:8px; }
+html:root body .news-reader-head { position:sticky; top:-26px; z-index:2; padding:12px 0; background:#f4e9ee; }
+@media(max-width:760px) {
+  html:root body dialog.workspace-news-layout[open] { height:100dvh; overflow:hidden; padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px)); }
+  html:root body .workspace-news-layout:has(.workspace-news-reader) .workspace-news-drawer { flex:0 0 32dvh; height:32dvh; min-height:180px; }
+  html:root body .workspace-news-layout .workspace-news-reader { flex:1 1 0; min-height:0; height:auto; max-height:none; overflow-y:auto; }
+  html:root body .workspace-news-reader .news-reader-head { top:-16px; margin-bottom:12px; padding:10px 0; }
+  html:root body .news-reader-article h2 { font-size:25px; }
+  html:root body .news-reader-body { font-size:15px; line-height:1.7; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html:root body :is(.workspace-news-drawer,.workspace-news-reader) { animation:none!important; }
+}

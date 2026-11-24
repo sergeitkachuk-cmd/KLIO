@@ -1,17 +1,21 @@
-/* Account is a shared destination from both workspace modes. Its surfaces and
-   typography follow dialogue; the banner uses the common module tokens. */
+/* Shared account surfaces follow the warm workspace palette in both themes. */
 .account-page {
-  --account-bg: #081b30;
-  --account-panel: #102c49;
-  --account-hover: #193954;
-  --account-text: #edf3fa;
-  --account-muted: #a9bdd1;
-  --account-line: #2a435c;
-  --account-accent: #cbdbec;
-  --account-on-accent: #17283a;
+  --account-bg: #191519;
+  --account-panel: #272127;
+  --account-hover: #352c34;
+  --account-text: #fff3ed;
+  --account-muted: #c4afb8;
+  --account-line: #51424c;
+  --account-accent: #ffcc83;
+  --account-on-accent: #30252e;
   --account-warning: #fbbf24;
   --account-danger: #ffafb7;
   --account-success: #b3e6bd;
+  --module-banner-border: var(--account-line);
+  --module-banner-title: var(--account-text);
+  --module-banner-kicker: var(--account-muted);
+  --module-banner-background: var(--account-panel);
+  --module-banner-shadow: none;
   width: 100%;
   min-height: 100dvh;
   background: var(--account-bg);
@@ -21,12 +25,12 @@
 
 [data-theme="light"] .account-page {
   --account-bg: #fff;
-  --account-panel: #f1f5f9;
-  --account-hover: #e8eef5;
-  --account-text: #17283a;
-  --account-muted: #596d82;
-  --account-line: #d9e2ec;
-  --account-accent: #254263;
+  --account-panel: #f5efeb;
+  --account-hover: #ebe0e4;
+  --account-text: #30252e;
+  --account-muted: #76646e;
+  --account-line: #ded0d6;
+  --account-accent: #774c61;
   --account-on-accent: #fff;
   --account-warning: #945009;
   --account-danger: #b42332;

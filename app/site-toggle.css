@@ -23,9 +23,9 @@ html:root body .site-toggle>.site-toggle-track::after {
   border:0; border-radius:50%; background:#fff!important; box-shadow:0 1px 2px #0002;
   transform:translateX(0); transition:transform .14s ease;
 }
-html:root body .site-toggle>input:checked+.site-toggle-track { background:var(--pro-accent,#ffb1c0)!important; border-color:transparent!important; }
+html:root body .site-toggle>input:checked+.site-toggle-track { background:var(--choice-hover,#ffcc83)!important; border-color:transparent!important; }
 html:root body .site-toggle>input:checked+.site-toggle-track::after { transform:translateX(18px); }
-html:root body .site-toggle>input:focus-visible+.site-toggle-track { outline:2px solid var(--pro-accent,#ffb1c0); outline-offset:3px; }
+html:root body .site-toggle>input:focus-visible+.site-toggle-track { outline:2px solid var(--choice-hover,#ffcc83); outline-offset:3px; }
 html:root body .site-toggle:has(input:disabled) { opacity:.45; }
 html:root body .site-toggle>input:disabled { cursor:not-allowed; }
 html:root[data-theme=light] body .site-toggle>.site-toggle-track { background:#c6bec4!important; border-color:#403b3d26!important; }

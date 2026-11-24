@@ -69,7 +69,7 @@ export default function ImageMaskEditor({ src, onMaskChange }: Props) {
     const content = containedImageRect(rect, paint.canvas.width, paint.canvas.height);
     if (!content) return;
     const width = brushWidthInImagePixels(brushSize, content.scale);
-    for (const [context, color] of [[paint, "rgba(77, 194, 255, .45)"] as const, [mask, "rgba(0, 0, 0, 1)"] as const]) {
+    for (const [context, color] of [[paint, "rgba(255, 204, 131, .45)"] as const, [mask, "rgba(0, 0, 0, 1)"] as const]) {
       context.save();
       if (context === mask) context.globalCompositeOperation = "destination-out";
       context.strokeStyle = color;
@@ -123,7 +123,7 @@ export default function ImageMaskEditor({ src, onMaskChange }: Props) {
   return <div className="image-mask-editor">
     <div className="image-mask-editor-tools">
       <span>Закрасьте объект целиком и немного вокруг: новый появится в этой области</span>
-      <label>Размер <input type="range" min="3" max="24" value={brushSize} onChange={event => setBrushSize(Number(event.target.value))}/></label>
+      <label>Размер <input type="range" aria-label="Размер кисти" min="3" max="24" value={brushSize} onChange={event => setBrushSize(Number(event.target.value))}/></label>
       <button type="button" className="button ghost" onClick={clear} disabled={!hasStroke}>Сбросить область</button>
     </div>
     <div className="image-mask-editor-canvas">

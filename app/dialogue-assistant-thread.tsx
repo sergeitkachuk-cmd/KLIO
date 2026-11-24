@@ -27,7 +27,7 @@ const TOOLS = [
 function Markdown() { return <MarkdownTextPrimitive className="klio-aui-markdown" smooth={false} />; }
 const convertMessage = (message: ThreadMessageLike) => message;
 
-export function DialogueAssistantThread({ session, snapshot, tool, onTool, onSend, onAction, onProfile, busy, options }: {
+export function DialogueAssistantThread({ session, snapshot, tool, onTool, onSend, onAction, onProfile, busy, options, attachment }: {
   session: DialogueSession;
   snapshot: ReturnType<DialogueSession["getSnapshot"]>;
   tool: string | null;
@@ -37,6 +37,7 @@ export function DialogueAssistantThread({ session, snapshot, tool, onTool, onSen
   onProfile: (messageId: string) => void;
   busy: boolean;
   options: ReactNode;
+  attachment?: ReactNode;
 }) {
   const { thread, loading, sending, draft } = snapshot;
   const running = sending || thread?.status === "processing";
@@ -216,6 +217,7 @@ export function DialogueAssistantThread({ session, snapshot, tool, onTool, onSen
             </button>)}
           </div>}
           <div ref={composerPanel} className="klio-glass-input-panel">
+          {attachment}
           <ComposerPrimitive.Root className="klio-aui-composer" onSubmitCapture={() => {
             if (empty && composerPanel.current) previousPosition.current = { empty: true, top: composerPanel.current.getBoundingClientRect().top };
           }} onSubmit={(event) => {

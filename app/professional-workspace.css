@@ -80,7 +80,7 @@ html:root body main.workspace-shell.is-professional .workspace-brand-pill-info {
 html:root body main.workspace-shell.is-professional .workspace-brand-pill-switch { display:flex; align-items:center; justify-content:center; min-width:48px; min-height:32px; padding:0; }
 html:root body main.workspace-shell.is-professional .workspace-brand-pill-switch>span { width:44px; height:26px; background:var(--pro-selected); border:0; transition:background-color .14s ease; }
 html:root body main.workspace-shell.is-professional .workspace-brand-pill-switch>span::after { width:20px; height:20px; top:3px; left:3px; box-shadow:none; transition:transform .14s ease; }
-html:root body main.workspace-shell.is-professional .workspace-brand-pill-switch input:checked+span { background:var(--pro-accent); }
+html:root body main.workspace-shell.is-professional .workspace-brand-pill-switch input:checked+span { background:var(--pro-action); }
 html:root body main.workspace-shell.is-professional .workspace-brand-pill-switch input:checked+span::after { transform:translateX(18px); }
 :root body .workspace-shell.is-professional .workspace-module-banner { display:block; min-height:0; padding:14px 0 24px; margin-bottom:24px; border:0; border-bottom:1px solid var(--pro-line); border-radius:0; background:none!important; box-shadow:none; }
 :root body .workspace-shell.is-professional .workspace-module-banner :is(h2,h3) { display:flex; align-items:center; flex-wrap:wrap; color:var(--pro-text)!important; font-size:clamp(28px,3vw,40px); font-weight:500; letter-spacing:-.045em; line-height:1.25; }
@@ -107,7 +107,7 @@ html:root body main.workspace-shell.is-professional .workspace-brand-pill-switch
 :root body .workspace-shell.is-professional .button.primary :is(span,b,svg) { color:inherit; }
 :root body .workspace-shell.is-professional button:disabled { opacity:.5; }
 :root body .workspace-shell.is-professional :is(button.active,button.is-selected,button[aria-pressed=true],button[aria-checked=true],button[aria-selected=true]) { background:var(--pro-selected)!important; color:var(--pro-text)!important; border-color:transparent!important; }
-:root body .workspace-shell.is-professional :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select,.module-select-trigger) { min-width:0; font-family:inherit; font-size:15px; line-height:1.6; border:1px solid var(--pro-line)!important; border-radius:15px; padding:12px 15px; background:var(--pro-field)!important; color:var(--pro-text)!important; box-shadow:none!important; }
+:root body .workspace-shell.is-professional :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),textarea,select,.module-select-trigger) { min-width:0; font-family:inherit; font-size:15px; line-height:1.6; border:1px solid var(--pro-line)!important; border-radius:15px; padding:12px 15px; background:var(--pro-field)!important; color:var(--pro-text)!important; box-shadow:none!important; }
 :root body .workspace-shell.is-professional :is(input,textarea)::placeholder { color:var(--pro-muted); opacity:.8; }
 :root body .workspace-shell.is-professional :is(input,textarea,button,select,a):focus-visible { outline:2px solid var(--pro-accent)!important; outline-offset:3px; }
 :root body .workspace-shell.is-professional :is(input[type=checkbox],input[type=radio]) { accent-color:var(--pro-accent); }

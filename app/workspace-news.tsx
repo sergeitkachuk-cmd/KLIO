@@ -45,7 +45,7 @@ export function WorkspaceNews({ items, onClose }: { items: NewsItem[]; onClose: 
       ? rect.top - bounds.top - inset
       : rect.bottom > bounds.bottom - inset ? rect.bottom - bounds.bottom + inset : 0;
     if (delta) list.scrollTo({ top: list.scrollTop + delta, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-  }, [selected]);
+  }, [selectedId]);
   const backdropDown = useRef<EventTarget | null>(null);
   return createPortal(<dialog ref={drawer} className="workspace-news-layout" aria-label="Журнал новостей"
     onCancel={event => { event.preventDefault(); if (selected) setSelectedId(null); else onClose(); }}

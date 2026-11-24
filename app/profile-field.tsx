@@ -1,7 +1,8 @@
 "use client";
 
+import { HelpTip } from "./help-tip";
 import { Pencil, Check, ArrowUpRight, Quote, MapPin, Sparkles, ShieldCheck, Users, Package, Fingerprint } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 export function ProfileField({ id, label, help, wide, value, children }: {
   id: string;
@@ -11,7 +12,6 @@ export function ProfileField({ id, label, help, wide, value, children }: {
   value?: string;
   children: ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(false);
   const listStyle = ["brand-advantages", "brand-products", "brand-services", "brand-proof", "brand-restrictions", "brand-prohibited"].includes(id);
   const entries = (value || "").split(/\n+|;\s*/).map(text => text.trim()).filter(Boolean);
@@ -23,52 +23,11 @@ export function ProfileField({ id, label, help, wide, value, children }: {
       window.dispatchEvent(new Event("resize"));
     }
   }, [editing, id]);
-  const pointerType = useRef("mouse");
-  const header = useRef<HTMLDivElement>(null);
-  const helpId = `${id}-help`;
-
-  useEffect(() => {
-    if (!open) return;
-    const close = () => setOpen(false);
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") close(); };
-    const onPointer = (event: PointerEvent) => {
-      if (!header.current?.contains(event.target as Node)) close();
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onPointer);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onPointer);
-    };
-  }, [open]);
-
   return <div data-brand-motion data-field={id} className={`brand-profile-field${wide ? " wide" : ""}${editing ? " is-editing" : ""}${value !== undefined ? " has-editorial-preview" : ""}`}>
-    <div className="profile-field-heading" ref={header}
-      onPointerOut={(event) => {
-        if (event.pointerType !== "mouse") return;
-        const next = event.relatedTarget;
-        if (!(next instanceof Element) || !event.currentTarget.contains(next) ||
-          !next.closest(".profile-help-trigger, .profile-field-help")) setOpen(false);
-      }}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) {
-          setOpen(false);
-        }
-      }}>
+    <div className="profile-field-heading">
       {value !== undefined && <Mark className="brand-field-symbol" size={16} aria-hidden="true"/>}
       <label htmlFor={id}>{label}</label>
-      <button type="button" className="profile-help-trigger"
-        aria-label={`Подсказка: ${label}`} aria-expanded={open} aria-controls={helpId}
-        onPointerEnter={(event) => { if (event.pointerType === "mouse") setOpen(true); }}
-        onPointerDown={(event) => { pointerType.current = event.pointerType; }}
-        onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) setOpen(true); }}
-        onClick={(event) => {
-          if (event.detail > 0 && pointerType.current === "mouse") setOpen(true);
-          else setOpen((current) => !current);
-        }}>
-        <span aria-hidden="true">?</span>
-      </button>
-      <div id={helpId} className="profile-field-help" hidden={!open}>{help}</div>
+      <HelpTip id={`${id}-help`} label={label} text={help}/>
     </div>
     {value !== undefined ? <>
       <button className="brand-field-edit" type="button" aria-label={editing ? `Готово: ${label}` : `Редактировать: ${label}`} onClick={() => setEditing(current => !current)}>{editing ? <Check size={14}/> : <Pencil size={13}/>}</button>

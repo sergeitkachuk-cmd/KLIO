@@ -32,8 +32,8 @@ export function DialogueImageAttachment({ source, url, busy, onChange, onBusy, l
   }
   const uploading = Boolean(local && !local.uploadUrl && busy);
   const displayUrl = local && (uploading || local.uploadUrl === url) ? local.blobUrl : url;
-  return <div className="klio-aui-attachment">
-    <input ref={input} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Загрузить референс" onChange={async (event) => {
+  return <div className="klio-aui-attachment composer-file-attachment">
+    <input ref={input} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Добавить файл" onChange={async (event) => {
       const file = event.target.files?.[0]; event.target.value = "";
       if (!file) return;
       setError("");
@@ -70,8 +70,8 @@ export function DialogueImageAttachment({ source, url, busy, onChange, onBusy, l
         ]} onChange={(purpose) => onChange({ ...source, purpose: purpose as DialogueImageSource["purpose"] })} />
       </div>}
       <button type="button" aria-label="Убрать исходное изображение" disabled={busy} onClick={() => { replaceLocal(null); onChange(null); }}><X size={16} /></button>
-    </div> : <button type="button" className="klio-aui-attach-trigger" disabled={busy} onClick={() => input.current?.click()}><ImagePlus size={16} />Референс</button>}
-    {busy && <small role="status">Загружаю изображение…</small>}
+    </div> : <button type="button" className="klio-aui-attach-trigger" disabled={busy} title="PNG, JPEG или WEBP до 15 МБ" onClick={() => input.current?.click()}><ImagePlus size={16} />Добавить файл</button>}
+    {uploading && <small role="status">Загружаю изображение…</small>}
     {error && <small role="alert">{error}</small>}
   </div>;
 }

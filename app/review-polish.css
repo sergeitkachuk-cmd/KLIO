@@ -1,0 +1,145 @@
+/* Corrections from the November interface review. Keep these scoped to the
+   affected controls; editorial artwork keeps its own palette. */
+html:root { --ui-surface:#292229; --ui-field:#322a32; --ui-line:#715d6a66; --ui-text:#fff3ed; --ui-muted:#c4afb8; --ui-accent:#ffcc83; }
+html:root[data-theme=light] { --ui-surface:#fffaf6; --ui-field:#f3ece8; --ui-line:#7c657346; --ui-text:#392d36; --ui-muted:#76646e; --ui-accent:#ad7040; }
+html:root body .klio-help-surface {
+  position:fixed; inset:auto; z-index:5000; box-sizing:border-box; margin:0;
+  padding:16px 18px; overflow:auto; overscroll-behavior:contain;
+  border:1px solid var(--ui-line); border-radius:16px; background:var(--ui-surface); color:var(--ui-text);
+  box-shadow:0 10px 32px #100b1829; font:400 14px/1.65 var(--font-sans),sans-serif;
+  letter-spacing:0; text-align:left; text-transform:none; white-space:normal; overflow-wrap:anywhere;
+}
+html:root body .klio-help-surface a { color:var(--ui-accent); text-decoration:underline; }
+html:root body main.workspace-shell :is(.help-tip-trigger,.profile-help-trigger,.brand-field-edit) {
+  display:inline-flex!important; align-items:center; justify-content:center; flex-shrink:0;
+  background:color-mix(in srgb,currentColor 10%,transparent)!important; color:inherit!important;
+  border:1px solid color-mix(in srgb,currentColor 14%,transparent)!important; box-shadow:none!important;
+}
+html:root body main.workspace-shell :is(.help-tip-trigger,.brand-field-edit):focus-visible { outline:2px solid var(--ui-accent); outline-offset:3px; }
+html:root body main.workspace-shell .workspace-module-banner :is(h2,h3) { display:block!important; }
+html:root body main.workspace-shell .workspace-module-banner .klio-mark-dot {
+  display:inline-block!important; position:static!important; vertical-align:baseline!important;
+  width:.14em!important; height:.14em!important; margin:0 .08em 0 .06em!important;
+  border-radius:50%; transform:none!important; font-size:inherit; line-height:0;
+  color:transparent!important; background:var(--ui-accent)!important; overflow:hidden;
+}
+html:root body main.workspace-shell .workspace-module-banner :is(h2,h3)>.help-tip { display:inline-flex; vertical-align:middle; margin-left:12px; }
+/* A fixed decorative gradient no longer stretches with the competitors' table. */
+html:root body main.workspace-shell.is-professional {
+  background:radial-gradient(ellipse 90% 900px at 0 650px,#8c2d4299,transparent 75%),linear-gradient(150deg,#20171e,#302029 65%,#21181f)!important;
+  background-size:100% 100%;
+}
+html:root[data-theme=light] body main.workspace-shell.is-professional { background:linear-gradient(150deg,#fffaf6,#f1eaed)!important; }
+html:root body main.workspace-shell #competitors table :is(button,label) { border-radius:12px!important; }
+html:root body main.workspace-shell #competitors table :is(th,td) { padding:14px!important; }
+/* Inputs retain a calm border, with one clear keyboard focus state. */
+html:root body main.workspace-shell :is(.brief-panel,.adaptation-input-card,.competitor-input-card,.semantic-search-card,.text-desk-settings,.image-generator-form) :is(input:not([type=checkbox]):not([type=range]):not([type=file]),textarea) {
+  background:var(--ui-field)!important; border:1px solid var(--ui-line)!important; color:var(--ui-text)!important; box-shadow:none!important;
+}
+html:root body main.workspace-shell :is(.brief-panel,.adaptation-input-card,.competitor-input-card,.semantic-search-card,.text-desk-settings,.image-generator-form) :is(input,textarea):focus {
+  border-color:var(--ui-accent)!important; outline:none!important; box-shadow:none!important;
+}
+html:root body main.workspace-shell :is(input,textarea)[aria-invalid=true],
+html:root body main.workspace-shell :is(input,textarea)[aria-invalid=true]:is(:focus,:focus-visible) { border-color:#d87979!important; }
+html:root body main.workspace-shell #brand-profile.brand-bento [data-field=brand-website] { grid-column:1/-1!important; grid-row:1!important; order:-1; }
+html:root body main.workspace-shell #brand-profile.brand-bento .brand-website-row>input#brand-website {
+  min-width:0; min-height:48px; padding:12px 14px!important; border:1px solid var(--profile-rule,var(--ui-line))!important;
+  border-radius:12px!important; background:color-mix(in srgb,currentColor 5%,transparent)!important;
+}
+html:root body main.workspace-shell #brand-profile.brand-bento .brand-website-row>input#brand-website:focus-visible { outline:2px solid currentColor!important; outline-offset:3px!important; }
+html:root body main.workspace-shell #brand-profile.brand-bento .brand-website-row { gap:12px; }
+html:root body main.workspace-shell :is(.adaptation-goals,.archive-transform-tools) button>span { display:flex; flex-direction:column; align-items:flex-start; gap:6px; min-width:0; }
+html:root body main.workspace-shell :is(.adaptation-goals,.archive-transform-tools) .editor-mode-description { display:block!important; color:inherit!important; font-size:13px; font-weight:400; line-height:1.55; white-space:normal; opacity:.85; }
+html:root body main.workspace-shell :is(.adaptation-goals,.archive-transform-tools) article { align-items:start; }
+html:root body main.workspace-shell :is(.adaptation-goals,.archive-transform-tools) button { height:auto!important; align-items:start; white-space:normal; }
+/* Photo-editing tools never tint the user's actual photo. */
+html:root body main.workspace-shell :is(.image-mask-editor,.image-generator-source-preview,.image-generator-reference-preview) {
+  border-color:var(--ui-line)!important; background:var(--ui-surface)!important; color:var(--ui-text)!important;
+}
+html:root body main.workspace-shell :is(.image-mask-editor-canvas,.image-before-after-stage) { background:var(--ui-field)!important; }
+html:root body main.workspace-shell :is(.image-mask-editor-tools,.image-mask-editor>small,.image-before-after-control) { color:var(--ui-muted)!important; }
+html:root body main.workspace-shell .image-before-after-divider::after { background:var(--ui-accent)!important; color:#302012!important; border-color:#fff4df!important; }
+html:root body main.workspace-shell .image-before-after-open { color:var(--ui-accent)!important; }
+html:root body main.workspace-shell .image-before-after-label { background:#30252ee6; }
+html:root body input[type=range] {
+  appearance:none!important; -webkit-appearance:none!important; padding:0!important; min-height:32px!important; height:32px!important;
+  border:0!important; border-radius:0!important; background:transparent!important; box-shadow:none!important;
+  accent-color:var(--ui-accent); cursor:ew-resize; touch-action:pan-y;
+}
+html:root body input[type=range]::-webkit-slider-runnable-track { height:4px; border-radius:8px; background:var(--ui-line); }
+html:root body input[type=range]::-moz-range-track { height:4px; border-radius:8px; background:var(--ui-line); }
+html:root body input[type=range]::-moz-range-progress { height:4px; border-radius:8px; background:var(--ui-accent); }
+html:root body input[type=range]::-webkit-slider-thumb { appearance:none; width:20px; height:20px; margin-top:-8px; border:2px solid var(--ui-surface); border-radius:50%; background:var(--ui-accent); box-shadow:0 1px 5px #0003; }
+html:root body input[type=range]::-moz-range-thumb { width:16px; height:16px; border:2px solid var(--ui-surface); border-radius:50%; background:var(--ui-accent); }
+html:root body input[type=range]:focus-visible { outline:2px solid var(--ui-accent)!important; outline-offset:4px; }
+html:root body input[type=range]:active { filter:brightness(1.12); }
+/* Collections show the whole image; titles for image-only items are neutral. */
+html:root body .material-bento-tile.is-image-only>img { object-fit:contain!important; opacity:1!important; }
+html:root body .material-bento-tile.is-image-only { background:var(--ui-surface)!important; }
+html:root body .material-bento-tile.is-image-only::after { display:none!important; }
+html:root body .material-bento-tile.is-image-only :is(strong,.material-bento-tile-excerpt) { display:none; }
+html:root body .material-bento-tile.is-image-only :is(.material-bento-tile-meta,.material-bento-tile-bottom) { position:relative; padding:8px; width:100%; border-radius:10px; background:var(--ui-surface); color:var(--ui-text)!important; }
+html:root body .image-lightbox-image { object-fit:contain!important; max-width:calc(100vw - 32px); max-height:calc(100dvh - 84px); width:auto; height:auto; }
+html:root body .image-lightbox-overlay { background:#171219ed; }
+html:root body .image-lightbox-overlay.image-lightbox-with-actions .image-lightbox-image { max-height:calc(100dvh - 220px); }
+html:root body .klio-aui-history-list { display:flex; flex-direction:column; gap:10px; margin:0; padding:0; list-style:none; }
+html:root body .klio-aui-history-list>li { padding:0; border:0; }
+html:root body .klio-aui-history-list>li>button { display:block; width:100%; min-height:44px; padding:12px 16px; border:1px solid var(--ui-line); border-radius:14px!important; background:var(--ui-field)!important; color:var(--ui-text)!important; text-align:left; overflow-wrap:anywhere; }
+html:root body .klio-aui-history-list>li>button:is(:hover,:focus-visible,[aria-current=page]) { background:var(--ui-accent)!important; color:#302012!important; }
+html:root body .klio-chatkit-recent ul { gap:8px!important; }
+html:root body .composer-file-attachment { padding:10px 14px 0; }
+html:root body .composer-file-attachment .klio-aui-attach-trigger { display:inline-flex; align-items:center; gap:8px; padding:8px 12px; min-height:40px; border:1px solid var(--ui-line); border-radius:12px; color:var(--ui-text); background:var(--ui-field); font:inherit; font-size:13px; }
+html:root body .composer-file-attachment>small { display:block; padding:6px 0; font-size:12px; color:var(--ui-muted); }
+html:root body .composer-file-attachment .klio-aui-attachment-preview { max-width:100%; }
+html:root body .canvas-sample-type { min-width:0; max-width:100%; }
+html:root body .canvas-sample-type b { display:block; max-width:100%; font-size:clamp(22px,3vw,34px)!important; overflow-wrap:anywhere; line-height:1.1; }
+html:root body .cinematic-home .kl-example-caption>a { display:inline-flex; gap:14px; align-items:center; min-height:44px; padding:10px 18px; border:1px solid #98788955; border-radius:999px; font-weight:600; text-decoration:none; transition:background .2s,color .2s; }
+html:root body .cinematic-home .kl-example-caption>a:is(:hover,:focus-visible) { color:#fff4ee; background:#754e65; outline:2px solid #754e65; outline-offset:3px; }
+/* Empty stage space must not intercept controls still visible underneath. */
+html:root body .cinematic-home .kl-scene-stage { pointer-events:none; }
+html:root body .cinematic-home .kl-scene-panel { pointer-events:auto; }
+html:root body .cinematic-home .kl-features { padding-bottom:calc(80px + var(--cookie-consent-space,0px)); }
+@media(max-width:600px) {
+  html:root body main.workspace-shell #brand-profile.brand-bento .brand-website-row { display:flex; flex-direction:column; align-items:stretch; }
+  html:root body main.workspace-shell #brand-profile.brand-bento .brand-website-row>button { white-space:normal; }
+  html:root body main.workspace-shell .workspace-sidebar nav { background:var(--ui-surface)!important; backdrop-filter:none!important; bottom:calc(12px + env(safe-area-inset-bottom,0px)); }
+  html:root body main.workspace-shell .workspace-content { padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important; }
+}
+@media(max-height:550px) {
+  html:root body .cookie-consent { padding:10px 12px; gap:8px; max-height:calc(100dvh - 24px); overflow:auto; }
+  html:root body .cookie-consent-copy strong { margin:0 0 2px; font-size:13px; }
+  html:root body .cookie-consent-copy p { font-size:11px; line-height:1.4; }
+  html:root body .cookie-consent-actions { gap:6px; }
+  html:root body .cookie-consent-actions button { min-height:36px; padding:6px 10px; font-size:11px; }
+}
+
+html:root body main.workspace-shell #competitors .competitor-table th>button { padding:10px 12px!important; border-radius:12px!important; }
+html:root body main.workspace-shell #competitors .competitor-table .coverage { padding:8px!important; min-height:34px!important; border-radius:10px!important; }
+html:root body main.workspace-shell .image-before-after-stage:focus-visible { outline:2px solid var(--ui-accent); }
+html:root body main.workspace-shell .image-generator-module :is(.image-generator-reference,.image-generator-reference-preview,.image-generator-source-count) { border-color:var(--ui-line); color:var(--ui-muted); }
+html:root body main.workspace-shell #brand-profile.brand-bento .brand-website-row>input#brand-website { border-color:#b7aba0!important; }
+@media(max-width:1100px) {
+ html:root body main.workspace-shell #brand-profile.brand-bento [data-field=brand-website] { grid-column:1/-1!important; }
+}
+
+html:root body main.workspace-shell .image-generator-module :is(.image-generator-reference-selected,.image-generator-additional-reference) { background:var(--ui-surface)!important; border-color:var(--ui-line)!important; color:var(--ui-text)!important; }
+html:root body main.workspace-shell .image-generator-module .image-generator-source-count { color:var(--ui-muted)!important; }
+html:root body main.workspace-shell .studio.has-result .result-panel { animation:none; opacity:1; transform:none; }
+
+@media(max-width:900px) {
+ html:root body main.workspace-shell.is-professional .workspace-sidebar>nav.workspace-module-navigation {
+   position:fixed!important; top:auto!important; left:16px!important; right:16px!important;
+   bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;
+   display:flex!important; flex-direction:row!important; flex-wrap:nowrap!important;
+   width:calc(100% - 32px)!important; min-height:52px; max-height:62px; padding:5px;
+   background:var(--ui-surface)!important; backdrop-filter:none!important; z-index:80;
+   border:1px solid var(--ui-line)!important; border-radius:26px; overflow-x:auto!important;
+ }
+ html:root body main.workspace-shell.is-professional .workspace-content { padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important; }
+}
+@media(max-width:600px) {
+ html:root body main.workspace-shell #brand-profile.brand-bento .brand-website-row>input#brand-website { flex:0 0 auto!important; height:48px!important; width:100%!important; }
+}
+html:root body .cinematic-home .kl-scene-stage .kl-orbit-track { pointer-events:none; }
+/* The orbit's full-height wrapper is also transparent above its content. */
+html:root body .cinematic-home .kl-scene-panel:has(>.kl-orbit-track) { pointer-events:none; }

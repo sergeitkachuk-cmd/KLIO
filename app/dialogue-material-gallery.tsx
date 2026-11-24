@@ -7,7 +7,7 @@ import { DialogueModal } from "./dialogue-modal";
 import "./dialogue-material-bento.css";
 import "./editorial-motion.css";
 
-type MaterialCover = { id: string; title: string; label: string; date: string; body: string; imageUrl?: string };
+type MaterialCover = { id: string; title: string; label: string; date: string; body: string; imageUrl?: string; imageOnly?: boolean };
 
 /** Each tile owns one material; opening it never changes another tile. */
 export function DialogueMaterialGallery({ enabled, items, children, className }: {
@@ -99,7 +99,7 @@ export function DialogueMaterialGallery({ enabled, items, children, className }:
       onPointerCancel={()=>{touch.current=null;travelTo(Math.round(target.current));}}>
       {filtered.map((item,index) => <button type="button" key={item.id} data-material-id={item.id}
         style={view==="stack"?{"--ribbon-offset":index-position,"--ribbon-blur":`${Math.max(0,Math.abs(index-position)-.65)*2.2}px`,"--ribbon-tone":index%3,"--ribbon-x":`${Math.sin((index-position)*.72)*70}px`,"--ribbon-angle":`${Math.sin((index-position)*.72)*-13}deg`,"--ribbon-scale":Math.max(.72,1-Math.abs(index-position)*.065),zIndex:50-Math.round(Math.abs(index-position)*10),opacity:Math.max(0,Math.min(1,3.5-Math.abs(index-position)))} as CSSProperties:undefined} tabIndex={view==="stack"&&index!==active?-1:0} inert={view==="stack"&&Math.abs(index-active)>3} data-stack-active={view==="stack"&&index===active}
-        className={`material-bento-tile tile-${index === 0 ? "feature" : index === 1 ? "preview" : "compact"}${item.imageUrl ? " has-image" : ""}`}
+        className={`material-bento-tile tile-${index === 0 ? "feature" : index === 1 ? "preview" : "compact"}${item.imageUrl ? " has-image" : ""}${item.imageOnly ? " is-image-only" : ""}`}
         aria-label={`Открыть материал: ${item.title}`} aria-haspopup="dialog" onClick={event => {if(suppressClick.current){suppressClick.current=false;return;}if(view==="stack"&&index!==active){travelTo(index);return;}sourceRect.current=event.currentTarget.getBoundingClientRect();setOpenedId(item.id);}}>
         {item.imageUrl && <Image src={item.imageUrl} alt="" fill sizes="(max-width: 700px) 90vw, 45vw" unoptimized/>}
         <span className="material-bento-tile-meta"><span>{item.label}</span><span>{item.date}</span></span>
@@ -110,7 +110,7 @@ export function DialogueMaterialGallery({ enabled, items, children, className }:
     </div> : <div className="material-bento-empty"><Search size={25}/><h3>Ничего не найдено</h3><p>Попробуйте другое слово или название материала.</p><button type="button" onClick={() => setQuery("")}>Показать всю коллекцию</button></div>}
     {view==="stack"&&filtered.length>0&&<div className="editorial-stack-controls"><button type="button" aria-label="Предыдущий материал" disabled={active===0} onClick={()=>move(-1)}><ChevronLeft size={20}/></button><span aria-live="polite">{active+1} / {filtered.length}<small>Листайте колесом или свайпом</small></span><button type="button" aria-label="Следующий материал" disabled={active===filtered.length-1} onClick={()=>move(1)}><ChevronRight size={20}/></button></div>}
     {opened && <DialogueModal title={opened.title} onClose={() => setOpenedId(null)}>
-      <div className="material-bento-detail workspace-history-list" onClickCapture={event => {
+      <div className="material-bento-detail workspace-history-list" onClick={event => {
         // Hand over focus when an existing action opens an editor or another view.
         const target = event.target;
         if (target instanceof Element && target.closest('footer button:not(.material-delete):not(.material-archive):not(.material-export), .image-generator-result-trigger, .material-plan-send')) setOpenedId(null);

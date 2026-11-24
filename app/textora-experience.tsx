@@ -2834,6 +2834,15 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
   // The generator's target is the ready-to-publish text, not merely the
   // body: Telegram and other channels receive the headline and hook too.
   const characters = useMemo(() => [title, subtitle, body].filter(Boolean).join("\n\n").trim().length, [body, subtitle, title]);
+  useEffect(() => {
+    if (!resultRevealTick || !resultPanelRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const animation = resultPanelRef.current.animate([
+      { opacity: 0, transform: "translateX(24px)" },
+      { opacity: 1, transform: "translateX(0)" },
+    ], { duration: 580, easing: "cubic-bezier(.16,1,.3,1)" });
+    return () => animation.cancel();
+  }, [resultRevealTick]);
+
   const hasGeneratedResult = Boolean(title.trim() || body.trim() || generationMode === "ai" || generationMode === "demo");
   const generatedResultDirty = Boolean(generatedArchiveId && generatedResultSnapshot && (
     title !== generatedResultSnapshot.title || body !== generatedResultSnapshot.body ||
@@ -3701,7 +3710,10 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
   // used to finish with the new text sitting below the fold, unseen.
   useEffect(() => {
     if (resultRevealTick === 0) return;
-    resultPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const panel = resultPanelRef.current;
+    if (panel && panel.getBoundingClientRect().top >= window.innerHeight) {
+      panel.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+    }
   }, [resultRevealTick]);
 
   useEffect(() => {
@@ -6837,7 +6849,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
             <small>{workspaceBrands.length} из {workspaceAccount.brandLimit} брендов · данные раздельны</small>
             {brandCreatorOpen && <BrandCreateDialog onClose={() => setBrandCreatorOpen(false)}><div className="brand-create-form"><WorkspaceInput id="new-workspace-brand" value={newBrandName} onChange={(event) => setNewBrandName(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") void createWorkspaceBrand(); }} placeholder="Название бренда" autoFocus autoComplete="off"/><button type="button" onClick={() => void createWorkspaceBrand()} disabled={brandSwitchBusy || !newBrandName.trim()}>{brandSwitchBusy ? "Создаю…" : "Создать"}</button></div></BrandCreateDialog>}
           </div>
-          <nav aria-label="Рабочие модули">
+          <nav aria-label="Рабочие модули" className="workspace-module-navigation">
             <a href="#start" aria-label="Начните здесь" className={activeModule === "start" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("start"); }}><i><Icon name="home"/></i><span><b>{workspaceMode === "dialogue" ? "Диалоги" : "Начните здесь"}</b></span></a>
             <a href="#brand-profile" aria-label="Профиль бренда" className={activeModule === "brand" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("brand"); }}><i><Icon name="building"/></i><span><b>Профиль бренда</b></span></a>
             <a href="#history" aria-label="Материалы" className={activeModule === "history" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("history"); }}><i><Icon name="folder"/></i><span><b>Материалы</b></span></a>
@@ -6886,7 +6898,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
               </div>
               <ModuleSelect label="Период" value={materialsDateRange} options={MATERIALS_DATE_RANGE_OPTIONS} onChange={(value) => setMaterialsDateRange(value as MaterialsDateRange)}/>
             </div>}
-            {visibleMaterials.length ? <DialogueMaterialGallery enabled={true} className={`workspace-history-list ${materialsFilter === "content_plan" ? "is-content-plan-filter" : ""}`} items={visibleMaterials.map(({ kind, item }) => ({ id: `${kind}:${item.id}`, title: item.title, label: kind === "article" ? materialFormatLabel(item) : item.type === "content_plan" ? "Контент-план" : item.type === "semantics" ? "Семантика" : "Исследование", date: archiveDate(item.createdAt), body: kind === "article" ? item.body : item.status, imageUrl: kind === "article" ? item.imageUrl : undefined }))}>{visibleMaterials.map(({ kind, item }) => {
+            {visibleMaterials.length ? <DialogueMaterialGallery enabled={true} className={`workspace-history-list ${materialsFilter === "content_plan" ? "is-content-plan-filter" : ""}`} items={visibleMaterials.map(({ kind, item }) => ({ id: `${kind}:${item.id}`, imageOnly: kind === "article" && item.topic === "Изображение", title: kind === "article" && item.topic === "Изображение" ? "Изображение" : item.title, label: kind === "article" ? materialFormatLabel(item) : item.type === "content_plan" ? "Контент-план" : item.type === "semantics" ? "Семантика" : "Исследование", date: archiveDate(item.createdAt), body: kind === "article" ? item.topic === "Изображение" ? "" : item.body : item.status, imageUrl: kind === "article" ? item.imageUrl : undefined }))}>{visibleMaterials.map(({ kind, item }) => {
               if (kind === "article") {
                 const formatLabel = materialFormatLabel(item);
                 const isImageOnly = item.topic === "Изображение";
@@ -6986,7 +6998,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                   <div className="archive-transform-tools">{adaptationGoals.map((item) => {
                     const active = archiveTransformGoal === item.id;
                     return <article className={active ? "active" : ""} key={item.id}>
-                      <button type="button" className={active ? "active" : ""} onClick={() => setArchiveTransformGoal(item.id)} aria-pressed={active}><i>{active ? "✓" : ""}</i><span><b>{item.label}</b></span></button><HelpTip label={item.label} text={item.detail}/>
+                      <button type="button" className={active ? "active" : ""} onClick={() => setArchiveTransformGoal(item.id)} aria-pressed={active}><i>{active ? "✓" : ""}</i><span><b>{item.label}</b><small className="editor-mode-description">{item.detail}</small></span></button><HelpTip label={item.label} text={item.detail}/>
                       {active && <div className="archive-transform-inline"><span>Сценарий режима</span><b>{ADAPTATION_PLANS[item.id].result}</b><ol>{ADAPTATION_PLANS[item.id].steps.map((step) => <li key={step}>{step}</li>)}</ol></div>}
                     </article>;
                   })}</div>
@@ -7223,6 +7235,14 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
               <div className="brand-field-group" id="brand-panel-foundation">
                 <div className="brand-board-section"><span>01 / ОСНОВА БРЕНДА</span><span>Карандаш — редактировать ↙</span></div>
                 <div className="brand-fields">
+                  <ProfileField id="brand-website" label="Адрес сайта" help="КЛИО использует сайт при сборе семантики и генерации. Кнопка заполняет профиль по сайту; результат можно отредактировать. Недоступные сведения не додумываются. Заполнение расходует 1 исследование. По умолчанию заполняются только пустые поля; включите перезапись, чтобы заменить уже заполненные.">
+                    <div className="brand-website-row">
+                      <WorkspaceInput type="url" inputMode="url" placeholder="https://example.ru" id="brand-website" aria-describedby="brand-website-help" aria-invalid={Boolean(brandAnalyzeError)} value={brand.website} onChange={(event) => updateBrand("website", event.target.value)} autoComplete="off"/>
+                      <button type="button" className={brandAnalyzeBusy ? "is-busy" : ""} onClick={() => void fillBrandTab("foundation")} disabled={brandAnalyzeBusy || voiceBusy || !brand.website.trim() || aiConnection !== "connected"} title="КЛИО прочитает сайт и предложит описание, позиционирование, аудиторию и факты — каждое поле можно будет скорректировать вручную">{brandAnalyzeBusy ? "Читаю сайт…" : !brand.website.trim() ? "Укажите сайт" : aiConnection !== "connected" ? "ИИ не подключён" : workspaceAccount.researchRemaining <= 0 ? "Лимит исчерпан" : "Заполнить по сайту с КЛИО"}</button>
+                    </div>
+                    <label className="profile-fill-replace"><SiteToggle checked={replaceFoundation} onChange={event => setReplaceFoundation(event.target.checked)} disabled={brandAnalyzeBusy || voiceBusy}/>Перезаписать поля, которые уже заполнены</label>
+                    {brandAnalyzeError && <small className="is-error" role="alert">{brandAnalyzeError}</small>}
+                  </ProfileField>
                   <BrandPhotoCard name={brand.name} brandId={activeBrandId || ""} photoKey={brand.photoKey || ""} onChange={(photoKey, photoFileName) => { setBrand(current => ({ ...current, photoKey, photoFileName })); setBrandSaved(false); }}/>
                   <ProfileField id="brand-name" value={brand.name} label="Компания" help="Полное название, которое можно использовать в публикации."><WorkspaceInput id="brand-name" aria-describedby="brand-name-help" value={brand.name} onChange={(event) => updateBrand("name", event.target.value)} autoComplete="off"/></ProfileField>
                   <ProfileField id="brand-description" value={brand.description} label="О компании" help="Короткая фактическая справка: сфера, география, услуги и масштаб." wide><AutoTextarea id="brand-description" aria-describedby="brand-description-help" rows={3} value={brand.description} onChange={(event) => updateBrand("description", event.target.value)}/></ProfileField>
@@ -7233,14 +7253,6 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                   <ProfileField id="brand-services" value={brand.services} label="Услуги" help="Что компания реально делает для аудитории."><AutoTextarea id="brand-services" aria-describedby="brand-services-help" rows={3} value={brand.services} onChange={(event) => updateBrand("services", event.target.value)}/></ProfileField>
                   <ProfileField id="brand-proof" value={brand.proof} label="Подтверждения и ссылки" help="Напишите, чем подтверждаются ваши преимущества: результаты проектов, отзывы, сертификаты или условия гарантии. Добавьте ссылку на источник, если она есть. Например: «Гарантия 2 года — ссылка на условия». Файлы сюда прикреплять не нужно."><AutoTextarea id="brand-proof" aria-describedby="brand-proof-help" rows={3} value={brand.proof} onChange={(event) => updateBrand("proof", event.target.value)}/></ProfileField>
                   <ProfileField id="brand-geography" value={brand.geography} label="География бренда" help="Рынок и территория работы. Не путайте с географией поискового спроса."><AutoTextarea id="brand-geography" aria-describedby="brand-geography-help" rows={3} value={brand.geography} onChange={(event) => updateBrand("geography", event.target.value)}/></ProfileField>
-                  <ProfileField id="brand-website" label="Сайт" help="КЛИО использует сайт при сборе семантики и генерации. Кнопка заполняет профиль по сайту; результат можно отредактировать. Недоступные сведения не додумываются. Заполнение расходует 1 исследование. По умолчанию заполняются только пустые поля; включите перезапись, чтобы заменить уже заполненные.">
-                    <div className="brand-website-row">
-                      <WorkspaceInput id="brand-website" aria-describedby="brand-website-help" aria-invalid={Boolean(brandAnalyzeError)} value={brand.website} onChange={(event) => updateBrand("website", event.target.value)} autoComplete="off"/>
-                      <button type="button" className={brandAnalyzeBusy ? "is-busy" : ""} onClick={() => void fillBrandTab("foundation")} disabled={brandAnalyzeBusy || voiceBusy || !brand.website.trim() || aiConnection !== "connected"} title="КЛИО прочитает сайт и предложит описание, позиционирование, аудиторию и факты — каждое поле можно будет скорректировать вручную">{brandAnalyzeBusy ? "Читаю сайт…" : !brand.website.trim() ? "Укажите сайт" : aiConnection !== "connected" ? "ИИ не подключён" : workspaceAccount.researchRemaining <= 0 ? "Лимит исчерпан" : "Заполнить по сайту с КЛИО"}</button>
-                    </div>
-                    <label className="profile-fill-replace"><SiteToggle checked={replaceFoundation} onChange={event => setReplaceFoundation(event.target.checked)} disabled={brandAnalyzeBusy || voiceBusy}/>Перезаписать поля, которые уже заполнены</label>
-                    {brandAnalyzeError && <small className="is-error" role="alert">{brandAnalyzeError}</small>}
-                  </ProfileField>
                   <ProfileField id="brand-book" label="Брендбук (PDF)" help="Если у бренда нет сайта — например, только группа или страница в соцсетях — загрузите PDF с брендбуком или описанием компании. КЛИО прочитает текст файла и предложит те же поля, что и по сайту. Если в файле найдётся текст, заполнение расходует 1 исследование.">
                     <div className="brand-website-row">
                       <span className="brand-book-status">{brand.brandBookFileName || "Файл не прикреплён"}</span>
@@ -7882,7 +7894,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                 </>}
                 </>}
               </aside>
-              <article className="result-panel" ref={resultPanelRef} aria-hidden={!hasGeneratedResult}>
+              <article className="result-panel" data-result-revision={resultRevealTick} ref={resultPanelRef} aria-hidden={!hasGeneratedResult}>
                 <div className="result-head"><div><span className={`status status-${generationMode}`}><i/>{generationMode === "ai" ? "Создано КЛИО" : generationMode === "demo" ? "Сохранённая версия" : aiConnection === "connected" ? "Ожидает генерацию" : "ИИ не подключён"}</span><small>{generatorMode === "quick" && generationMode === "example" ? `${characters.toLocaleString("ru-RU")} знаков с пробелами` : `${characters.toLocaleString("ru-RU")} / ${length.toLocaleString("ru-RU")} знаков с пробелами · ${tone}`}</small></div></div>
                 <AutoTextarea className="result-title" rows={1} value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Здесь появится заголовок материала" aria-label="Заголовок результата"/>
                 <label className="result-subtitle-field"><span>Зацепка статьи</span><AutoTextarea className="result-subtitle" rows={2} value={subtitle} onChange={(event) => setSubtitle(event.target.value)} placeholder="Здесь появится зацепка статьи" aria-label="Подзаголовок или зацепка статьи"/></label>
@@ -8040,7 +8052,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                 <div className="adaptation-task"><span>Выберите режим КЛИО</span><div className="adaptation-goals">{adaptationGoals.map((item) => {
                   const active = adaptationGoal === item.id;
                   return <article className={active ? "active" : ""} key={item.id}>
-                    <button type="button" className={active ? "active" : ""} onClick={() => { setAdaptationGoal(item.id); setAdaptationResult(null); setAdaptationMode("example"); }} aria-pressed={active}><i>{active ? "✓" : ""}</i><span><b>{item.label}</b></span></button><HelpTip label={item.label} text={item.detail}/>
+                    <button type="button" className={active ? "active" : ""} onClick={() => { setAdaptationGoal(item.id); setAdaptationResult(null); setAdaptationMode("example"); }} aria-pressed={active}><i>{active ? "✓" : ""}</i><span><b>{item.label}</b><small className="editor-mode-description">{item.detail}</small></span></button><HelpTip label={item.label} text={item.detail}/>
                   </article>;
                 })}</div></div>
 
