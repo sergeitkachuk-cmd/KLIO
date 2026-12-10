@@ -1,0 +1,158 @@
+/* Cookie notice in the noir style: frosted black glass lit by a white
+   "lamp" line on top, white pill for the main choice, green only on the
+   status dot and the policy link. The workspace light theme gets the
+   mirrored paper version; landing and auth pages are always dark.
+   The #__ck boost beats the older per-page colour rules (cinematic-home.css,
+   warm-controls.css), which use !important. */
+
+html:not(#__ck) body aside.cookie-consent {
+  --ck-bg: linear-gradient(180deg, #1c1c1ceb, #0d0d0df2);
+  --ck-line: #ffffff1f;
+  --ck-ink: #f4f4f4;
+  --ck-muted: #a3a3a3;
+  --ck-link: #6fd08f;
+  --ck-lamp: #ffffffb3;
+  --ck-shadow: 0 24px 70px #000000a6, 0 2px 0 #ffffff0a inset;
+  --ck-primary-bg: linear-gradient(180deg, #ffffff, #e2e2e2);
+  --ck-primary-ink: #0c0c0c;
+  --ck-primary-shadow: 0 8px 24px #ffffff1f, 0 1px 0 #ffffff inset;
+  --ck-ghost-line: #ffffff2e;
+  --ck-ghost-ink: #e6e6e6;
+  --ck-ghost-hover: #ffffff12;
+  isolation: isolate;
+  overflow: hidden;
+  gap: 28px !important;
+  padding: 20px 20px 20px 24px !important;
+  border: 1px solid var(--ck-line) !important;
+  border-radius: 26px !important;
+  color: var(--ck-ink) !important;
+  background: var(--ck-bg) !important;
+  box-shadow: var(--ck-shadow) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.1);
+  backdrop-filter: blur(22px) saturate(1.1);
+  animation: ck-rise .5s cubic-bezier(.2, .8, .2, 1) both;
+}
+/* The lamp: a soft white tube along the top edge and its faint cone. */
+html:not(#__ck) body aside.cookie-consent::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ck-lamp), transparent);
+  box-shadow: 0 0 14px 1px #ffffff40;
+  pointer-events: none;
+}
+html:not(#__ck) body aside.cookie-consent::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(60% 90px at 50% 0, #ffffff12, transparent 75%);
+  pointer-events: none;
+}
+
+html:not(#__ck) body aside.cookie-consent .cookie-consent-copy strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 6px;
+  color: var(--ck-ink) !important;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+html:not(#__ck) body aside.cookie-consent .cookie-consent-copy strong::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4fbf72;
+}
+html:not(#__ck) body aside.cookie-consent .cookie-consent-copy p {
+  color: var(--ck-muted) !important;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+html:not(#__ck) body aside.cookie-consent .cookie-consent-copy a {
+  color: var(--ck-link) !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ck-link) 40%, transparent);
+  text-underline-offset: 3px;
+}
+html:not(#__ck) body aside.cookie-consent .cookie-consent-copy a:hover { text-decoration-color: currentColor; }
+
+html:not(#__ck) body aside.cookie-consent .cookie-consent-actions { gap: 8px; }
+html:not(#__ck) body aside.cookie-consent .cookie-consent-actions button {
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color .2s, border-color .2s, box-shadow .2s, transform .2s;
+}
+html:not(#__ck) body aside.cookie-consent .cookie-consent-secondary {
+  border: 1px solid var(--ck-ghost-line) !important;
+  color: var(--ck-ghost-ink) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html:not(#__ck) body aside.cookie-consent .cookie-consent-secondary:is(:hover, :focus-visible) {
+  background: var(--ck-ghost-hover) !important;
+  border-color: color-mix(in srgb, var(--ck-ghost-ink) 45%, transparent) !important;
+}
+html:not(#__ck) body aside.cookie-consent .cookie-consent-primary {
+  border: 1px solid transparent !important;
+  color: var(--ck-primary-ink) !important;
+  background: var(--ck-primary-bg) !important;
+  box-shadow: var(--ck-primary-shadow) !important;
+}
+html:not(#__ck) body aside.cookie-consent .cookie-consent-primary:is(:hover, :focus-visible) { transform: translateY(-1px); }
+html:not(#__ck) body aside.cookie-consent .cookie-consent-actions button:focus-visible {
+  outline: 2px solid var(--ck-link);
+  outline-offset: 3px;
+}
+
+/* Workspace light theme: paper glass, black main button. */
+html[data-theme="light"]:not(#__ck):not(:has(main:is(.cinematic-home, .auth-shell))) body aside.cookie-consent {
+  --ck-bg: linear-gradient(180deg, #fffffff2, #f3f3f3f2);
+  --ck-line: #0000001a;
+  --ck-ink: #141414;
+  --ck-muted: #5c5c5c;
+  --ck-link: #2e9654;
+  --ck-lamp: #00000026;
+  --ck-shadow: 0 24px 60px #0000002e, 0 1px 0 #ffffff inset;
+  --ck-primary-bg: linear-gradient(180deg, #2a2a2a, #0c0c0c);
+  --ck-primary-ink: #ffffff;
+  --ck-primary-shadow: 0 8px 22px #00000033;
+  --ck-ghost-line: #00000024;
+  --ck-ghost-ink: #2a2a2a;
+  --ck-ghost-hover: #0000000a;
+}
+html[data-theme="light"]:not(#__ck):not(:has(main:is(.cinematic-home, .auth-shell))) body aside.cookie-consent::before { box-shadow: none; }
+html[data-theme="light"]:not(#__ck):not(:has(main:is(.cinematic-home, .auth-shell))) body aside.cookie-consent::after { background: none; }
+
+@media (max-width: 640px) {
+  html:not(#__ck) body aside.cookie-consent {
+    gap: 14px !important;
+    padding: 18px 16px 16px !important;
+    border-radius: 24px !important;
+  }
+  html:not(#__ck) body aside.cookie-consent .cookie-consent-copy strong { font-size: 14.5px; }
+  html:not(#__ck) body aside.cookie-consent .cookie-consent-copy p { font-size: 12px; }
+  html:not(#__ck) body aside.cookie-consent .cookie-consent-actions button { min-height: 44px; padding: 0 12px; font-size: 13px; }
+}
+
+@keyframes ck-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(#__ck) body aside.cookie-consent { animation: none; }
+  html:not(#__ck) body aside.cookie-consent .cookie-consent-actions button { transition: none; }
+}

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CONSENT_KEY, broadcastConsentChange } from "./analytics-consent";
+import "./cookie-consent.css";
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
