@@ -1,11 +1,11 @@
 /* Shared account surfaces follow the warm workspace palette in both themes. */
 .account-page {
   --account-bg: #191519;
-  --account-panel: #272127;
-  --account-hover: #352c34;
+  --account-panel: var(--klio-glass-panel);
+  --account-hover: var(--klio-glass-hover);
   --account-text: #fff3ed;
   --account-muted: #c4afb8;
-  --account-line: #51424c;
+  --account-line: var(--klio-glass-line);
   --account-accent: #ffcc83;
   --account-on-accent: #30252e;
   --account-warning: #fbbf24;
@@ -66,7 +66,8 @@
 .account-title { margin-bottom: 24px; padding: 34px 36px; border: 1px solid var(--module-banner-border); border-radius: 32px; color: var(--module-banner-title); background: var(--module-banner-background); box-shadow: var(--module-banner-shadow); }
 .account-title p { margin: 0 0 12px; color: var(--module-banner-kicker); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .account-title h1 { margin: 0; font-size: clamp(26px, 3vw, 34px); font-weight: 560; line-height: 1.2; letter-spacing: -.03em; }
-.account-card { margin-bottom: 20px; padding: 28px; border: 1px solid var(--account-line); border-radius: 24px; background: var(--account-bg); }
+.account-card { margin-bottom: 20px; padding: 28px; border: 1px solid var(--account-line); border-radius: 24px; background: var(--account-panel); }
+[data-theme="light"] .account-card { background: var(--account-bg); }
 .account-card > span, .account-plan-head span { display: block; color: var(--account-muted); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .account-card > span { margin-bottom: 14px; }
 .account-plan-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
@@ -75,7 +76,7 @@
 .account-plan-expiry { display: block; margin-top: 6px; font-weight: 600; }
 .account-plan-head :is(.account-plan-expiry-soon, .account-plan-expiry-missing) { color: var(--account-warning); }
 .account-plan-head :is(.account-plan-expiry-critical, .account-plan-expiry-expired) { color: var(--account-danger); }
-.account-upgrade, .launch-discount-banner-cta { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-height: 42px; padding: 10px 18px; border-radius: 999px; color: var(--account-on-accent); background: var(--account-accent); font-size: 14px; font-weight: 600; line-height: 1.45; text-decoration: none; }
+.account-upgrade, .launch-discount-banner-cta { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-height: 42px; padding: 10px 18px; border-radius: 999px; color: var(--glass-selected-ink); background: var(--glass-selected-surface); box-shadow: var(--glass-selected-shadow); font-size: 14px; font-weight: 600; line-height: 1.45; text-decoration: none; }
 .account-upgrade:hover, .launch-discount-banner-cta:hover { opacity: .88; }
 .account-plan-note { display: block; color: var(--account-muted); font-size: 13px; line-height: 1.6; }
 .account-plan-note a { color: var(--account-accent); }
@@ -103,7 +104,7 @@
 .account-billing-consent input { flex-shrink: 0; margin-top: 3px; accent-color: var(--account-accent); }
 .account-billing-consent a { color: var(--account-accent); }
 .account-billing-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.account-billing-buttons :is(button, a) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid transparent; border-radius: 999px; color: var(--account-on-accent); background: var(--account-accent); font-weight: 600; line-height: 1.45; text-decoration: none; text-align: center; cursor: pointer; }
+.account-billing-buttons :is(button, a) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid transparent; border-radius: 999px; color: var(--glass-selected-ink); background: var(--glass-selected-surface); box-shadow: var(--glass-selected-shadow); font-weight: 600; line-height: 1.45; text-decoration: none; text-align: center; cursor: pointer; }
 .account-billing-buttons :is(button + button, a) { border-color: var(--account-line); color: var(--account-text); background: var(--account-panel); }
 .account-billing-buttons :is(button, a):hover:not(:disabled) { opacity: .85; }
 .account-billing-buttons button:disabled { opacity: .5; cursor: not-allowed; }

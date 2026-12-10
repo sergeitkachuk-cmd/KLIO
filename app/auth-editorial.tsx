@@ -2,9 +2,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import "./login/login-design.css";
+import "./public-noir.css";
+import { KlioMark } from "./klio-mark";
 
 function Star({ className }: {className:string}) {
-  return <div className={className} aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i} style={{rotate:`${i*45}deg`}}/>)}</div>;
+  return <div className={className} aria-hidden="true"><KlioMark/></div>;
 }
 
 export function AuthEditorial({ children, signup=false, returnTo="/workspace" }: {children:ReactNode;signup?:boolean;returnTo?:string}) {

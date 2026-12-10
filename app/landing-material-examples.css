@@ -54,7 +54,7 @@ html:root body .cinematic-home .kl-example-topic-outline li { display:flex;gap:1
 html:root body .cinematic-home .kl-example-topic-outline li:before { content:counter(topic,decimal-leading-zero);font-size:11px;opacity:.45; }
 html:root body .cinematic-home .kl-example-week { display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px; }
 html:root body .cinematic-home .kl-example-week button { display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 6px;border:0;border-radius:24px;background:#e8dce4;color:#57424e; }
-html:root body .cinematic-home .kl-example-week button[aria-pressed=true] { background:#f4c780;color:#382a20; }
+html:root body .cinematic-home .kl-example-week button[aria-pressed=true] { background:var(--glass-selected-surface);color:var(--glass-selected-ink); box-shadow:var(--glass-selected-shadow); text-shadow:var(--glass-selected-text-shadow); }
 html:root body .cinematic-home .kl-example-week small { font-size:11px; }
 html:root body .cinematic-home .kl-example-week b { font-size:28px;font-weight:450; }
 html:root body .cinematic-home .kl-example-week i { width:4px;height:4px;background:#af7d93;border-radius:50%; }

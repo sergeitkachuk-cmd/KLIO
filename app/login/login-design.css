@@ -13,7 +13,7 @@ html:root body .login-star i:nth-child(even) { background:#e9b8c3; height:63px; 
 html:root body .login-art-caption { position:absolute; bottom:28px; left:26px; right:26px; display:flex; justify-content:space-between; align-items:flex-end; gap:20px; }
 html:root body .login-art-caption>span { font-size:24px; line-height:1.2; letter-spacing:-.03em; color:#f8e9e4; }
 html:root body .login-art-caption small { font-size:10px; color:#bba6ad; }
-html:root body .login-editorial .auth-card { display:flex; flex-direction:column; width:100%; max-width:none; margin:0; padding:28px 34px; border:1px solid #ffffff0c; border-radius:28px; box-shadow:none; background:#292026!important; color:#fff4ed; }
+html:root body .login-editorial .auth-card { display:flex; flex-direction:column; width:100%; max-width:none; margin:0; padding:28px 34px; border:1px solid #ffffff0c; border-radius:28px; box-shadow:none; background:var(--klio-glass-panel)!important; color:#fff4ed; }
 html:root body .login-card-top { display:flex; justify-content:space-between; align-items:center; gap:18px; font-size:10px; }
 html:root body .login-card-top>span { color:#bda8b0; letter-spacing:.1em; font-size:9px; }
 html:root body .login-card-top a { color:#f4c780; text-decoration:none; }
@@ -23,8 +23,8 @@ html:root body .login-editorial h1 { font-size:clamp(36px,4.2vw,60px); line-heig
 html:root body .login-editorial h1>span { color:#ffb5c5; }
 html:root body .login-editorial .auth-subtitle { color:#c5afb8; font-size:13px; line-height:1.6; margin:0 0 30px; }
 html:root body .login-providers { display:grid; gap:10px; }
-html:root body .login-editorial .button.ghost { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:44px; padding:12px; background:#ffffff06!important; color:#fff0e8!important; border:1px solid #ddbdca30!important; border-radius:999px; font-size:13px; font-weight:450; box-shadow:none; }
-html:root body .login-editorial .button.ghost:hover { background:#49333d!important; }
+html:root body .login-editorial .button.ghost { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:44px; padding:12px; background:var(--klio-glass-control)!important; color:#fff0e8!important; border:1px solid #ddbdca30!important; border-radius:999px; font-size:13px; font-weight:450; box-shadow:none; }
+html:root body .login-editorial .button.ghost:hover { background:var(--klio-glass-hover)!important; }
 html:root body .login-editorial .auth-divider { margin:24px 0; color:#ad939f; font-size:9px; letter-spacing:.12em; }
 html:root body .login-editorial form { display:flex; flex-direction:column; gap:16px; }
 html:root body .login-fields { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
@@ -35,8 +35,8 @@ html:root body .login-editorial .password-field-row { background:transparent; bo
 html:root body .login-editorial .password-field-row input { padding-right:30px; }
 html:root body .login-editorial .password-field-toggle { color:#c4aeb8; background:transparent!important; right:0; }
 html:root body .login-editorial .auth-forgot { align-self:flex-end; background:transparent!important; padding:0; margin:0; border:0; color:#d7b8c3; font-size:11px; }
-html:root body .login-editorial .button.primary { display:flex; align-items:center; justify-content:space-between; align-self:flex-end; width:100px; height:100px; min-height:100px; margin:12px 0 0; padding:22px; border-radius:50%; border:0; background:#f4c780!important; color:#36271f!important; font-size:13px; font-weight:500; box-shadow:none; }
-html:root body .login-editorial .button.primary:hover { background:#ffdc9c!important; }
+html:root body .login-editorial .button.primary { display:flex; align-items:center; justify-content:space-between; align-self:flex-end; width:100px; height:100px; min-height:100px; margin:12px 0 0; padding:22px; border-radius:50%; border:0; background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; font-size:13px; font-weight:500; box-shadow:none; }
+html:root body .login-editorial .button.primary:hover { background:var(--klio-glass-hover)!important; }
 html:root body .login-editorial .button.primary>span:last-child { font-size:22px; }
 html:root body .login-editorial .auth-switch { margin:24px 0 0; color:#bba3ae; font-size:11px; text-align:left; }
 html:root body .login-editorial .auth-switch a { color:#f4c780; }

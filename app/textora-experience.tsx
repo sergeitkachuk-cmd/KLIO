@@ -2,17 +2,18 @@
 
 import "./professional-workspace.css";
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, ReactNode, TextareaHTMLAttributes } from "react";
+import type { CSSProperties, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, ReactNode, TextareaHTMLAttributes } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { UserRound, X } from "lucide-react";
+import { ArrowUpRight, FileText, LayoutTemplate, Megaphone, MessageSquareText, Shuffle, UserRound, X } from "lucide-react";
+import { KbArcPicker, KbDial, KbDots, KbGauge, KbOrbit, KbRadar, KbRange, KbSignal } from "./kb-bento";
 import { BufferedWorkspaceInput, WorkspaceInput, WorkspaceTextarea } from "./workspace-text-field";
 import { BrandCreateDialog } from "./brand-create-dialog";
 import { WorkspaceNews } from "./workspace-news";
 import "./workspace-polish.css";
 import { WorkspaceWritingGlow } from "./workspace-writing-glow";
 import { DialogueRailToggle } from "./dialogue-rail-toggle";
-import { EditorialDesk } from "./editorial-desk";
+import { NoirBreath, NoirDesk, NoirStage, WorkspaceIntro } from "./noir-desk";
 import { WorkspaceBrandContext } from "./workspace-brand-context";
 import { EditorialVisualCarousel } from "./editorial-visual-carousel";
 import { KlioActivity } from "./klio-activity";
@@ -43,6 +44,9 @@ import { ADAPTATION_PLANS, TONE_PLANS } from "./content-plans";
 import { publicationBodyWithSignature, publicationBodyWithoutTrailingSignature } from "./publication-signature";
 import { PLAN_RULES, type PlanId } from "./plans";
 import { BILLING_PERIODS, PLAN_PRICES, periodAmount, LAUNCH_DISCOUNT_PERCENT, type BillingPeriod } from "./billing-pricing";
+import { KlioMark as KlioKMark } from "./klio-mark";
+import "./workspace-noir.css";
+import "./workspace-noir-light.css";
 
 // startViewTransition isn't in every TS lib.dom.d.ts snapshot yet and
 // isn't implemented in every browser either (Safari/Firefox caught up
@@ -1049,6 +1053,8 @@ const CONTENT_PLAN_GOALS: { id: ContentPlanGoal; label: string; hint: string }[]
   { id: "mixed", label: "Смешанный", hint: "КЛИО сама балансирует форматы по этапам воронки — как раньше." },
 ];
 
+const CONTENT_PLAN_GOAL_ICONS: Record<ContentPlanGoal, typeof FileText> = { social: MessageSquareText, seo: FileText, landing: LayoutTemplate, ads: Megaphone, mixed: Shuffle };
+
 const sample: Record<Format, { title: string; body: string }> = {
   seo: {
     title: "Как выбрать санаторий для восстановления: практическое руководство",
@@ -1657,9 +1663,9 @@ function CoverageIcon({ coverage }: { coverage: CompetitorCoverage }) {
 }
 
 function Brand() {
-  // The circle's K is drawn by CSS, not a second text character. This keeps
-  // the visual lockup intact while crawlers read one name: «КЛИО».
-  return <span className="brand" role="img" aria-label="КЛИО — цифровая редакция"><i aria-hidden="true"/><b>КЛИО<span aria-hidden="true">.</span></b><small>Цифровая редакция</small></span>;
+  // The circle holds the SVG «К» mark (aria-hidden), so crawlers still read
+  // one name: «КЛИО».
+  return <span className="brand" role="img" aria-label="КЛИО — цифровая редакция"><i aria-hidden="true" className="has-klio-k"><KlioKMark/></i><b>КЛИО<span aria-hidden="true">.</span></b><small>Цифровая редакция</small></span>;
 }
 
 // Same "КЛИО." wordmark as Brand() (bold name + accent dot), for the few
@@ -6687,6 +6693,8 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
     }
 
     return <BufferedWorkspaceInput value={workspaceMode === "professional"}><main className={`workspace-shell ${workspaceMode === "dialogue" ? "is-dialogue" : "is-professional"}`} data-active-module={activeModule} data-professional-rail-collapsed={workspaceMode === "professional" && professionalRailCollapsed ? "true" : undefined} data-rail-collapsed={workspaceMode === "dialogue" && dialogueRailCollapsed ? "true" : undefined}>
+      <NoirBreath/>
+      <WorkspaceIntro/>
       {activeModule !== "brand" && !(feedbackOpen && feedbackTab === "support") && <WorkspaceWritingGlow/>}
       <header className="workspace-header">
         <Link className="wordmark" href="/" aria-label="КЛИО — вернуться на сайт"><Brand/></Link>
@@ -6850,13 +6858,13 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
             {brandCreatorOpen && <BrandCreateDialog onClose={() => setBrandCreatorOpen(false)}><div className="brand-create-form"><WorkspaceInput id="new-workspace-brand" value={newBrandName} onChange={(event) => setNewBrandName(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") void createWorkspaceBrand(); }} placeholder="Название бренда" autoFocus autoComplete="off"/><button type="button" onClick={() => void createWorkspaceBrand()} disabled={brandSwitchBusy || !newBrandName.trim()}>{brandSwitchBusy ? "Создаю…" : "Создать"}</button></div></BrandCreateDialog>}
           </div>
           <nav aria-label="Рабочие модули" className="workspace-module-navigation">
-            <a href="#start" aria-label="Начните здесь" className={activeModule === "start" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("start"); }}><i><Icon name="home"/></i><span><b>{workspaceMode === "dialogue" ? "Диалоги" : "Начните здесь"}</b></span></a>
-            <a href="#brand-profile" aria-label="Профиль бренда" className={activeModule === "brand" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("brand"); }}><i><Icon name="building"/></i><span><b>Профиль бренда</b></span></a>
+            <a href="#start" aria-label="Начните здесь" className={activeModule === "start" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("start"); }}><i><Icon name="home"/></i><span><b><span className="nav-full">{workspaceMode === "dialogue" ? "Диалоги" : "Начните здесь"}</span><span className="nav-short">Главная</span></b></span></a>
+            <a href="#brand-profile" aria-label="Профиль бренда" className={activeModule === "brand" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("brand"); }}><i><Icon name="building"/></i><span><b><span className="nav-full">Профиль бренда</span><span className="nav-short">Бренд</span></b></span></a>
             <a href="#history" aria-label="Материалы" className={activeModule === "history" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("history"); }}><i><Icon name="folder"/></i><span><b>Материалы</b></span></a>
             <a href="#content-plan" aria-label="Контент-план" className={activeModule === "content-plan" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("content-plan"); }}><i><Icon name="list"/></i><span><b>Контент‑план</b></span></a>
-            <a href="#generator" aria-label="Генератор текстов" className={activeModule === "generator" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("generator"); }}><i><Icon name="spark"/></i><span><b>Генератор текстов</b></span></a>
-            <a href="#images" aria-label="Генератор изображений" className={activeModule === "images" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("images"); }}><i><Icon name="image"/></i><span><b>Генератор изображений</b></span></a>
-            <a href="#adaptation" aria-label="Редакторы КЛИО" className={activeModule === "adaptation" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("adaptation"); }}><i><Icon name="edit"/></i><span><b>Редакторы КЛИО</b></span></a>
+            <a href="#generator" aria-label="Генератор текстов" className={activeModule === "generator" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("generator"); }}><i><Icon name="spark"/></i><span><b><span className="nav-full">Генератор текстов</span><span className="nav-short">Тексты</span></b></span></a>
+            <a href="#images" aria-label="Генератор изображений" className={activeModule === "images" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("images"); }}><i><Icon name="image"/></i><span><b><span className="nav-full">Генератор изображений</span><span className="nav-short">Изображения</span></b></span></a>
+            <a href="#adaptation" aria-label="Редакторы КЛИО" className={activeModule === "adaptation" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("adaptation"); }}><i><Icon name="edit"/></i><span><b><span className="nav-full">Редакторы КЛИО</span><span className="nav-short">Редакторы</span></b></span></a>
             <a href="#publications" aria-label="Публикации" className={activeModule === "publications" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("publications"); }}><i><Icon name="calendar"/></i><span><b>Публикации</b></span></a>
             <a href="#semantics" aria-label="Семантика" className={activeModule === "semantics" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("semantics"); }}><i><Icon name="search"/></i><span><b>Семантика</b></span></a>
             <a href="#competitors" aria-label="Конкуренты" className={activeModule === "competitors" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("competitors"); }}><i><Icon name="barChart"/></i><span><b>Конкуренты</b></span></a>
@@ -6891,7 +6899,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
             {archiveLoading && <p role="status">Загружаю материалы бренда…</p>}
             {archiveLoadError && <p role="alert">{archiveLoadError} <button type="button" onClick={() => void loadArchivePage(activeBrandId, archivePage?.brandId === activeBrandId ? archivePage : null)}>Повторить</button></p>}
             {archivePage?.brandId === activeBrandId && (archivePage.history || archivePage.materials) && <div><p>Показана часть архива. Счётчики и фильтры относятся к загруженным материалам.</p><button className="button ghost" type="button" disabled={archiveLoading} onClick={() => void loadArchivePage(activeBrandId, archivePage)}>Загрузить ещё материалы</button></div>}
-            <div className="workspace-history-head workspace-module-banner"><div><span>{activeWorkspaceBrand?.name || "Личное пространство"}</span><h2>Материалы<span className="klio-mark-dot">.</span><HelpTip label="Материалы" text="Здесь хранятся материалы выбранного бренда. Нажмите на карточку, чтобы открыть полный текст и продолжить работу в диалоге или редакторе."/></h2></div></div>
+            <div className="workspace-history-head workspace-module-banner"><div><span>{activeWorkspaceBrand?.name || "Личное пространство"}</span><h2>Материалы<span className="klio-mark-dot">.</span><HelpTip label="Материалы" text="Здесь хранятся материалы выбранного бренда. Нажмите на карточку, чтобы открыть полный текст и продолжить работу в диалоге или редакторе."/></h2></div><NoirStage module="history"/></div>
             {activeMaterialCount > 0 && <div className="workspace-history-toolbar">
               <div className="workspace-history-filters" role="group" aria-label="Фильтр материалов по типу">
                 {materialsFilterOptions.filter(option => workspaceMode !== "dialogue" || option.count > 0 || ["all", "article", "dialogue_topic", "dialogue_note"].includes(option.id)).map((option) => <button type="button" className={materialsFilter === option.id ? "active" : ""} aria-pressed={materialsFilter === option.id} onClick={() => setMaterialsFilter(option.id)} key={option.id}><span>{option.label}</span><b>{option.count}</b></button>)}
@@ -7011,7 +7019,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
           </div>}
 
           {activeModule === "start" && <section className="workspace-start" id="start" aria-label="Обзор кабинета">
-            {workspaceMode === "professional" ? <EditorialDesk
+            {workspaceMode === "professional" ? <NoirDesk
               material={activeBrandArticlesLive[0]}
               publication={pubItems.filter(item=>item.status==="scheduled"&&new Date(item.scheduledAt).getTime()>=Date.now()).sort((a,b)=>new Date(a.scheduledAt).getTime()-new Date(b.scheduledAt).getTime())[0]}
               count={activeMaterialCount} tools={WORKSPACE_MODULE_GUIDE}
@@ -7022,6 +7030,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                 {label:"правок в редакторах",value:workspaceAccount.lifetimeEditorActionsUsed},
                 {label:"сохранено у бренда",value:activeMaterialCount},
               ]}
+              numbers={{generations:workspaceAccount.lifetimeGenerationsUsed,research:workspaceAccount.lifetimeResearchUsed,edits:workspaceAccount.lifetimeEditorActionsUsed,saved:activeMaterialCount,brandScore}}
               onOpenMaterial={()=>{if(activeBrandArticlesLive[0])openArchiveItem(activeBrandArticlesLive[0]);}}
               onPublications={()=>openModule("publications")} onCreate={()=>openModule("generator")} onTool={id=>openModule(id as WorkspaceModule)}
             /> : <>
@@ -7229,6 +7238,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
             <header className="brand-board-header">
               <div><span>ПАМЯТЬ БРЕНДА</span><h3>Профиль бренда<span>.</span></h3></div>
               <div className="brand-board-readiness"><span>Заполненность <b>{brandScore}%</b></span><div role="progressbar" aria-label="Заполненность профиля" aria-valuenow={brandScore} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${brandScore}%` }}/></div></div>
+              <NoirStage module="brand"/>
             </header>
             <div className="brand-profile-body">
               <div className="brand-tab-shell">
@@ -7312,7 +7322,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
           </section></BrandProfileCanvas>}
 
           {activeModule === "semantics" && <section className="workspace-module semantics-module" id="semantics" style={{ display: activeModule === "semantics" ? undefined : "none" }}>
-            <div className="workspace-module-heading tool-heading workspace-module-banner"><div><h2>Поисковые запросы<span className="klio-mark-dot">.</span><HelpTip label="Поисковые запросы" text="Укажите, чем интересуются ваши будущие клиенты. КЛИО найдёт реальные запросы и предложит: создать одну статью или получить план тем для сайта."/></h2></div></div>
+            <div className="workspace-module-heading tool-heading workspace-module-banner"><div><h2>Поисковые запросы<span className="klio-mark-dot">.</span><HelpTip label="Поисковые запросы" text="Укажите, чем интересуются ваши будущие клиенты. КЛИО найдёт реальные запросы и предложит: создать одну статью или получить план тем для сайта."/></h2></div><NoirStage module="semantics"/></div>
             <div className="semantic-shell">
               <div className="semantic-search-card">
                 <div className="semantic-search-head">
@@ -7475,42 +7485,58 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
           </section>}
 
           {activeModule === "competitors" && <section className="workspace-module competitor-module" id="competitors" style={{ display: activeModule === "competitors" ? undefined : "none" }}>
-            <div className="workspace-module-heading tool-heading workspace-module-banner"><div><span>Самостоятельный инструмент · по желанию</span><h2>Анализ конкурентов<span className="klio-mark-dot">.</span><HelpTip label="Анализ конкурентов" text="Посмотрите, как сильные игроки отвечают на вопросы ваших будущих клиентов, и найдите полезные темы для своего сайта. КЛИО соберёт прямых конкурентов и подскажет, что стоит раскрыть в материале."/></h2></div></div>
+            <div className="workspace-module-heading tool-heading workspace-module-banner"><div><span>Самостоятельный инструмент · по желанию</span><h2>Анализ конкурентов<span className="klio-mark-dot">.</span><HelpTip label="Анализ конкурентов" text="Посмотрите, как сильные игроки отвечают на вопросы ваших будущих клиентов, и найдите полезные темы для своего сайта. КЛИО соберёт прямых конкурентов и подскажет, что стоит раскрыть в материале."/></h2></div><NoirStage module="competitors"/></div>
 
             <div className="competitor-optional-shell">
               <div className="competitor-optional-body">
 
-            <div className="competitor-setup-card">
-              <div className="competitor-setup-head">
-                <div><span>Контур анализа</span><h3 className="field-label-help">Задайте предмет сравнения<HelpTip label="Задайте предмет сравнения" text="КЛИО не оценивает позиции сайтов, посещаемость или то, кто «лучше как компания». Он показывает, какие вопросы по запросу раскрыты на конкретных страницах. Метка «лидер отрасли» означает заметный сайт в общей выдаче, а «конкурент в выбранной географии» — релевантность вашей аудитории."/></h3></div>
-                <span className={`competitor-mode competitor-mode-${competitorMode}`}><i/>{competitorMode === "ai" ? "AI‑анализ" : competitorMode === "demo" ? "Структурный анализ" : "Демонстрация"}</span>
+            <div className="competitor-setup-card kb-bento">
+              <div className="kb-tile kb-hero">
+                <div className="kb-tile-head">
+                  <span className="kb-label">Контур анализа</span>
+                  <span className={`competitor-mode competitor-mode-${competitorMode}`}><i/>{competitorMode === "ai" ? "AI‑анализ" : competitorMode === "demo" ? "Структурный анализ" : "Демонстрация"}</span>
+                </div>
+                <h3 className="kb-title field-label-help">Задайте предмет сравнения<HelpTip label="Задайте предмет сравнения" text="КЛИО не оценивает позиции сайтов, посещаемость или то, кто «лучше как компания». Он показывает, какие вопросы по запросу раскрыты на конкретных страницах. Метка «лидер отрасли» означает заметный сайт в общей выдаче, а «конкурент в выбранной географии» — релевантность вашей аудитории."/></h3>
+                <p className="kb-hint kb-lead">КЛИО покажет, какие вопросы клиентов уже раскрыты на страницах конкурентов, и где остаётся место для вашего материала.</p>
+                <label className="kb-field"><span className="kb-label">Тема, запрос или категория <em>{competitorFocusSource === "semantics" ? "из семантики" : competitorFocusSource === "brand" ? "из профиля бренда" : "ручной ввод"}</em></span><WorkspaceInput value={competitorQuery} onChange={(event) => { const next = event.target.value; setCompetitorQuery(next); setCompetitorFocusSource("manual"); setCompetitorNeedsRefresh(true); persistCompetitorWorkspace({ query: next, focusSource: "manual", needsRefresh: true }); }} placeholder="Например: санаторий для восстановления" autoComplete="off"/></label>
               </div>
 
-              <div className="competitor-query-row">
-                <label><span>Тема, основной запрос или категория бренда <em>{competitorFocusSource === "semantics" ? "из семантики" : competitorFocusSource === "brand" ? "из профиля бренда" : "ручной ввод"}</em></span><WorkspaceInput value={competitorQuery} onChange={(event) => { const next = event.target.value; setCompetitorQuery(next); setCompetitorFocusSource("manual"); setCompetitorNeedsRefresh(true); persistCompetitorWorkspace({ query: next, focusSource: "manual", needsRefresh: true }); }} placeholder="Например: санаторий для восстановления" autoComplete="off"/></label>
-                <div className="competitor-query-sources">
-                  <button type="button" className={competitorFocusSource === "semantics" ? "is-active" : ""} onClick={useCurrentSemanticsForCompetitors}><i>02</i><span><b>Из семантики</b><small>{semanticAnalysisReady ? semanticResult.primaryQuery : "сначала выполните анализ"}</small></span></button>
-                  <button type="button" className={competitorFocusSource === "brand" ? "is-active" : ""} onClick={useBrandForCompetitors}><i>01</i><span><b>Из бренда</b><small>{effectiveBrand.name}</small></span></button>
+              <div className="kb-sources" role="group" aria-label="Откуда взять тему">
+                <button type="button" className={`kb-tile kb-source ${competitorFocusSource === "brand" ? "is-active" : ""}`} aria-pressed={competitorFocusSource === "brand"} onClick={useBrandForCompetitors}>
+                  <span className="kb-tile-head"><span className="kb-label">Из бренда</span><span className="kb-corner" aria-hidden="true"><ArrowUpRight size={15}/></span></span>
+                  <b>01</b><small>{effectiveBrand.name}</small>
+                </button>
+                <button type="button" className={`kb-tile kb-source ${competitorFocusSource === "semantics" ? "is-active" : ""}`} aria-pressed={competitorFocusSource === "semantics"} onClick={useCurrentSemanticsForCompetitors}>
+                  <span className="kb-tile-head"><span className="kb-label">Из семантики</span><span className="kb-corner" aria-hidden="true"><ArrowUpRight size={15}/></span></span>
+                  <b>02</b><small>{semanticAnalysisReady ? semanticResult.primaryQuery : "сначала выполните анализ"}</small>
+                </button>
+              </div>
+
+              <div className="kb-tile kb-scope competitor-market-scope">
+                <KbRadar level={competitorMarketScope === "national" ? 0 : competitorMarketScope === "demand" ? 1 : 2}/>
+                <div className="kb-scope-body">
+                  <div className="kb-tile-head"><span className="kb-label">Где искать конкурентов</span></div>
+                  <div className="kb-scope-list" role="radiogroup" aria-label="Где искать конкурентов">
+                    {([["national", "Вся Россия и онлайн", "широкий круг"], ["demand", "По географии спроса", "где ищут клиенты"], ["brand", "По территории работы бренда", "где вы работаете"]] as const).map(([id, label, note], index) =>
+                      <button type="button" role="radio" key={id} aria-checked={competitorMarketScope === id} className={competitorMarketScope === id ? "is-active" : ""} onClick={() => chooseCompetitorMarketScope(id)}><i style={{ "--ring": index } as CSSProperties} aria-hidden="true"/><span><b>{label}</b><small>{note}</small></span></button>)}
+                  </div>
+                  {competitorMarketScope !== "national" && <label className="kb-field competitor-market-region"><span className="kb-label">{competitorMarketScope === "demand" ? "Где ищут ваши клиенты" : "Где вы работаете"}</span><WorkspaceInput value={competitorMarketRegion} onChange={(event) => { const next = event.target.value; setCompetitorMarketRegion(next); setCompetitorNeedsRefresh(true); persistCompetitorWorkspace({ marketRegion: next, needsRefresh: true }); }} placeholder={competitorMarketScope === "demand" ? "Например: Карелия, Санкт‑Петербург" : "Например: Россия или Москва и область"} autoComplete="off"/></label>}
+                  <small className="kb-hint">{competitorMarketScope === "national" ? "Подходит для онлайн-сервисов и брендов, которые работают по всей России." : "Можно указать регион самостоятельно. Данные из семантики и профиля только подставляются для удобства."}</small>
                 </div>
               </div>
 
-              <div className="competitor-market-scope">
-                <span>Где искать конкурентов</span>
-                <div>
-                  <button type="button" className={competitorMarketScope === "national" ? "is-active" : ""} onClick={() => chooseCompetitorMarketScope("national")}>Вся Россия и онлайн</button>
-                  <button type="button" className={competitorMarketScope === "demand" ? "is-active" : ""} onClick={() => chooseCompetitorMarketScope("demand")}>По географии спроса</button>
-                  <button type="button" className={competitorMarketScope === "brand" ? "is-active" : ""} onClick={() => chooseCompetitorMarketScope("brand")}>По территории работы бренда</button>
-                </div>
-                {competitorMarketScope !== "national" && <label className="competitor-market-region"><span>{competitorMarketScope === "demand" ? "Где ищут ваши клиенты" : "Где вы работаете"}</span><WorkspaceInput value={competitorMarketRegion} onChange={(event) => { const next = event.target.value; setCompetitorMarketRegion(next); setCompetitorNeedsRefresh(true); persistCompetitorWorkspace({ marketRegion: next, needsRefresh: true }); }} placeholder={competitorMarketScope === "demand" ? "Например: Карелия, Санкт‑Петербург" : "Например: Россия или Москва и область"} autoComplete="off"/></label>}
-                <small>{competitorMarketScope === "national" ? "Подходит для онлайн-сервисов и брендов, которые работают по всей России." : "Можно указать регион самостоятельно. Данные из семантики и профиля только подставляются для удобства."}</small>
+              <div className="kb-tile kb-count" aria-live="polite">
+                <div className="kb-tile-head"><span className="kb-label">Сайтов в матрице</span><span className="kb-chip"><i className={validCompetitorEntries >= 2 ? "is-ok" : ""}/>{validCompetitorEntries >= 2 ? "готово" : "нужно 2+"}</span></div>
+                <KbRange value={validCompetitorEntries} max={5} min={2} labels={["0", "мин. 2", "5"]}/>
+                <b className="kb-big">{validCompetitorEntries}<small>/5 сайтов</small></b>
               </div>
 
-              {competitorSerp.length > 0 && <><div className="competitor-serp-recommendation"><span>Что делать с этой выдачей</span><b>{competitorSerpRecommendation.title}</b><small>{competitorSerpRecommendation.text}</small></div><details className="competitor-serp-disclosure"><summary>Посмотреть результаты поиска <span>Top‑10</span></summary><div className="competitor-serp-card">
+              {competitorSerp.length > 0 && <><div className="competitor-serp-recommendation kb-tile kb-wide"><span>Что делать с этой выдачей</span><b>{competitorSerpRecommendation.title}</b><small>{competitorSerpRecommendation.text}</small></div><details className="competitor-serp-disclosure kb-wide"><summary>Посмотреть результаты поиска <span>Top‑10</span></summary><div className="competitor-serp-card">
                 <div><span>Результаты по текущему запросу</span><small>Это снимок выдачи: здесь могут быть ваш сайт, площадки продаж, карты, отзывы и другие страницы. Это не список конкурентов для матрицы.</small></div>
                 <ol>{competitorSerp.map((item) => <li key={`${item.rank}-${item.url}`}><b>{item.rank}</b><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a><em className={`is-${item.kind}`}>{item.kind === "brand" ? "ваш сайт" : item.kind === "competitor" ? "прямой конкурент" : item.kind === "aggregator" ? "площадка продаж" : item.kind === "candidate" ? "не отобран для матрицы" : "другой результат выдачи"}</em></li>)}</ol>
               </div></details></>}
 
-                <div className="competitor-source-list">
+                <div className="competitor-source-list kb-tile kb-wide">
                 <div className="competitor-source-head"><div><span className="field-label-help">Сайты прямых конкурентов<HelpTip label="Сайты прямых конкурентов" text="Добавьте сайты компаний с сопоставимой услугой или используйте автоматический подбор. Агрегаторы, СМИ и страницы с упоминаниями бренда не подходят."/></span></div><div className="competitor-source-actions"><button type="button" className="competitor-reset" onClick={resetCompetitorSearch} disabled={competitorDiscoveryBusy}>Очистить список</button><button type="button" className={`competitor-discover ${competitorDiscoveryBusy ? "is-busy" : ""}`} onClick={discoverCompetitors} disabled={competitorDiscoveryBusy || aiConnection !== "connected"}><Icon name="spark"/>{competitorDiscoveryBusy ? "Ищу в интернете…" : aiConnection === "connected" ? "Подобрать автоматически" : aiConnection === "checking" ? "Проверяю подключение…" : "Автопоиск не подключён"}</button></div></div>
                 {aiConnection === "disconnected" && <p className="competitor-search-status"><i>i</i><span><b>Почему ссылки не подставляются автоматически</b><small>В текущей версии не подключён реальный AI‑доступ к веб‑поиску. Поэтому КЛИО не имитирует поиск и не придумывает адреса: пока используйте ручные ссылки.</small></span></p>}
                 {competitorDiscoveryNote && <p className="competitor-discovery-note"><Icon name="check"/>{competitorDiscoveryNote}</p>}
@@ -7523,8 +7549,9 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                 <button type="button" className="competitor-add" onClick={addCompetitorEntry} disabled={competitors.length >= 5}>+ Добавить конкурента <span>{competitors.length}/5</span></button>
               </div>
 
-              <div className="competitor-setup-footer competitor-setup-footer-simple">
+              <div className="competitor-setup-footer competitor-setup-footer-simple kb-tile kb-wide kb-run">
                 <div className={`competitor-analysis-action ${competitorNeedsRefresh ? "needs-refresh" : ""}`}>
+                  <KbGauge value={validCompetitorEntries} max={5} mark={2} caption={<>{validCompetitorEntries}<small>/5</small></>}/>
                   <div className={`competitor-requirement ${validCompetitorEntries >= 2 ? "is-ready" : "is-needed"}`}><i>{validCompetitorEntries >= 2 ? <Icon name="check"/> : "2+"}</i><span><b>{validCompetitorEntries >= 2 ? "Сайтов достаточно для анализа" : "Добавьте минимум два сайта прямых конкурентов"}</b><small>{validCompetitorEntries >= 2 ? `${validCompetitorEntries} ссылок будут проверены при построении матрицы.` : aiConnection === "connected" ? "Можно вставить ссылки вручную или подобрать их автоматически." : "Сейчас доступны ручные ссылки; автопоиск появится после подключения AI‑доступа."}</small></span></div>
                   <button className={`button primary large ${competitorBusy ? "is-busy" : ""}`} type="button" onClick={analyzeCompetitors} disabled={competitorBusy}><Icon name="spark"/>{competitorBusy ? "Читаю страницы…" : workspaceAccount.researchRemaining <= 0 ? "Лимит исследований исчерпан" : competitorMode === "example" ? "Построить матрицу" : "Обновить матрицу"}</button>
                 </div>
@@ -7534,10 +7561,10 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
             </div>
 
             <div className="competitor-summary-grid">
-              <article><span>Источники</span><b>{loadedCompetitorSources}<small> / {competitorResult.competitors.length}</small></b><p>{competitorMode === "example" ? "демонстрационные страницы" : "страниц удалось прочитать"}</p></article>
-              <article><span>Темы сравнения</span><b>{competitorResult.topics.length}</b><p>связаны с запросом и задачей читателя</p></article>
-              <article className="competitor-summary-accent"><span>Возможности</span><b>{competitorResult.gaps.length}</b><p>темы, которые можно раскрыть полезнее</p></article>
-              <article><span>Для будущего материала</span><b>{selectedCompetitorTopics.length}<small> / 6</small></b><p>выбранных выводов из анализа</p></article>
+              <article><span className="kb-mini" aria-hidden="true"><KbGauge value={loadedCompetitorSources} max={Math.max(1, competitorResult.competitors.length)}/></span><span>Источники</span><b>{loadedCompetitorSources}<small> / {competitorResult.competitors.length}</small></b><p>{competitorMode === "example" ? "демонстрационные страницы" : "страниц удалось прочитать"}</p></article>
+              <article><span className="kb-mini" aria-hidden="true"><KbDots count={Math.min(25, competitorResult.topics.length)}/></span><span>Темы сравнения</span><b>{competitorResult.topics.length}</b><p>связаны с запросом и задачей читателя</p></article>
+              <article className="competitor-summary-accent"><span className="kb-mini" aria-hidden="true"><KbOrbit count={competitorResult.gaps.length}/></span><span>Возможности</span><b>{competitorResult.gaps.length}</b><p>темы, которые можно раскрыть полезнее</p></article>
+              <article><span className="kb-mini" aria-hidden="true"><KbGauge value={selectedCompetitorTopics.length} max={6}/></span><span>Для будущего материала</span><b>{selectedCompetitorTopics.length}<small> / 6</small></b><p>выбранных выводов из анализа</p></article>
             </div>
 
             <div className="competitor-matrix-card">
@@ -7589,7 +7616,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
           </section>}
 
           {activeModule === "images" && <section className="workspace-module image-generator-module" id="images" style={{ display: activeModule === "images" ? undefined : "none" }}>
-            <div className="workspace-module-heading tool-heading workspace-module-banner"><div><span>Визуальные материалы</span><h2>Генератор изображений<span className="klio-mark-dot">.</span><HelpTip label="Генератор изображений" text="Опишите, что должно быть на картинке. КЛИО создаст её и сохранит в «Материалы»."/></h2></div></div>
+            <div className="workspace-module-heading tool-heading workspace-module-banner"><div><span>Визуальные материалы</span><h2>Генератор изображений<span className="klio-mark-dot">.</span><HelpTip label="Генератор изображений" text="Опишите, что должно быть на картинке. КЛИО создаст её и сохранит в «Материалы»."/></h2></div><NoirStage module="images"/></div>
             <div className="image-generator-mode-switch" role="tablist" aria-label="Режим генератора изображений">
               <button type="button" role="tab" aria-selected={imageGeneratorMode === "create"} className={imageGeneratorMode === "create" ? "is-active" : ""} disabled={imageBusy || carouselBusy || imageReferenceBusy} onClick={startFreshImage}>
                 <span className="image-generator-mode-index">01</span><span><strong>Изображение</strong><small>Создать с нуля или по образцу</small></span>
@@ -7819,7 +7846,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
           </section>}
 
           {activeModule === "generator" && <section className="workspace-module generator-module" id="generator" style={{ display: activeModule === "generator" ? undefined : "none" }}>
-            <div className="workspace-module-heading tool-heading workspace-module-banner"><div><span>Главный экран</span><h2>Генератор текстов<span className="klio-mark-dot">.</span><HelpTip label="Генератор текстов" text="Укажите формат, тему, ключевые слова и то, что важно раскрыть. Остальные инструменты подключаются только по необходимости."/></h2></div></div>
+            <div className="workspace-module-heading tool-heading workspace-module-banner"><div><span>Главный экран</span><h2>Генератор текстов<span className="klio-mark-dot">.</span><HelpTip label="Генератор текстов" text="Укажите формат, тему, ключевые слова и то, что важно раскрыть. Остальные инструменты подключаются только по необходимости."/></h2></div><NoirStage module="generator"/></div>
             <div className={`studio ${hasGeneratedResult ? "has-result" : ""}`}>
               <aside className="brief-panel">
                 <div className="brief-step"><div className="brief-step-label"><span>Шаг 01</span><b>Бриф материала</b></div><button type="button" className="brief-reset" onClick={resetGeneratorBrief}>Начать заново</button></div>
@@ -7915,48 +7942,76 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
           </section>}
 
           {activeModule === "content-plan" && <section className="workspace-module content-plan-module" id="content-plan" style={{ display: activeModule === "content-plan" ? undefined : "none" }}>
-            <div className="workspace-module-heading tool-heading workspace-module-banner"><div><h2>План статей<span className="klio-mark-dot">.</span><HelpTip label="План статей" text="КЛИО подготовит очередь тем для сайта. Откройте любую тему, проверьте краткий план и одним нажатием отправьте её в генератор."/></h2></div></div>
+            <div className="workspace-module-heading tool-heading workspace-module-banner"><div><h2>План статей<span className="klio-mark-dot">.</span><HelpTip label="План статей" text="КЛИО подготовит очередь тем для сайта. Откройте любую тему, проверьте краткий план и одним нажатием отправьте её в генератор."/></h2></div><NoirStage module="content-plan"/></div>
             <div className="content-plan-shell">
-              <article className="content-plan-setup">
-                <div className="content-plan-setup-head">
-                  <div><span>Основа плана</span><h3 className="field-label-help">КЛИО разложит темы по отдельным статьям<HelpTip label="КЛИО разложит темы по отдельным статьям" text="Если вы пришли из раздела с запросами, КЛИО возьмёт все найденные направления. Каждая будущая статья будет отвечать на один понятный вопрос читателя — без смешения тем."/></h3></div>
-                  <span className={`status status-${contentPlanMode === "ai" ? "ai" : "example"}`}><i/>{contentPlanMode === "ai" ? "AI‑план" : aiConnection === "connected" ? "Ожидает тему" : "ИИ не подключён"}</span>
-                </div>
-
-                <div className="content-plan-query-row">
-                  <label><span>Тема или фокус <small>необязательно</small></span><WorkspaceInput value={contentPlanQuery} onChange={(event) => { const next = event.target.value; setContentPlanQuery(next); setContentPlanNeedsRefresh(true); setContentPlanError(""); persistContentPlan({ query: next, needsRefresh: true }); }} placeholder="Оставьте пустым для общего плана по вашему бизнесу" autoComplete="off"/>
-                  </label>
-                  <div className="content-plan-basis-actions">
+              <article className="content-plan-setup kb-bento">
+                <div className="kb-tile kb-hero">
+                  <div className="kb-tile-head">
+                    <span className="kb-label">Основа плана</span>
+                    <span className={`status status-${contentPlanMode === "ai" ? "ai" : "example"}`}><i/>{contentPlanMode === "ai" ? "AI‑план" : aiConnection === "connected" ? "Ожидает тему" : "ИИ не подключён"}</span>
+                  </div>
+                  <h3 className="kb-title field-label-help">КЛИО разложит темы по отдельным статьям<HelpTip label="КЛИО разложит темы по отдельным статьям" text="Если вы пришли из раздела с запросами, КЛИО возьмёт все найденные направления. Каждая будущая статья будет отвечать на один понятный вопрос читателя — без смешения тем."/></h3>
+                  <label className="kb-field"><span className="kb-label">Тема или фокус <small>необязательно</small></span><WorkspaceInput value={contentPlanQuery} onChange={(event) => { const next = event.target.value; setContentPlanQuery(next); setContentPlanNeedsRefresh(true); setContentPlanError(""); persistContentPlan({ query: next, needsRefresh: true }); }} placeholder="Оставьте пустым для общего плана по вашему бизнесу" autoComplete="off"/></label>
+                  <div className="kb-basis content-plan-basis-actions">
                     <button type="button" className={brandPlanBasisSelected ? "is-active" : ""} aria-pressed={brandPlanBasisSelected} onClick={useBrandForPlan} disabled={!useBrand || !foundationReady}><Icon name="arrow"/> По профилю бренда{brandPlanBasisSelected && <b aria-label="Выбрано">✓</b>}</button>
                     <button type="button" className={semanticPlanBasisSelected ? "is-active" : ""} aria-pressed={semanticPlanBasisSelected} onClick={applyCurrentSemanticsForPlan} disabled={!semanticAnalysisReady} title={semanticAnalysisReady ? undefined : "Сначала найдите запросы в модуле «Семантика»"}><Icon name="arrow"/> Из найденных тем{semanticPlanBasisSelected && <b aria-label="Выбрано">✓</b>}</button>
                     <HelpTip label="Из найденных тем" text={semanticAnalysisReady
                       ? "Нажмите «Из найденных тем», чтобы использовать карту запросов. Без неё КЛИО расширит план вокруг отрасли, задач аудитории и уместных сезонных поводов."
                       : <>Кнопка «Из найденных тем» включится, когда в модуле <button type="button" className="inline-text-link" onClick={() => openModule("semantics")}>«Семантика»</button> будут найдены реальные запросы — оттуда их можно передать сюда. Без них КЛИО расширит план вокруг отрасли, задач аудитории и уместных сезонных поводов.</>}/>
-                    <label className="content-plan-news-toggle"><SiteToggle checked={contentPlanNewsAware} onChange={(event) => { setContentPlanNewsAware(event.target.checked); setContentPlanNeedsRefresh(true); }}/><span>Учитывать актуальные новости отрасли</span></label>
+                  </div>
+                </div>
+
+                <div className="kb-tile kb-dial" role="group" aria-label="Количество тем">
+                  <div className="kb-tile-head"><span className="kb-label">Количество тем</span><span className="kb-unit">макс. 25</span></div>
+                  <KbDial value={contentPlanCount} max={25} unit="тем"/>
+                  <div className="kb-seg">{[10, 15, 25].map((value) => <button type="button" className={contentPlanCount === value ? "active" : ""} aria-pressed={contentPlanCount === value} onClick={() => { setContentPlanCount(value); setContentPlanNeedsRefresh(true); persistContentPlan({ count: value, needsRefresh: true }); }} key={value}>{value}</button>)}</div>
+                </div>
+
+                <div className="kb-tile kb-goal kb-goal-arc">
+                  <KbArcPicker label="Для чего план" value={contentPlanGoal}
+                    options={CONTENT_PLAN_GOALS.map((goal) => { const GoalIcon = CONTENT_PLAN_GOAL_ICONS[goal.id]; return { id: goal.id, label: goal.label, icon: <GoalIcon size={15}/> }; })}
+                    center={(() => { const GoalIcon = CONTENT_PLAN_GOAL_ICONS[contentPlanGoal]; return <GoalIcon size={20}/>; })()}
+                    onChange={(id) => { setContentPlanGoal(id); setContentPlanNeedsRefresh(true); persistContentPlan({ goal: id, needsRefresh: true }); }}/>
+                  <div className="kb-goal-read">
+                    <div className="kb-tile-head"><span className="kb-label">Для чего план</span><span className="kb-chip"><i/>{contentPlanCount} тем</span></div>
+                    <b className="kb-goal-title">{CONTENT_PLAN_GOALS.find((goal) => goal.id === contentPlanGoal)?.label}</b>
+                    <small className="kb-hint">{CONTENT_PLAN_GOALS.find((goal) => goal.id === contentPlanGoal)?.hint}</small>
+                    <KbDots count={contentPlanCount}/>
+                    <span className="kb-axis" aria-hidden="true"><small>тема 1</small><small>тема {contentPlanCount}</small></span>
+                  </div>
+                </div>
+
+                <div className={`kb-tile kb-signal ${contentPlanNewsAware ? "is-on" : ""}`}>
+                  <div className="kb-tile-head"><span className="kb-label">Новости отрасли</span><KbSignal on={contentPlanNewsAware}/></div>
+                  <b className="kb-big">{contentPlanNewsAware ? "Вкл" : "Выкл"}<small>{contentPlanNewsAware ? "свежие поводы" : "общие темы"}</small></b>
+                  <div className="kb-signal-foot">
+                    <label className="content-plan-news-toggle kb-toggle"><SiteToggle checked={contentPlanNewsAware} onChange={(event) => { setContentPlanNewsAware(event.target.checked); setContentPlanNeedsRefresh(true); }}/><span>Учитывать новости</span></label>
                     <HelpTip label="Актуальные новости" text="КЛИО сместит акцент плана на свежие отраслевые изменения, тренды и вопросы аудитории вместо общих тем — часть заголовков будет привязана к тому, что происходит в отрасли прямо сейчас."/>
                   </div>
                 </div>
 
-                <div className="content-plan-goal">
-                  <span>Для чего план</span>
-                  <div>{CONTENT_PLAN_GOALS.map((goal) => <button type="button" className={contentPlanGoal === goal.id ? "active" : ""} onClick={() => { setContentPlanGoal(goal.id); setContentPlanNeedsRefresh(true); persistContentPlan({ goal: goal.id, needsRefresh: true }); }} key={goal.id}>{goal.label}</button>)}</div>
-                  <small>{CONTENT_PLAN_GOALS.find((goal) => goal.id === contentPlanGoal)?.hint}</small>
-                </div>
-
-                <div className="content-plan-controls">
-                  <div><span>Количество тем</span><div>{[10, 15, 25].map((value) => <button type="button" className={contentPlanCount === value ? "active" : ""} onClick={() => { setContentPlanCount(value); setContentPlanNeedsRefresh(true); persistContentPlan({ count: value, needsRefresh: true }); }} key={value}>{value}</button>)}</div></div>
-                  <button className={`button primary large generation-action ${contentPlanBusy ? "is-busy" : ""}`} type="button" onClick={buildContentPlan} disabled={contentPlanBusy || aiConnection !== "connected"}><Icon name="spark"/>{contentPlanBusy ? "Собираю систему…" : aiConnection !== "connected" ? "Сначала подключите ИИ" : workspaceAccount.researchRemaining <= 0 ? "Лимит исследований исчерпан" : contentPlanResult.items.length ? "Обновить контент‑план" : "Собрать контент‑план"}</button>
-                </div>
-                {contentPlanBusy && <small className="generation-wait-note">План собирается в фоне. Можно продолжать работу — результат появится здесь автоматически.</small>}
-                {contentPlanError && <p className="generation-error" role="alert">{contentPlanError}</p>}
+                {(() => {
+                  const precision = 1 + (contentPlanQuery.trim() ? 1 : 0) + (brandPlanBasisSelected || semanticPlanBasisSelected ? 1 : 0);
+                  return <div className="kb-tile kb-run">
+                    <KbGauge value={precision} max={3} caption={<>{precision}<small>/3</small></>}/>
+                    <div className="kb-run-copy">
+                      <div className="kb-tile-head"><span className="kb-label">Точность плана</span></div>
+                      <b>{precision === 3 ? "Точный план" : precision === 2 ? "План с акцентом" : "Общий план"}</b>
+                      <small className="kb-hint">{precision === 3 ? "Тема и основа заданы — КЛИО сфокусирует каждую статью." : !contentPlanQuery.trim() ? "Укажите тему или фокус — КЛИО сделает акцент именно на нём." : "Выберите основу: профиль бренда или найденные темы."}</small>
+                    </div>
+                    <button className={`button primary large generation-action ${contentPlanBusy ? "is-busy" : ""}`} type="button" onClick={buildContentPlan} disabled={contentPlanBusy || aiConnection !== "connected"}><Icon name="spark"/>{contentPlanBusy ? "Собираю систему…" : aiConnection !== "connected" ? "Сначала подключите ИИ" : workspaceAccount.researchRemaining <= 0 ? "Лимит исследований исчерпан" : contentPlanResult.items.length ? "Обновить контент‑план" : "Собрать контент‑план"}<span className="kb-go" aria-hidden="true"><ArrowUpRight size={16}/></span></button>
+                    {contentPlanBusy && <small className="generation-wait-note">План собирается в фоне. Можно продолжать работу — результат появится здесь автоматически.</small>}
+                    {contentPlanError && <p className="generation-error" role="alert">{contentPlanError}</p>}
+                  </div>;
+                })()}
               </article>
 
               {contentPlanResult.items.length ? <>
                 <div className={`content-plan-summary ${contentPlanNeedsRefresh ? "needs-refresh" : ""}`}>
-                  <article><span>Темы</span><b>{contentPlanResult.items.length}</b><small>без дублей заголовков</small></article>
-                  <article><span>Смысловые группы</span><b>{contentPlanResult.clusters.length}</b><small>разные задачи читателя</small></article>
-                  <article><span>В работе</span><b>{contentPlanProgress.working}</b><small>переданы в генератор</small></article>
-                  <article><span>Готово</span><b>{contentPlanProgress.ready}</b><small>отмечено редактором</small></article>
+                  <article><span className="kb-mini" aria-hidden="true"><KbDots count={Math.min(25, contentPlanResult.items.length)}/></span><span>Темы</span><b>{contentPlanResult.items.length}</b><small>без дублей заголовков</small></article>
+                  <article><span className="kb-mini" aria-hidden="true"><KbOrbit count={contentPlanResult.clusters.length}/></span><span>Смысловые группы</span><b>{contentPlanResult.clusters.length}</b><small>разные задачи читателя</small></article>
+                  <article><span className="kb-mini" aria-hidden="true"><KbGauge value={contentPlanProgress.working} max={Math.max(1, contentPlanResult.items.length)}/></span><span>В работе</span><b>{contentPlanProgress.working}</b><small>переданы в генератор</small></article>
+                  <article><span className="kb-mini" aria-hidden="true"><KbGauge value={contentPlanProgress.ready} max={Math.max(1, contentPlanResult.items.length)}/></span><span>Готово</span><b>{contentPlanProgress.ready}</b><small>отмечено редактором</small></article>
                 </div>
 
                 {contentPlanArchiveStatus && <div className={`content-plan-save-status status-${contentPlanArchiveStatus}`} role="status" aria-live="polite">
@@ -7993,7 +8048,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                         <div className="content-plan-item-actions"><button type="button" onClick={() => setExpandedPlanItem(expanded ? null : item.id)}>{expanded ? "Скрыть детали" : "Показать детали"}</button><button type="button" onClick={() => sendPlanItemToGenerator(item)}>В генератор <Icon name="arrow"/></button></div>
                       </div>
                       <div className="content-plan-focus" id={`topic-preview-${item.id}`}><div className="content-plan-focus-inner">
-                        <div className="topic-cover" aria-hidden="true" style={{ backgroundImage: `url(/dialogue/card-photos/${["architecture", "ideas", "writing", "ocean"][originalIndex % 4]}.jpg)` }}><span>{String(originalIndex + 1).padStart(2, "0")} / ИДЕЯ МАТЕРИАЛА</span></div>
+                        <div className="topic-cover" aria-hidden="true" style={{ backgroundImage: `url(/noir-art/${["stack", "ideas", "writing", "visual"][originalIndex % 4]}.jpg)` }}><span>{String(originalIndex + 1).padStart(2, "0")} / ИДЕЯ МАТЕРИАЛА</span></div>
                         <div className="topic-direction"><span>Редакционный ракурс</span><p>{item.angle}</p><small>{item.objective}</small><div className="topic-keywords">{item.lsi.slice(0, 3).map(phrase => <i key={phrase}>{phrase}</i>)}</div></div>
                         <div className="topic-outline"><span>Внутри материала</span><ol>{item.structure.slice(0, 4).map((text, index) => <li key={index}><i>{String(index + 1).padStart(2, "0")}</i>{text}</li>)}</ol></div>
                       </div></div>
@@ -8037,7 +8092,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
           </section>}
 
           {activeModule === "adaptation" && <section className="workspace-module adaptation-module klio-text-desk" id="adaptation" style={{ display: activeModule === "adaptation" ? undefined : "none" }}>
-            <div className="workspace-module-heading tool-heading workspace-module-banner"><div><span>Самостоятельный инструмент · по желанию</span><h2>Редакторы КЛИО<span className="klio-mark-dot">.</span><HelpTip label="Редакторы КЛИО" text="15 режимов для готового текста: вычитка, ясность, углубление темы, пересборка, SEO, соцсети, реклама, адаптация под голос бренда и смена интонации."/></h2></div></div>
+            <div className="workspace-module-heading tool-heading workspace-module-banner"><div><span>Самостоятельный инструмент · по желанию</span><h2>Редакторы КЛИО<span className="klio-mark-dot">.</span><HelpTip label="Редакторы КЛИО" text="15 режимов для готового текста: вычитка, ясность, углубление темы, пересборка, SEO, соцсети, реклама, адаптация под голос бренда и смена интонации."/></h2></div><NoirStage module="adaptation"/></div>
             <div className="adaptation-shell">
               <article className="adaptation-input-card">
                 <div className="adaptation-card-head"><div><span>01 / Ваш текст</span><h3 className="field-label-help">Дайте словам новую форму<HelpTip label="Вставьте готовый текст" text="Поле увеличивается вместе с текстом, а для длинного материала включает внутреннюю прокрутку. Исходник не перезаписывается."/></h3></div><b>{adaptationSource.trim().length.toLocaleString("ru-RU")} знаков</b></div>
@@ -8082,7 +8137,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
           {activeModule === "publications" && <section className="workspace-module publications-module" id="publications" style={{ display: activeModule === "publications" ? undefined : "none" }}>
             <div className="workspace-module-heading tool-heading workspace-module-banner">
               <div><h2>Публикации<span className="klio-mark-dot">.</span><HelpTip label="Публикации" text="Ставьте готовый материал в календарь на нужную дату, время и канал — публикация уходит в VK и Telegram прямо из КЛИО. Выберите день, чтобы открыть его план. Дни можно листать стрелками, свайпом или горизонтальным жестом тачпада. Telegram поддерживает текст и изображения; VK — текст и изображения как документ, а после подключения фото — как фотографию."/></h2></div>
-            </div>
+            <NoirStage module="publications"/></div>
 
             {!activeBrandId ? <p className="publications-empty-note">Сначала выберите или создайте бренд слева — каналы и календарь публикаций привязаны к нему.</p> : <>
               {pubChannels.length === 0 && workspaceAccount.lifetimeGenerationsUsed > 0 && renderAdviceTip("publications-connect-channel", <>У вас уже есть готовые материалы, а канал ещё не подключён — нажмите «+ Подключить канал» ниже, и я смогу ставить публикации в календарь прямо в VK или Telegram.</>)}
@@ -8158,7 +8213,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
         </div>
         <div className="hero-visual editorial-hero-board">
           <div className="editorial-board-top"><span>КЛИО / ВАША РЕДАКЦИЯ</span><span>От идеи до публикации ↗</span></div>
-          <div className="editorial-cover"><span>Голос вашего бренда</span><div className="editorial-asterisk" aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i} style={{rotate:`${i*45}deg`}}/>)}</div><h2>Есть идея.<br/>Будет история<span>.</span></h2><small>Тексты с характером. Контент со смыслом.</small></div>
+          <div className="editorial-cover"><span>Голос вашего бренда</span><div className="editorial-asterisk" aria-hidden="true"><KlioKMark/></div><h2>Есть идея.<br/>Будет история<span>.</span></h2><small>Тексты с характером. Контент со смыслом.</small></div>
           <div className="editorial-board-notes"><div><span>01 / ОСНОВА</span><b>Ваш бренд.<br/>Ваш голос.</b><small>Узнаваемо в каждом тексте</small></div><div><span>02 / РЕЗУЛЬТАТ</span><b>Готово<br/>к публикации ↗</b><small>Текст, визуал и нужный формат</small></div></div>
         </div>
       </div>

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useEffectEvent, useId, useRef, useState, useSyn
 import { Building2, FolderClosed, CalendarDays, Plus, ArrowUpRight, History, UserRound } from "lucide-react";
 import { DialogueRailToggle } from "./dialogue-rail-toggle";
 import { DialogueAssistantThread } from "./dialogue-assistant-thread";
+import { DialogueStudioActions, DialogueStudioAgents, DialogueStudioBar, DialogueStudioFiles } from "./dialogue-studio";
 import { createDialogueSession } from "./dialogue-session";
 import { DialogueHistory } from "./dialogue-history";
 import { DialogueModal } from "./dialogue-modal";
@@ -493,9 +494,18 @@ function NativeWorkspace(props: DialogueWorkspaceProps) {
     }
   }
 
+  const activeTool = selectedTool === "image" && generationSettings.imageKind === "carousel" ? "carousel" : selectedTool;
+  function chooseTool(tool: string | null) {
+    if (imageUploading) return;
+    session.setImageSource(null);
+    setSelectedTool(tool);
+    if (tool === "image" || tool === "carousel") changeSetting("imageKind", tool === "carousel" ? "carousel" : "single");
+    setSettingsExpanded(false);
+  }
+
   return (
     <div
-      className={`klio-chatkit-shell klio-glass ${railOpen ? "rail-open" : ""}`}
+      className={`klio-chatkit-shell klio-glass klio-studio ${railOpen ? "rail-open" : ""}`}
       hidden={!props.visible}
     >
       <aside className="klio-chatkit-rail" aria-label="Разделы КЛИО">
@@ -593,6 +603,8 @@ function NativeWorkspace(props: DialogueWorkspaceProps) {
         >
           ☰
         </button>
+          <DialogueStudioBar brandName={props.brandName} brandId={props.brandId} brands={props.brands} disabled={snapshot.sending || actionBusy} tool={activeTool}
+            onBrandChange={props.onBrandChange} onManageBrands={() => props.onNavigate("brand")} onNew={() => void startNewThread()} onTool={chooseTool}/>
           <div className="klio-chatkit-toolbar-spacer" />
           <DialogueResultsMenu
             key={activeThreadId || "new"}
@@ -611,6 +623,7 @@ function NativeWorkspace(props: DialogueWorkspaceProps) {
           <button className="klio-chatkit-history-button" type="button" aria-label="История диалогов" title="История диалогов" disabled={!chatReady} onClick={() => void openRecentThread()}>
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 11a9 9 0 1 1 3 7M3 4v7h7M12 7v5l3 2" /></svg>
           </button>
+          <DialogueStudioActions disabled={!chatReady} onHistory={() => void openRecentThread()} onPublications={() => props.onNavigate("publications")} onMaterials={() => props.onNavigate("history")} onBrand={() => props.onNavigate("brand")}/>
         </div>
         {(notice || error || snapshot.error) && (
           <div
@@ -621,7 +634,7 @@ function NativeWorkspace(props: DialogueWorkspaceProps) {
             {snapshot.error && snapshot.selectedId && <button type="button" onClick={() => void session.refresh()}>Обновить диалог</button>}
           </div>
         )}
-        <DialogueAssistantThread key={snapshot.view} session={session} snapshot={snapshot} tool={selectedTool === "image" && generationSettings.imageKind === "carousel" ? "carousel" : selectedTool} onTool={(tool) => { if (imageUploading) return; session.setImageSource(null); setSelectedTool(tool); if (tool === "image" || tool === "carousel") changeSetting("imageKind", tool === "carousel" ? "carousel" : "single"); setSettingsExpanded(false); }} attachment={<DialogueImageAttachment key={snapshot.view} source={imageSource} url={imageSource ? dialogueImageSourceUrl(imageSource, snapshot.thread?.data) : ""} busy={imageUploading || actionBusy || snapshot.sending} onBusy={(busy) => setUpload({ view: snapshot.view, busy })} onChange={source => { session.setImageSource(source); if (source) { setSelectedTool("image"); changeSetting("imageKind", "single"); } }} />} onSend={sendText} busy={actionBusy || imageUploading} onAction={(type, cardId, slideIndex) => { if (activeThreadId) void handleWidgetAction({ type, payload: { threadId: activeThreadId, cardId, slideIndex } }); }} onProfile={(messageId) => void applyProfile(messageId)} options={
+        <DialogueAssistantThread key={snapshot.view} session={session} snapshot={snapshot} tool={activeTool} onTool={chooseTool} attachment={<DialogueImageAttachment key={snapshot.view} source={imageSource} url={imageSource ? dialogueImageSourceUrl(imageSource, snapshot.thread?.data) : ""} busy={imageUploading || actionBusy || snapshot.sending} onBusy={(busy) => setUpload({ view: snapshot.view, busy })} onChange={source => { session.setImageSource(source); if (source) { setSelectedTool("image"); changeSetting("imageKind", "single"); } }} />} onSend={sendText} busy={actionBusy || imageUploading} onAction={(type, cardId, slideIndex) => { if (activeThreadId) void handleWidgetAction({ type, payload: { threadId: activeThreadId, cardId, slideIndex } }); }} onProfile={(messageId) => void applyProfile(messageId)} options={
 <div className="klio-chatkit-composer-options">
 
           <label className="klio-chatkit-brand-context">
@@ -671,6 +684,8 @@ function NativeWorkspace(props: DialogueWorkspaceProps) {
         </small>
         </div>
         } />
+        <DialogueStudioAgents tool={activeTool} onTool={(tool) => { chooseTool(tool); requestAnimationFrame(() => document.querySelector<HTMLTextAreaElement>(".klio-chatkit-shell .klio-aui-input")?.focus()); }}/>
+        <DialogueStudioFiles brandName={props.brandName} brandLogoUrl={props.brandLogoUrl} onMaterials={() => props.onNavigate("history")} onBrand={() => props.onNavigate("brand")}/>
         <span className="klio-chatkit-thread-state" aria-live="polite">
           {actionBusy
             ? "Выполняем…"

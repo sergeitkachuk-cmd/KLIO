@@ -9,7 +9,7 @@ html:root body .cinematic-home .kl-opening>span { font-size:8px; letter-spacing:
 html:root body .cinematic-home .kl-nav {
   width:var(--nav-width,min(1440px,calc(100vw - 80px))); top:var(--nav-top,52px);
   border-radius:var(--nav-radius,16px); padding:10px 12px 10px 20px;
-  background:#211a20d9; will-change:width; gap:25px;
+  background:var(--klio-glass-deep); will-change:width; gap:25px;
 }
 html:root body .cinematic-home .kl-nav>.kl-logo { margin-right:auto; }
 html:root body .cinematic-home .kl-nav>nav { margin-inline:auto; }

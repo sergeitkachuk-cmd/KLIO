@@ -9861,15 +9861,8 @@ footer nav a {
   min-width: 0;
 }
 
-.adaptation-goals > article:not(.active) > button {
+.adaptation-goals > article > button {
   flex: 1;
-}
-
-.adaptation-goals > article.active {
-  grid-column: 1 / -1;
-}
-
-.adaptation-goals button {
   display: grid;
   grid-template-columns: 22px minmax(0, 1fr);
   gap: 9px;
@@ -23709,3 +23702,19 @@ html:not([data-theme="light"]) .site-shell > footer nav a:hover {
    dialogue chat shell yet - that UI was rewritten wholesale (NativeWorkspace
    / klio-chatkit-*) after this was first built against the older one, and
    redoing it against the new component tree is its own separate task. */
+
+/* Brand scrollbars, every page. Chrome's overlay scrollbar grew into a wide
+   light-grey track on hover over the dark UI; a set scrollbar-color switches
+   it to a slim classic bar: a soft white thumb on a clear track (ink thumb
+   on paper). scrollbar-width stays overridable (:where) so bars hidden on
+   purpose with scrollbar-width:none keep hidden. */
+:where(html, html *) { scrollbar-width:thin; }
+html, html * { scrollbar-color:rgba(255,255,255,.24) transparent !important; }
+html[data-theme="light"]:not(:has(main:is(.cinematic-home,.auth-shell))),
+html[data-theme="light"]:not(:has(main:is(.cinematic-home,.auth-shell))) * { scrollbar-color:rgba(0,0,0,.28) transparent !important; }
+/* keep previously hidden scrollbars hidden (webkit-only hiding stops working once scrollbar-color is set) */
+.workspace-sidebar nav.workspace-module-navigation,
+.workspace-history-filters,
+.workspace-shell.is-dialogue .dialogue-module-rail,
+.use-cases-track { scrollbar-width:none !important; }
+@media (max-width: 900px) { .workspace-sidebar nav { scrollbar-width:none !important; } }

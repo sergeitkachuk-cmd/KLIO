@@ -14,8 +14,8 @@
   display:flex; align-items:center; justify-content:center; gap:9px; height:84px; min-height:84px; padding:10px 4px;
   border:0; border-radius:17px; background:transparent!important; color:var(--ck-muted); box-shadow:none!important; transform-origin:0 0;
 }
-:root .workspace-shell:is(.is-dialogue,.is-professional) .calendar-morph .glass-calendar-grid.is-compact .glass-calendar-day.is-selected { background:var(--ui-action)!important; color:var(--ui-action-text)!important; }
-:root[data-theme="light"] .workspace-shell:is(.is-dialogue,.is-professional) .calendar-morph .glass-calendar-grid.is-compact .glass-calendar-day.is-selected { background:var(--ui-action)!important; color:var(--ui-action-text)!important; }
+:root .workspace-shell:is(.is-dialogue,.is-professional) .calendar-morph .glass-calendar-grid.is-compact .glass-calendar-day.is-selected { background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; }
+:root[data-theme="light"] .workspace-shell:is(.is-dialogue,.is-professional) .calendar-morph .glass-calendar-grid.is-compact .glass-calendar-day.is-selected { background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; }
 :root .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-grid.is-compact .glass-calendar-day.is-selected :is(small,span) { color:inherit!important; }
 :root .workspace-shell:is(.is-dialogue,.is-professional) .calendar-morph .glass-calendar-grid.is-compact :is(.calendar-morph-weekday,.calendar-morph-dot) { display:block; }
 :root .workspace-shell:is(.is-dialogue,.is-professional) .calendar-morph .glass-calendar-grid.is-compact .calendar-morph-weekday { font-size:12px; line-height:1; text-transform:uppercase; color:inherit; }
@@ -45,7 +45,7 @@
 :root .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-post-excerpt { font-size:13px; line-height:1.7; color:#e4d0cb; -webkit-line-clamp:3; }
 :root .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-post-foot { margin-top:auto; padding-top:12px; border-top:1px solid #ffffff16; }
 :root .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-post-foot em { border-radius:999px; background:#ffffff12; padding:5px 9px; font-size:9px; }
-:root .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph :is(.glass-calendar-add,.glass-calendar-day-add) { color:var(--ui-action-text)!important; }
+:root .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph :is(.glass-calendar-add,.glass-calendar-day-add) { color:var(--glass-selected-ink)!important; }
 :root .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph :is(.glass-calendar-add,.glass-calendar-day-add)>:is(span,svg) { color:inherit!important; }
 :root body .workspace-shell:is(.is-dialogue,.is-professional) #publications:has(.calendar-morph.is-day-open)>.workspace-module-heading { display:flex!important; }
 @keyframes calendar-plan-enter { from { opacity:0; translate:0 20px; } to { opacity:1; translate:0 0; } }
@@ -79,7 +79,7 @@
 @media(hover:hover) { :root body .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-day-add:hover>span { max-width:145px; margin-left:8px; opacity:1; } }
 @media(max-width:720px) { .calendar-day-navigation.is-expanded { grid-template-columns:26px minmax(0,1fr) 26px; gap:4px; }:root .workspace-shell:is(.is-dialogue,.is-professional) .calendar-morph .calendar-day-step { width:26px; height:32px; min-height:32px; }.calendar-morph-caption>span { font-size:11px; } }
 @media(prefers-reduced-motion:reduce) { :root body .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-day-add>span { transition:none; } }
-:root body .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-day-title>.glass-calendar-day-add { background:var(--ui-action)!important; color:var(--ui-action-text)!important; }
+:root body .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-day-title>.glass-calendar-day-add { background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; backdrop-filter:var(--glass-frost); box-shadow:var(--glass-selected-shadow)!important; }
 /* Publication titles stay attached to their dates in both calendar states. */
 .calendar-event-count { display:none; }
 :root body .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-day { min-height:128px; padding:12px 10px; }
@@ -91,7 +91,7 @@
 :root body .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-grid.is-compact .glass-calendar-day-events { display:grid!important; width:100%; margin-top:3px; gap:7px; }
 :root body .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-grid.is-compact .calendar-morph-dot { display:none; }
 :root body .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-grid.is-compact .glass-calendar-day.has-publications:not(.is-selected) { background:var(--glass-control)!important; }
-:root[data-theme="light"] body .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-grid.is-compact .glass-calendar-day.is-selected { background:var(--ui-action)!important; color:var(--ui-action-text)!important; }
+:root[data-theme="light"] body .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-grid.is-compact .glass-calendar-day.is-selected { background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; }
 @media(max-width:720px) {
   :root body .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-day { min-height:94px; padding:9px 3px; }
   :root body .workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-day-events,
@@ -116,7 +116,7 @@ html:root body main.workspace-shell:is(.is-dialogue,.is-professional) #publicati
 html:root body main.workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-grid:not(.is-compact) .glass-calendar-day-events { gap:8px; }
 html:root body main.workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-add {
   display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px;
-  padding:11px 18px; background:var(--ui-action)!important; color:var(--ui-action-text)!important;
+  padding:11px 18px; background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; backdrop-filter:var(--glass-frost); box-shadow:var(--glass-selected-shadow)!important;
   border:0; border-radius:999px; white-space:nowrap;
 }
 @media(max-width:720px) {
@@ -125,6 +125,8 @@ html:root body main.workspace-shell:is(.is-dialogue,.is-professional) #publicati
 }
 
 html:root body main.workspace-shell:is(.is-dialogue,.is-professional) #publications .calendar-morph .glass-calendar-grid.is-compact .glass-calendar-day.is-selected {
-  background:var(--ui-action)!important;
-  color:var(--ui-action-text)!important;
+  background:var(--glass-selected-surface)!important;
+  color:var(--glass-selected-ink)!important;
+  box-shadow:var(--glass-selected-shadow)!important;
+  text-shadow:var(--glass-selected-text-shadow);
 }

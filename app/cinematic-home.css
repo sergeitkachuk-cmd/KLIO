@@ -1,5 +1,5 @@
 html:root body main.cinematic-home {
-  --kl-bg:#151115; --kl-panel:#211b21; --kl-text:#fff2e9; --kl-muted:#b6a2ad; --kl-line:#e6bdd21e; --kl-gold:#f2c580; --kl-rose:#e8afc2;
+  --kl-bg:#151115; --kl-panel:var(--klio-glass-panel); --kl-text:#fff2e9; --kl-muted:#d9c5d2; --kl-line:var(--klio-glass-line); --kl-gold:#f2c580; --kl-rose:#e8afc2;
   position:relative; isolation:isolate; width:100%; min-height:100dvh; overflow:clip;
   background:var(--kl-bg); color:var(--kl-text); font-family:var(--font-sans),sans-serif;
   -webkit-font-smoothing:antialiased;
@@ -14,7 +14,7 @@ html:root body .cinematic-home :is(a,button,summary):focus-visible { outline:2px
 html:root body .cinematic-home .kl-section { position:relative; width:100%; max-width:1280px; margin:0 auto; padding:110px 48px; }
 html:root body .cinematic-home .kl-announcement { display:flex; align-items:center; justify-content:space-between; min-height:34px; padding:8px 36px; border-bottom:1px solid var(--kl-line); font-size:9px; color:var(--kl-muted); letter-spacing:.03em; }
 html:root body .cinematic-home .kl-announcement a { display:flex; align-items:center; gap:6px; }
-html:root body .cinematic-home .kl-nav { display:flex; align-items:center; justify-content:space-between; gap:26px; position:fixed; z-index:100; top:52px; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100% - 32px); padding:8px 9px 8px 16px; background:#211a20e8; backdrop-filter:blur(20px); border:1px solid #e7bfd729; border-radius:999px; box-shadow:0 8px 40px #0003; }
+html:root body .cinematic-home .kl-nav { display:flex; align-items:center; justify-content:space-between; gap:26px; position:fixed; z-index:100; top:52px; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100% - 32px); padding:8px 9px 8px 16px; background:var(--klio-glass-deep); backdrop-filter:blur(20px); border:1px solid #e7bfd729; border-radius:999px; box-shadow:0 8px 40px #0003; }
 html:root body .cinematic-home .kl-logo { display:flex; align-items:center; gap:10px; flex:none; font-size:20px; font-weight:650; letter-spacing:-.06em; line-height:1; }
 html:root body .cinematic-home .kl-logo>span>b { color:var(--kl-rose); }
 html:root body .cinematic-home .kl-mark { display:block; position:relative; width:96px; height:96px; flex:none; }
@@ -25,8 +25,8 @@ html:root body .cinematic-home .kl-mark-small>i { width:2px; height:8px; left:11
 html:root body .cinematic-home .kl-nav>nav { display:flex; align-items:center; gap:22px; }
 html:root body .cinematic-home .kl-nav>nav a { padding:9px 0; font-size:10px; color:#d8c7cf; white-space:nowrap; transition:color .2s; }
 html:root body .cinematic-home .kl-nav>nav a:hover { color:#fff; }
-html:root body .cinematic-home .kl-nav-cta { display:flex; align-items:center; gap:10px; padding:11px 17px; background:var(--kl-gold); color:#382719; border-radius:999px; font-size:15px; font-weight:600; white-space:nowrap; transition:background .25s; }
-html:root body .cinematic-home .kl-nav-cta:hover { background:#ffe0aa; }
+html:root body .cinematic-home .kl-nav-cta { display:flex; align-items:center; gap:10px; padding:11px 17px; background:var(--glass-selected-surface); color:var(--glass-selected-ink); border-radius:999px; font-size:15px; font-weight:600; white-space:nowrap; transition:background .25s; }
+html:root body .cinematic-home .kl-nav-cta:hover { background:var(--klio-glass-hover); }
 html:root body .cinematic-home .kl-menu-toggle { display:none; }
 html:root body .cinematic-home .kl-label { display:inline-flex; align-items:center; justify-content:center; gap:8px; width:fit-content; padding:7px 11px; border:1px solid var(--kl-line); border-radius:999px; font-size:9px; color:var(--kl-muted); font-weight:500; letter-spacing:.03em; background:#ffffff03; }
 html:root body .cinematic-home .kl-label>i { width:5px; height:5px; border-radius:50%; background:var(--kl-rose); box-shadow:0 0 10px #f2b0c64d; }
@@ -36,10 +36,10 @@ html:root body .cinematic-home .kl-hero h1 { margin:22px 0 24px; font-size:clamp
 html:root body .cinematic-home .kl-hero h1>span { color:var(--kl-rose); }
 html:root body .cinematic-home .kl-hero-copy>p { color:var(--kl-muted); font-size:14px; line-height:1.9; }
 html:root body .cinematic-home .kl-actions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:24px; margin-top:26px; }
-html:root body .cinematic-home .kl-button { display:inline-flex; align-items:center; justify-content:center; gap:22px; min-height:44px; padding:13px 21px; border:1px solid var(--kl-line); border-radius:999px; background:#ffffff05; color:var(--kl-text); font-size:16px; font-weight:550; text-align:center; transition:background .25s,transform .25s; }
-html:root body .cinematic-home .kl-button-gold { background:var(--kl-gold); border-color:transparent; color:#3a281c; box-shadow:0 4px 30px #edb57414; }
+html:root body .cinematic-home .kl-button { display:inline-flex; align-items:center; justify-content:center; gap:22px; min-height:44px; padding:13px 21px; border:1px solid var(--kl-line); border-radius:999px; background:var(--klio-glass-control); color:var(--kl-text); font-size:16px; font-weight:550; text-align:center; transition:background .25s,transform .25s; }
+html:root body .cinematic-home .kl-button-gold { background:var(--glass-selected-surface); border-color:var(--glass-selected-line); color:var(--glass-selected-ink); }
 html:root body .cinematic-home .kl-button:hover { transform:translateY(-2px); background:#ffffff12; }
-html:root body .cinematic-home .kl-button-gold:hover { background:#ffdaa2; }
+html:root body .cinematic-home .kl-button-gold:hover { background:var(--klio-glass-hover); }
 html:root body .cinematic-home .kl-text-link { display:inline-flex; align-items:center; gap:9px; color:#d5bbc7; font-size:16px; transition:color .25s; }
 html:root body .cinematic-home .kl-text-link:hover { color:#fff4e8; }
 html:root body .cinematic-home .kl-beam { position:absolute; pointer-events:none; top:0; right:-10%; width:60%; height:530px; opacity:.75; filter:blur(12px); transform:rotate(-32deg) translateY(-40%); background:radial-gradient(ellipse at 55% 50%,#f6c28d40,transparent 27%),linear-gradient(transparent 43%,#eaaec110 47%,#f1bc8c66 49%,#ffda9c9c 50%,#b9538233 53%,transparent 59%); }
@@ -166,11 +166,11 @@ html:root body .cinematic-home .kl-pricing { padding-top:120px; }
 html:root body .cinematic-home .kl-billing { display:flex; width:max-content; max-width:100%; gap:4px; padding:5px; margin:-20px auto 35px; border:1px solid var(--kl-line); border-radius:999px; background:#ffffff03; }
 html:root body .cinematic-home .kl-billing button { display:flex; align-items:center; justify-content:center; gap:8px; padding:10px 18px; border:0; border-radius:999px; background:transparent; font-size:10px; color:var(--kl-muted); transition:background .25s,color .25s; }
 html:root body .cinematic-home .kl-billing small { font-size:8px; color:#b8899f; }
-html:root body .cinematic-home .kl-billing button[aria-pressed=true] { background:var(--kl-gold); color:#473023; }
+html:root body .cinematic-home .kl-billing button[aria-pressed=true] { background:var(--glass-selected-surface); color:var(--glass-selected-ink); }
 html:root body .cinematic-home .kl-billing button[aria-pressed=true] small { color:inherit; }
 html:root body .cinematic-home .kl-price-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
-html:root body .cinematic-home .kl-price-grid>article { display:flex; flex-direction:column; align-items:flex-start; position:relative; padding:28px; border:1px solid var(--kl-line); border-radius:24px; background:#211a2180; }
-html:root body .cinematic-home .kl-price-grid>article.kl-price-featured { border-color:#dbb48870; background:radial-gradient(ellipse at 100% 0,#a16b7025,transparent 70%),#241c24; }
+html:root body .cinematic-home .kl-price-grid>article { display:flex; flex-direction:column; align-items:flex-start; position:relative; padding:28px; border:1px solid var(--kl-line); border-radius:24px; background:var(--kl-panel); }
+html:root body .cinematic-home .kl-price-grid>article.kl-price-featured { border-color:#dbb48870; background:radial-gradient(ellipse at 100% 0,#a16b704f,transparent 70%),var(--kl-panel); }
 html:root body .cinematic-home .kl-price-badge { position:absolute; top:20px; right:20px; padding:5px 8px; border-radius:999px; color:#e8c08c; background:#e9ae7012; font-size:7px; }
 html:root body .cinematic-home .kl-price-index { color:#b798aa; font-size:8px; text-transform:uppercase; letter-spacing:.1em; }
 html:root body .cinematic-home .kl-price-grid h3 { font-size:28px; margin:30px 0 10px; }
@@ -183,7 +183,7 @@ html:root body .cinematic-home .kl-price-grid ul { display:flex; flex-direction:
 html:root body .cinematic-home .kl-price-grid li { display:flex; align-items:flex-start; gap:8px; color:var(--kl-muted); font-size:10px; line-height:1.6; }
 html:root body .cinematic-home .kl-price-grid li svg { color:#ba8ca2; flex:none; margin-top:1px; }
 html:root body .cinematic-home .kl-price-grid .kl-button { width:100%; margin-top:auto; font-size:10px; }
-html:root body .cinematic-home .kl-price-featured .kl-button { color:#483124; background:var(--kl-gold); border-color:transparent; }
+html:root body .cinematic-home .kl-price-featured .kl-button { color:var(--glass-selected-ink); background:var(--glass-selected-surface); border-color:var(--glass-selected-line); }
 html:root body .cinematic-home .kl-payment-note { margin-top:25px; text-align:center; color:#8d7587; font-size:9px; }
 html:root body .cinematic-home .kl-faq { max-width:960px; padding-top:60px; }
 html:root body .cinematic-home .kl-faq-list details { border-top:1px solid var(--kl-line); }
@@ -343,4 +343,4 @@ html:root body:has(main.cinematic-home) .cookie-consent-copy strong { color:#f7e
 html:root body:has(main.cinematic-home) .cookie-consent-copy p { color:#c3a9b8!important; }
 html:root body:has(main.cinematic-home) .cookie-consent-copy a { color:#efc18a!important; }
 html:root body:has(main.cinematic-home) .cookie-consent-secondary { background:transparent!important; border:1px solid #d8b5cb33!important; color:#e7cadb!important; }
-html:root body:has(main.cinematic-home) .cookie-consent-primary { background:#f2c580!important; color:#3a281d!important; border:1px solid transparent!important; }
+html:root body:has(main.cinematic-home) .cookie-consent-primary { background:var(--glass-on-pale-surface)!important; color:var(--glass-on-pale-ink)!important; border:1px solid #9f62774d!important; }

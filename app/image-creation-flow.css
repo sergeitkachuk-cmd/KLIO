@@ -11,6 +11,7 @@ html:root body main.workspace-shell.is-professional #images .image-generator-ref
 html:root body main.workspace-shell.is-professional #images .image-generator-reference-heading strong { font-size:16px; color:var(--pro-text); font-weight:500; }
 html:root body main.workspace-shell.is-professional #images .image-generator-reference-actions { gap:10px; }
 html:root body main.workspace-shell.is-professional #images .image-generator-reference-actions :is(.button,.pub-image-picker-trigger) { min-height:42px; padding:10px 16px; font-size:15px; white-space:normal; line-height:1.3; text-align:center; }
+html:root body main.workspace-shell.is-professional #images .image-generator-reference-actions :is(.button.ghost,.pub-image-picker-trigger):not(:active) { box-shadow:var(--glass-button-shadow)!important; }
 html:root body main.workspace-shell.is-professional #images .image-prompt-card { width:100%; min-width:0; }
 html:root body main.workspace-shell.is-professional #images .image-prompt-card>label { display:block; margin-bottom:12px; font-size:17px; font-weight:500; }
 html:root body main.workspace-shell.is-professional #images #image-prompt { min-height:156px; height:156px; padding:20px; border-radius:22px; font-size:18px; line-height:1.6; }
@@ -18,10 +19,12 @@ html:root body main.workspace-shell.is-professional #images .image-format-preset
 html:root body main.workspace-shell.is-professional #images :is(.image-edit-quick-heading,.image-generator-style-heading) { margin-bottom:12px; }
 html:root body main.workspace-shell.is-professional #images :is(.image-edit-quick-heading,.image-generator-style-heading) .field-label-help { font-size:17px; font-weight:500; color:var(--pro-text); }
 html:root body main.workspace-shell.is-professional #images .image-format-preset-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-html:root body main.workspace-shell.is-professional #images .image-format-preset-grid>.button { display:flex; justify-content:flex-start; gap:12px; min-height:70px; padding:12px 14px; border-radius:16px; text-align:left; white-space:normal; font-size:15px; line-height:1.3; box-shadow:none; }
+html:root body main.workspace-shell.is-professional #images .image-format-preset-grid>.button { display:flex; justify-content:flex-start; gap:12px; min-height:70px; padding:12px 14px; border:1px solid var(--pro-line); border-radius:16px; text-align:left; white-space:normal; font-size:15px; line-height:1.3; box-shadow:none; }
 html:root body main.workspace-shell.is-professional #images .image-format-preset-grid>.button>span:last-child { min-width:0; }
+html:root body main.workspace-shell.is-professional #images .image-format-preset-grid>.button:not(.is-selected):not(:active) { box-shadow:var(--glass-button-shadow)!important; }
 html:root body main.workspace-shell.is-professional #images .image-format-shape { display:block; width:22px; max-height:30px; border:1.5px solid currentColor; border-radius:4px; flex-shrink:0; opacity:.75; }
 html:root body main.workspace-shell.is-professional #images .image-format-preset-grid small { display:block; font-size:12px; margin-top:5px; color:inherit!important; opacity:.65; }
+html:root body main.workspace-shell.is-professional #images .image-format-preset-grid>.button.is-selected small { opacity:.9; }
 html:root body main.workspace-shell.is-professional #images .image-custom-size { display:flex; align-items:center; gap:12px; margin-top:12px; font-size:14px; font-weight:400; color:var(--pro-muted); }
 html:root body main.workspace-shell.is-professional #images .image-custom-size input { min-width:0; flex:1; max-width:230px; padding:12px 14px; font-size:15px; }
 html:root body main.workspace-shell.is-professional #images .image-generator-settings { gap:20px; }
@@ -49,14 +52,14 @@ html:root body main.workspace-shell.is-professional #images .image-generator-for
 .creation-flow-crossing { opacity:0; transition:opacity .4s; }
 .creation-flow-crossing>path { stroke:currentColor; stroke-opacity:.2; stroke-width:1; }
 .creation-flow-crossing>circle { fill:currentColor; }
-.creation-flow-core { position:absolute; top:50%; left:50%; display:grid; place-items:center; width:32px; height:32px; transform:translate(-50%,-50%); border:1px solid var(--pro-line); border-radius:50%; background:var(--pro-bg); font-size:19px; transition:box-shadow .4s,color .4s; }
+.creation-flow-core { position:absolute; top:50%; left:50%; display:grid; place-items:center; width:32px; height:32px; transform:translate(-50%,-50%); border:1px solid var(--pro-line); border-radius:50%; background:var(--pro-tray); font-size:19px; transition:box-shadow .4s,color .4s; }
 [data-flow-active="true"] .creation-flow-crossing,.image-creation-flow[data-busy="true"] .creation-flow-crossing { opacity:1; }
 [data-flow-active="true"] .creation-flow-core,.image-creation-flow[data-busy="true"] .creation-flow-core { box-shadow:0 0 28px color-mix(in srgb,var(--pro-action) 30%,transparent); }
 [data-flow-active="true"] .creation-flow-trace,.image-creation-flow[data-busy="true"] .creation-flow-trace { opacity:1; }
 @keyframes creation-thread-travel { to { stroke-dashoffset:-685; } }
 html:root body main.workspace-shell.is-professional #images .image-generator-preview { position:sticky; top:24px; grid-column:3; grid-row:1; padding:0; }
 html:root body main.workspace-shell.is-professional #images .image-generator-empty { position:relative; min-height:540px; height:min(640px,72vh); width:100%; border:1px solid var(--pro-line); border-radius:30px; overflow:hidden; padding:70px 24px 40px; gap:14px; background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--pro-action) 9%,transparent),transparent 65%); color:var(--pro-muted); }
-html:root body main.workspace-shell.is-professional #images .image-generator-empty>strong { font-size:clamp(20px,2vw,27px); font-weight:500; letter-spacing:-.035em; color:var(--pro-text); }
+html:root body main.workspace-shell.is-professional #images .image-generator-empty>strong { font-family:var(--font-display),Georgia,serif; font-size:clamp(23px,2.2vw,32px); font-weight:500; letter-spacing:-.025em; color:var(--pro-text); }
 html:root body main.workspace-shell.is-professional #images .image-generator-empty>span { max-width:300px; font-size:15px; line-height:1.6; }
 html:root body main.workspace-shell.is-professional #images .image-canvas-caption { position:absolute; inset:22px 24px auto; display:flex; justify-content:space-between; gap:12px; font-size:13px; }
 .image-canvas-sketch { width:190px; height:210px; position:relative; margin:12px auto 30px; }
@@ -102,7 +105,7 @@ html:root body main.workspace-shell.is-professional #images .image-generator-emp
 #images .canvas-sample-sun { top:16%; right:18%; width:27%; aspect-ratio:1; border-radius:50%; background:#ffe4b5; }
 #images .canvas-sample-hill { width:145%; height:65%; border-radius:50% 50% 0 0; bottom:-20%; background:var(--sample-back); transform:rotate(-22deg); left:-35%; }
 #images .canvas-sample-hill.is-front { background:var(--sample-front); left:8%; bottom:-33%; transform:rotate(25deg); }
-#images .canvas-sample-photo { position:absolute; inset:0; background:url('/dialogue/card-photos/ocean.jpg') center/cover; opacity:0; }
+#images .canvas-sample-photo { position:absolute; inset:0; background:url('/noir-art/visual.jpg') center/cover; opacity:0; }
 #images .canvas-sample-index { position:absolute; top:18px; left:18px; font:500 9px/1.2 Arial,sans-serif; letter-spacing:.14em; }
 #images .canvas-sample-type { position:absolute; left:18px; right:16px; top:39%; text-align:left; }
 #images .canvas-sample-type small { display:block; font:500 8px/1.3 Arial,sans-serif; letter-spacing:.12em; margin-bottom:9px; color:inherit; }

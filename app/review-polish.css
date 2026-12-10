@@ -1,6 +1,6 @@
 /* Corrections from the November interface review. Keep these scoped to the
    affected controls; editorial artwork keeps its own palette. */
-html:root { --ui-surface:#292229; --ui-field:#322a32; --ui-line:#715d6a66; --ui-text:#fff3ed; --ui-muted:#c4afb8; --ui-accent:#ffcc83; }
+html:root { --ui-surface:var(--klio-glass-popup); --ui-field:var(--klio-glass-field); --ui-line:var(--klio-glass-line); --ui-text:#fff3ed; --ui-muted:#d9c5d2; --ui-accent:#ffcc83; }
 html:root[data-theme=light] { --ui-surface:#fffaf6; --ui-field:#f3ece8; --ui-line:#7c657346; --ui-text:#392d36; --ui-muted:#76646e; --ui-accent:#ad7040; }
 html:root body .klio-help-surface {
   position:fixed; inset:auto; z-index:5000; box-sizing:border-box; margin:0;
@@ -85,7 +85,7 @@ html:root body .image-lightbox-overlay.image-lightbox-with-actions .image-lightb
 html:root body .klio-aui-history-list { display:flex; flex-direction:column; gap:10px; margin:0; padding:0; list-style:none; }
 html:root body .klio-aui-history-list>li { padding:0; border:0; }
 html:root body .klio-aui-history-list>li>button { display:block; width:100%; min-height:44px; padding:12px 16px; border:1px solid var(--ui-line); border-radius:14px!important; background:var(--ui-field)!important; color:var(--ui-text)!important; text-align:left; overflow-wrap:anywhere; }
-html:root body .klio-aui-history-list>li>button:is(:hover,:focus-visible,[aria-current=page]) { background:var(--ui-accent)!important; color:#302012!important; }
+html:root body .klio-aui-history-list>li>button:is(:hover,:focus-visible,[aria-current=page]) { background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; backdrop-filter:var(--glass-frost); box-shadow:var(--glass-selected-shadow)!important; }
 html:root body .klio-chatkit-recent ul { gap:8px!important; }
 html:root body .composer-file-attachment { padding:10px 14px 0; }
 html:root body .composer-file-attachment .klio-aui-attach-trigger { display:inline-flex; align-items:center; gap:8px; padding:8px 12px; min-height:40px; border:1px solid var(--ui-line); border-radius:12px; color:var(--ui-text); background:var(--ui-field); font:inherit; font-size:13px; }

@@ -3,11 +3,82 @@ html:root {
   --field-focus:#cf9b72;
   --field-focus-ring:rgba(207,155,114,.22);
   --warm-rule:rgba(225,194,174,.24);
+  --klio-canvas:#261c23;
+  --klio-glass-panel:linear-gradient(145deg,#edb5ad17,#9d67701c);
+  --klio-glass-field:linear-gradient(145deg,#a7757b30,#6e424d39);
+  --klio-glass-deep:linear-gradient(145deg,#65444ce8,#3c2935f5);
+  --klio-glass-popup:#403038;
+  --klio-glass-line:#f7d8d638;
+  --klio-glass-control:radial-gradient(ellipse at 30% 0%,#d1a49326,transparent 72%),linear-gradient(155deg,#28191b5c,#29192373 65%,#8d65643b);
+  --klio-glass-hover:radial-gradient(ellipse at 28% 0%,#d1a4934f,transparent 74%),linear-gradient(155deg,#32201f59,#301e2770 62%,#8f65634d);
+  --glass-frost:blur(24px) saturate(115%);
+  --glass-button-line:#d8b0a32e;
+  --glass-button-shadow:inset 0 1px 1px #f8d1bd24,inset 0 0 12px #b78a7b2c,0 3px 9px #150b1530;
+  --glass-selected-surface:radial-gradient(ellipse at 50% 46%,#2a171c46 22%,#bb8d7f44 75%,#c9a18b68 100%),linear-gradient(155deg,#9c746748,#301d265c 56%,#9c746e62);
+  --glass-selected-line:#eac2ad55;
+  --glass-selected-shadow:inset 0 1px 1px #ffe6d244,inset 0 0 17px #ddb5a65c,inset 0 -8px 18px #bb897b47,0 6px 15px #1c0c173c;
+  --glass-selected-ink:#fff9f5;
+  --glass-selected-text-shadow:0 0 9px #ffe1d27a,0 1px 2px #250e17a1;
+  --glass-on-pale-surface:radial-gradient(ellipse at 50% 48%,#fff5ee22 22%,#d0a4ac49 100%),linear-gradient(145deg,#fff3ebbc,#ead2d591 68%,#d8b0b68f);
+  --glass-on-pale-ink:#432b36;
 }
+
 html:root[data-theme=light] {
   --field-focus:#9a684a;
   --field-focus-ring:rgba(154,104,74,.18);
   --warm-rule:rgba(100,75,58,.24);
+}
+html:root[data-theme=light] body:has(main:is(.workspace-shell,.account-page,.examples-page,.invoice-page)) {
+  --klio-glass-control:linear-gradient(165deg,#fffdfac4,#e7cbd34d 72%,#eed6d982);
+  --klio-glass-hover:linear-gradient(165deg,#fff6f3d9,#e7bcc77c 72%,#f0cbd394);
+  --glass-button-line:#88606c55;
+  --glass-button-shadow:inset 0 1px 4px #fff9,inset 0 -7px 16px #f6e2e8bf,0 4px 12px #57283f14;
+  --glass-selected-surface:var(--glass-on-pale-surface);
+  --glass-selected-line:#9f62777a;
+  --glass-selected-shadow:inset 0 1px 2px #ffffffb3,inset 0 0 15px #fff0e8ba,0 4px 12px #6b405721;
+  --glass-selected-ink:var(--glass-on-pale-ink);
+  --glass-selected-text-shadow:0 0 8px #fff6f2;
+}
+
+html:root body main:is(.cinematic-home,.login-editorial,.account-page,.examples-page,.invoice-page) :is(h1,h2,h3),
+html:root body main.workspace-shell :is(.workspace-heading,.workspace-module-banner,.image-brief-heading,.adaptation-card-head,.text-desk-manuscript,.klio-aui-welcome) :is(h1,h2,h3),
+html:root body main.workspace-shell :is(.image-generator-empty,.text-desk-plan,.editorial-desk) :is(h2,h3) {
+  font-family:var(--font-display),Georgia,serif;
+  font-weight:500;
+  letter-spacing:-.025em;
+}
+
+/* Blur the surface behind the glass while keeping the label sharp. */
+html:root body main.workspace-shell :is(.button,.pub-image-picker-trigger,.module-select-trigger,.klio-chatkit-new,.klio-aui-send,.glass-calendar-day-add,.klio-rail-toggle),
+html:root body main.workspace-shell .adaptation-goals>article>button,
+html:root body main.workspace-shell :is(.image-format-preset-grid,.image-generator-style-picker,.image-generator-mode-switch,.generator-mode-switch)>button,
+html:root body main.workspace-shell :is(.workspace-mode-switch button,.workspace-sidebar nav>a.active,.klio-chatkit-rail nav>button[aria-current=page]),
+html:root body .cinematic-home :is(.kl-button,.kl-nav-cta,.kl-billing button,.kl-example-week button),
+html:root body .login-editorial .button,
+html:root body .examples-page .button.primary,
+html:root body :is(.account-upgrade,.launch-discount-banner-cta,.account-billing-buttons button,.account-billing-buttons a,.invoice-primary,.cookie-consent-primary) {
+  border-color:var(--glass-button-line);
+  box-shadow:var(--glass-button-shadow)!important;
+  -webkit-backdrop-filter:var(--glass-frost);
+  backdrop-filter:var(--glass-frost);
+}
+html:root body main.workspace-shell :is(.button.ghost,.pub-image-picker-trigger,.klio-chatkit-new),
+html:root body main.workspace-shell :is(.image-generator-mode-switch,.generator-mode-switch)>button,
+html:root body .cinematic-home .kl-button,
+html:root body .account-page .account-billing-buttons :is(button + button,a) {
+  background:var(--klio-glass-control);
+}
+html:root body main.workspace-shell :is(.button,.pub-image-picker-trigger,.module-select-trigger):not(:disabled):active,
+html:root body main.workspace-shell :is(.button.primary,.generation-submit,.image-generator-submit),
+html:root body .cinematic-home :is(.kl-nav-cta,.kl-button-gold,.kl-price-featured .kl-button,.kl-billing button[aria-pressed=true]),
+html:root body .examples-page .button.primary,
+html:root body .login-editorial .button.primary,
+html:root body .account-page :is(.account-upgrade,.account-billing-buttons button:first-child) {
+  background:var(--glass-selected-surface)!important;
+  border-color:var(--glass-selected-line)!important;
+  color:var(--glass-selected-ink)!important;
+  box-shadow:var(--glass-selected-shadow)!important;
+  text-shadow:var(--glass-selected-text-shadow)!important;
 }
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) :is(.advice-tip,.brand-menu-trigger>i,.semantic-waiting-mark>span,.competitor-query-row>label) {
   border-color:var(--warm-rule)!important;
@@ -18,8 +89,8 @@ html:root body main.workspace-shell:is(.is-professional,.is-dialogue) .advice-ti
 html:root body :is(.module-select-list,.account-menu,.brand-menu-list,.cookie-consent,.cookie-consent-secondary) {
   border-color:var(--warm-rule)!important;
 }
-html:root body .cookie-consent-primary {
-  background:#efbf79!important; border-color:#efbf79!important; color:#30271c!important;
+html:root body :is(.cookie-consent-primary,.invoice-primary) {
+  background:var(--glass-on-pale-surface)!important; border-color:#9f62774d!important; color:var(--glass-on-pale-ink)!important;
 }
 html:root body :is(.auth-card,.invoice-card,.account-card) :is(input,textarea,select):focus-visible {
   border-color:var(--field-focus)!important; outline-color:var(--field-focus)!important;
@@ -30,18 +101,16 @@ html:root body :is(.auth-card,.invoice-card,.account-card) :is(input,textarea,se
   border-color:rgba(151,119,96,.24)!important;
 }
 /* Interactive backgrounds and foregrounds are a pair, including body portals. */
-html:root { --choice-hover:#ffcc83; --choice-hover-text:#302012; }
-html:root[data-theme=light] { --choice-hover:#f5c481; --choice-hover-text:#442916; }
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) .module-select:not(.module-select-topic-status)>.module-select-trigger:is(:hover,:focus-visible),
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) .module-select.is-open:not(.module-select-topic-status)>.module-select-trigger,
 html:root body:has(main.workspace-shell:is(.is-professional,.is-dialogue)) .module-select-list[role=listbox]>button:is(:hover,:focus-visible,[aria-selected=true]) {
-  background:var(--choice-hover)!important; color:var(--choice-hover-text)!important;
-  -webkit-text-fill-color:var(--choice-hover-text)!important;
+  background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important;
+  -webkit-text-fill-color:var(--glass-selected-ink)!important;
 }
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) .module-select:not(.module-select-topic-status)>.module-select-trigger:is(:hover,:focus-visible) :is(b,em,span),
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) .module-select.is-open:not(.module-select-topic-status)>.module-select-trigger :is(b,em,span),
 html:root body:has(main.workspace-shell:is(.is-professional,.is-dialogue)) .module-select-list[role=listbox]>button:is(:hover,:focus-visible,[aria-selected=true]) :is(span,em) {
-  color:var(--choice-hover-text)!important; -webkit-text-fill-color:var(--choice-hover-text)!important;
+  color:var(--glass-selected-ink)!important; -webkit-text-fill-color:var(--glass-selected-ink)!important;
 }
 html:root body main.workspace-shell.is-professional :is(.brand-menu-list>button,.account-menu-list button,.account-menu-list a):is(:hover,:focus-visible) {
   background:var(--pro-selected)!important; color:var(--pro-text)!important;
@@ -60,8 +129,10 @@ html:root body main.workspace-shell:is(.is-professional,.is-dialogue) :is(
   .image-generator-template-picker,.image-format-preset-grid,.adaptation-goals,.editor-tone-picker,
   .workspace-history-filters,.editorial-view-switch,.publications-editor-modal
 ) button:is(.active,.is-active,.is-selected,[aria-pressed=true],[aria-selected=true]) {
-  background:var(--choice-hover)!important; color:var(--choice-hover-text)!important;
-  -webkit-text-fill-color:var(--choice-hover-text)!important;
+  background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important;
+  border-color:var(--glass-selected-line)!important; box-shadow:var(--glass-selected-shadow)!important;
+  text-shadow:var(--glass-selected-text-shadow)!important;
+  -webkit-text-fill-color:var(--glass-selected-ink)!important;
 }
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) :is(
   #generator,#images,#adaptation,#history,.publications-editor-modal
@@ -69,20 +140,20 @@ html:root body main.workspace-shell:is(.is-professional,.is-dialogue) :is(
   .image-generator-template-picker,.image-format-preset-grid,.adaptation-goals,.editor-tone-picker,
   .workspace-history-filters,.editorial-view-switch,.publications-editor-modal
 ) button:is(.active,.is-active,.is-selected,[aria-pressed=true],[aria-selected=true]) :is(b,strong,span,small,i,em) {
-  color:var(--choice-hover-text)!important; -webkit-text-fill-color:var(--choice-hover-text)!important;
+  color:var(--glass-selected-ink)!important; -webkit-text-fill-color:var(--glass-selected-ink)!important; text-shadow:inherit!important;
 }
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) #history :is(.workspace-history-filters,.editorial-view-switch) button:is(.active,[aria-pressed=true]) {
-  background:var(--choice-hover)!important; color:var(--choice-hover-text)!important;
-  -webkit-text-fill-color:var(--choice-hover-text)!important;
+  background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important;
+  -webkit-text-fill-color:var(--glass-selected-ink)!important;
 }
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) .competitor-query-sources>button>i {
-  background:var(--choice-hover)!important; color:var(--choice-hover-text)!important;
+  background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important;
 }
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) #publications .glass-calendar-day.is-selected :is(.glass-calendar-day-number,.calendar-morph-weekday) {
-  color:var(--choice-hover-text)!important; -webkit-text-fill-color:var(--choice-hover-text)!important;
+  color:var(--glass-selected-ink)!important; -webkit-text-fill-color:var(--glass-selected-ink)!important;
 }
 /* Account popovers are outside module surfaces and need their own complete palette. */
-html:root { --menu-panel:#251d20; --menu-ink:#fff3eb; }
+html:root { --menu-panel:var(--klio-glass-popup); --menu-ink:#fff3eb; }
 html:root[data-theme=light] { --menu-panel:#fffefa; --menu-ink:#403b3d; }
 html:root body:has(main.workspace-shell) .account-menu .account-menu-list {
   background:var(--menu-panel)!important; color:var(--menu-ink)!important;
@@ -91,11 +162,11 @@ html:root body:has(main.workspace-shell) .account-menu .account-menu-list :is(a,
   color:var(--menu-ink)!important; -webkit-text-fill-color:var(--menu-ink)!important;
 }
 html:root body:has(main.workspace-shell) .account-menu .account-menu-list :is(a,button):is(:hover,:focus-visible) {
-  background:var(--choice-hover)!important; color:var(--choice-hover-text)!important;
-  -webkit-text-fill-color:var(--choice-hover-text)!important;
+  background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important;
+  -webkit-text-fill-color:var(--glass-selected-ink)!important;
 }
 html:root body:has(main.workspace-shell) .account-menu .account-menu-list :is(a,button):is(:hover,:focus-visible) :is(b,span,em,small) {
-  color:var(--choice-hover-text)!important; -webkit-text-fill-color:var(--choice-hover-text)!important;
+  color:var(--glass-selected-ink)!important; -webkit-text-fill-color:var(--glass-selected-ink)!important;
 }
 /* Closed cards remain readable against the daylight workspace. */
 html:root[data-theme=light] body main.workspace-shell #content-plan .content-plan-deck .content-plan-item:not([data-scroll-active=true]) {
@@ -110,18 +181,18 @@ html:root body main.workspace-shell.is-dialogue .workspace-content #history .wor
 html:root body main.workspace-shell.is-dialogue .workspace-content #history .editorial-materials .editorial-view-switch>button[aria-pressed=true],
 html:root body main.workspace-shell.is-dialogue .workspace-content #history .module-select>.module-select-trigger:is(:hover,:focus-visible),
 html:root body main.workspace-shell.is-dialogue .workspace-content #history .module-select.is-open>.module-select-trigger {
-  background:var(--choice-hover)!important; color:var(--choice-hover-text)!important;
-  -webkit-text-fill-color:var(--choice-hover-text)!important;
+  background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important;
+  -webkit-text-fill-color:var(--glass-selected-ink)!important;
 }
 html:root body main.workspace-shell.is-dialogue .workspace-content #history .module-select>.module-select-trigger:is(:hover,:focus-visible) :is(b,em),
 html:root body main.workspace-shell.is-dialogue .workspace-content #history .module-select.is-open>.module-select-trigger :is(b,em) {
-  color:var(--choice-hover-text)!important; -webkit-text-fill-color:var(--choice-hover-text)!important;
+  color:var(--glass-selected-ink)!important; -webkit-text-fill-color:var(--glass-selected-ink)!important;
 }
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) #publications .glass-calendar-day.is-selected :is(.glass-calendar-event,.calendar-event-count) {
-  background:transparent!important; color:var(--choice-hover-text)!important; -webkit-text-fill-color:var(--choice-hover-text)!important;
+  background:transparent!important; color:var(--glass-selected-ink)!important; -webkit-text-fill-color:var(--glass-selected-ink)!important;
 }
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) #publications .glass-calendar-day.is-selected :is(.glass-calendar-event,.calendar-event-count) :is(span,b,small) {
-  color:var(--choice-hover-text)!important; -webkit-text-fill-color:var(--choice-hover-text)!important;
+  color:var(--glass-selected-ink)!important; -webkit-text-fill-color:var(--glass-selected-ink)!important;
 }
 html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-item .content-plan-item-actions>button:not(:last-child) {
   color:var(--topic-ink)!important; -webkit-text-fill-color:var(--topic-ink)!important;
@@ -136,8 +207,8 @@ html:root[data-theme=light] body main.workspace-shell.is-professional .workspace
 /* These filters also match legacy :not() rules with unusually high specificity. */
 html:root body main.workspace-shell.is-dialogue .workspace-layout.is-dialogue-module-layout .workspace-content #history .workspace-history-toolbar .workspace-history-filters[role=group]>button.active,
 html:root body main.workspace-shell.is-dialogue .workspace-layout.is-dialogue-module-layout .workspace-content #history .editorial-materials .editorial-view-switch>button[aria-pressed=true] {
-  background:var(--choice-hover)!important; color:var(--choice-hover-text)!important;
-  -webkit-text-fill-color:var(--choice-hover-text)!important;
+  background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important;
+  -webkit-text-fill-color:var(--glass-selected-ink)!important;
 }
 
 /* Shared confirmations across both workspaces and public pages. */

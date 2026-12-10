@@ -14,7 +14,7 @@
   :root body .workspace-shell.is-dialogue[data-rail-collapsed=true] .klio-chatkit-rail-head { width:44px; min-height:44px; padding:0; justify-content:center; }
   :root body .workspace-shell.is-dialogue[data-rail-collapsed=true] .klio-glass-rail-caption,
   :root body .workspace-shell.is-dialogue[data-rail-collapsed=true] .klio-chatkit-recent { display:none!important; }
-  :root body .workspace-shell.is-dialogue[data-rail-collapsed=true] button.klio-rail-toggle { flex:none; width:44px; height:44px; min-height:44px; background:var(--ui-action)!important; color:var(--ui-action-text)!important; }
+  :root body .workspace-shell.is-dialogue[data-rail-collapsed=true] button.klio-rail-toggle { flex:none; width:44px; height:44px; min-height:44px; background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; backdrop-filter:var(--glass-frost); box-shadow:var(--glass-selected-shadow)!important; }
   :root body .workspace-shell.is-dialogue[data-rail-collapsed=true] .klio-chatkit-rail>.klio-chatkit-new { flex:none; width:44px; height:44px; min-height:44px; padding:0; gap:0; font-size:0; justify-content:center; border-radius:50%; background:var(--ui-tray)!important; }
   :root body .workspace-shell.is-dialogue[data-rail-collapsed=true] .klio-glass-new-icon { display:grid; place-items:center; flex:none; width:44px; height:44px; padding:0; background:transparent!important; color:var(--ui-text)!important; }
   :root body .workspace-shell.is-dialogue[data-rail-collapsed=true] .klio-chatkit-rail>nav { flex:none; display:grid; grid-template-columns:44px; gap:5px; padding:5px; margin:0; border-radius:999px; background:var(--ui-tray); }

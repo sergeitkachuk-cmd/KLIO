@@ -478,23 +478,19 @@
 :root .workspace-shell.is-dialogue .klio-glass .has-glowing-caret .klio-aui-input { caret-color:transparent; }
 :root .workspace-shell.is-dialogue .klio-glass .klio-glass-input-panel:before,
 :root .workspace-shell.is-dialogue .klio-glass .klio-glass-input-panel:after { display:none; }
-/* Raspberry light from the lower left against a charcoal canvas. */
 :root:not([data-theme="light"]) body:has(.workspace-shell.is-dialogue > .klio-glass) { background:radial-gradient(ellipse at 0 100%,#6c1b30,#21151d 55%,#161316); }
 :root:not([data-theme="light"]) body .workspace-shell.is-dialogue:has(> .klio-glass) {
-  --ck-bg:#161316; --ck-rail:rgba(25,18,24,.46); --ck-panel:rgba(63,29,42,.35); --ck-hover:rgba(255,208,219,.08);
-  --ck-text:#fff3f5; --ck-muted:#cbb1ba; --ck-line:rgba(246,215,226,.17);
-  --glass-surface:linear-gradient(135deg,rgba(255,231,205,.09),rgba(145,81,65,.04) 48%,rgba(36,18,27,.16));
-  --glass-elevated:linear-gradient(145deg,rgba(245,209,185,.15),rgba(143,76,64,.09) 50%,rgba(39,20,27,.22));
+  --ck-bg:var(--klio-canvas); --ck-rail:#81678f30; --ck-panel:var(--klio-glass-panel); --ck-hover:#f2d1ed22;
+  --ck-text:#fff3f5; --ck-muted:#d9c5d2; --ck-line:var(--klio-glass-line);
   --glass-highlight:rgba(255,224,232,.28); --glass-accent:#ffb1c0; --glass-on-accent:#45232d;
-  background:radial-gradient(ellipse 82% 95% at -10% 90%,rgba(254,46,75,.96) 0%,rgba(254,46,75,.7) 24%,rgba(254,46,75,.15) 53%,transparent 75%),radial-gradient(ellipse at 24% 52%,rgba(255,96,126,.42),transparent 56%),linear-gradient(155deg,#171216 4%,#4d1d2a 46%,#21141c 80%,#0f0e0e 100%)!important;
+  background:radial-gradient(ellipse 82% 95% at -10% 90%,#fe2e4bf5 0%,#fe2e4bb3 24%,#fe2e4b26 53%,transparent 75%),radial-gradient(ellipse at 24% 52%,#ff607e6b,transparent 56%),linear-gradient(155deg,#171216 4%,#4d1d2a 46%,#21141c 80%,#0f0e0e 100%)!important;
 }
 :root:not([data-theme="light"]) body:has(.workspace-shell.is-dialogue > .klio-glass) {
   --glass-edge-shadow:inset 0 1px 1px #ffe5d62b,inset 1px 0 7px #edbda816,inset -1px -1px 6px #c5787613,0 3px 10px #18060b14;
   --glass-edge-active:inset 0 1px 2px #fff0df4d,inset 2px 0 10px #ffceb82e,inset -2px -1px 9px #ec9b8624,0 0 12px #edb39c11;
 }
-:root:not([data-theme="light"]) .workspace-shell.is-dialogue .klio-glass .klio-glass-input-panel { background:rgba(22,19,26,.69); border-color:rgba(255,224,232,.3); box-shadow:0 8px 24px #21050c14; }
+:root:not([data-theme="light"]) .workspace-shell.is-dialogue .klio-glass .klio-glass-input-panel { background:var(--klio-glass-field); border-color:var(--klio-glass-line); box-shadow:0 8px 24px #21050c14; }
 :root:not([data-theme="light"]) .workspace-shell.is-dialogue .klio-glass .klio-glass-input-panel:focus-within { border-color:rgba(255,218,193,.48); box-shadow:0 8px 24px #21050c14; }
-:root:not([data-theme="light"]) .workspace-shell.is-dialogue .klio-glass .klio-chatkit-rail { background:linear-gradient(155deg,rgba(25,18,24,.5),rgba(26,18,27,.4))!important; }
 :root:not([data-theme="light"]) .workspace-shell.is-dialogue .klio-glass .klio-aui-welcome h1>span { color:#ffc1ce; }
 :root:not([data-theme="light"]) .workspace-shell.is-dialogue .klio-glass :is(.klio-aui-icon,.klio-aui-send) { background:var(--glass-surface); border-color:var(--glass-highlight); }
 :root[data-theme="light"] .klio-glass-caret:before { background:radial-gradient(ellipse at 17% 50%,rgba(255,172,138,.85),rgba(237,108,88,.53) 24%,rgba(213,83,78,.23) 48%,transparent 78%); opacity:1; }
@@ -530,9 +526,9 @@
 }
 /* Dark glass controls match the writing surface; each history row is one item. */
 :root:not([data-theme="light"]) body .workspace-shell.is-dialogue:has(> .klio-glass) {
-  --glass-control:rgba(22,19,26,.69); --glass-control-hover:rgba(39,24,34,.82); --glass-popup:#211820fa;
-  --glass-surface:linear-gradient(140deg,rgba(31,23,31,.67),rgba(22,19,26,.65));
-  --glass-elevated:linear-gradient(140deg,rgba(53,30,43,.74),rgba(32,23,33,.76));
+  --glass-control:var(--klio-glass-control); --glass-control-hover:var(--klio-glass-hover); --glass-popup:var(--klio-glass-popup);
+  --glass-surface:var(--klio-glass-panel);
+  --glass-elevated:var(--klio-glass-hover);
 }
 :root[data-theme="light"] body .workspace-shell.is-dialogue:has(> .klio-glass) {
   --glass-control:rgba(255,246,240,.7); --glass-control-hover:rgba(255,249,245,.9); --glass-popup:#fff1eafa;
@@ -575,7 +571,7 @@
 @keyframes klio-glass-arrive { from { opacity:0; translate:0 9px; } to { opacity:1; translate:0 0; } }
 @keyframes klio-glass-materialize { from { opacity:0; translate:0 12px; } to { opacity:1; translate:0 0; } }
 @media(prefers-reduced-motion:reduce) { .klio-glass *, .klio-glass *:before, .klio-glass *:after { animation:none!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }
-.klio-dialogue-preview-badge { position:fixed; bottom:3px; left:50%; transform:translateX(-50%); z-index:75; display:flex; align-items:center; gap:18px; max-width:calc(100% - 24px); white-space:nowrap; font:400 7px/1.5 var(--font-sans),Arial,sans-serif; color:#a4b8bd; padding:4px 10px; border-radius:9px; background:#102129b3; border:1px solid #d2f3f414; backdrop-filter:blur(12px); }
-.klio-dialogue-preview-badge a { color:#cbe2e5; text-decoration:none; }
+.klio-dialogue-preview-badge { position:fixed; bottom:3px; left:50%; transform:translateX(-50%); z-index:75; display:flex; align-items:center; gap:18px; max-width:calc(100% - 24px); white-space:nowrap; font:400 7px/1.5 var(--font-sans),Arial,sans-serif; color:#a8a8a8; padding:4px 10px; border-radius:9px; background:#0e0e0eb8; border:1px solid #ffffff14; backdrop-filter:blur(12px); }
+.klio-dialogue-preview-badge a { color:#6fd08f; text-decoration:none; }
 
 :root .klio-glass.klio-chatkit-shell[hidden] { display:none!important; }

@@ -11,7 +11,7 @@ import { HelpTip } from "./help-tip";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AssistantRuntimeProvider, ComposerPrimitive, MessagePrimitive, ThreadPrimitive, useExternalStoreRuntime, type ThreadMessageLike } from "@assistant-ui/react";
 import { MarkdownTextPrimitive } from "@assistant-ui/react-markdown";
-import { ArrowDown, ArrowUp, Copy, ImageIcon, Images, Lightbulb, MessageCircle, SquarePen, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Copy, ImageIcon, ImagePlus, Images, Lightbulb, MessageCircle, SquarePen, X } from "lucide-react";
 import { isStandaloneImage, type DialogueCard } from "./dialogue-model";
 import { DialogueResultActions, imageDownloadUrl } from "./dialogue-result-actions";
 import { DialogueWritingField } from "./dialogue-writing-field";
@@ -44,6 +44,9 @@ export function DialogueAssistantThread({ session, snapshot, tool, onTool, onSen
   const sendDisabled = Boolean(loading || busy || running || (snapshot.selectedId && !thread));
   const emptyTopics = tool === "topics" && !draft.trim();
   const [menuOpen, setMenuOpen] = useState(false);
+  // The file picker lives in the tools menu; it is offered only while the
+  // attachment slot shows its (hidden) trigger, i.e. nothing is attached yet.
+  const [canAttach, setCanAttach] = useState(false);
   const [copyNotice, setCopyNotice] = useState("");
   const picker = useRef<HTMLDivElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
@@ -98,6 +101,11 @@ export function DialogueAssistantThread({ session, snapshot, tool, onTool, onSen
     return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", key); };
   }, [menuOpen]);
   const activeTool = TOOLS.find((item) => item.id === tool) || TOOLS[0];
+  // Same hidden trigger the tools menu uses for "Добавить файл".
+  const attachPicture = () => {
+    const trigger = document.querySelector<HTMLButtonElement>(".klio-glass-input-panel .klio-aui-attach-trigger:not(:disabled)");
+    if (trigger) trigger.click(); else input.current?.focus();
+  };
   const empty = !messages.length && !loading && !running;
   const composerPanel = useRef<HTMLDivElement>(null);
   const previousPosition = useRef<{ empty: boolean; top: number } | null>(null);
@@ -166,14 +174,17 @@ export function DialogueAssistantThread({ session, snapshot, tool, onTool, onSen
           <div className="klio-glass-floating-ideas" aria-label="Предложения для начала диалога">
             <button type="button" className="klio-glass-floating-card is-story" onClick={() => { session.setDraft("Помоги рассказать историю моего бренда"); onTool("text"); input.current?.focus(); }}>
               <span>История бренда</span><small>Найти свои слова</small>
-              <span className="klio-card-photo-frame is-floating"><Image src="/dialogue/card-photos/writing.jpg" alt="" fill sizes="140px" unoptimized/></span>
+              <span className="klio-card-photo-frame is-floating"><Image src="/noir-art/writing.jpg" alt="" fill sizes="140px" unoptimized/></span>
             </button>
             <button type="button" className="klio-glass-floating-card is-visual" onClick={() => { session.setDraft("Помоги придумать визуальную концепцию для моего бренда"); onTool("image"); input.current?.focus(); }}>
               <span>Визуальная идея</span><small>Посмотреть иначе</small>
-              <span className="klio-card-photo-frame is-floating"><Image src="/dialogue/card-photos/ocean.jpg" alt="" fill sizes="140px" unoptimized/></span>
+              <span className="klio-card-photo-frame is-floating"><Image src="/noir-art/visual.jpg" alt="" fill sizes="140px" unoptimized/></span>
             </button>
           </div>
+          <span className="klio-studio-canvas-tag is-left" aria-hidden="true">КЛИО<b>Диалоговый режим</b></span>
+          <span className="klio-studio-canvas-tag is-right" aria-hidden="true">Студия</span>
           <h1>Приступим<span>?</span></h1>
+          <p className="klio-studio-canvas-sub">Спросите, поручите задачу или выберите агента</p>
         </div>}
         <div className="klio-aui-messages">
           <ThreadPrimitive.Messages>{({ message }) => {
@@ -210,11 +221,16 @@ export function DialogueAssistantThread({ session, snapshot, tool, onTool, onSen
               <span className="klio-glass-tool-name">{label}</span>
               <span className="klio-glass-tool-description">{"description" in item ? String(item.description) : ""}</span>
               <span className={`klio-card-photo-frame is-${id}`} aria-hidden="true">
-                <Image src={`/dialogue/card-photos/${id === "topics" ? "ideas" : id === "text" ? "writing" : id === "image" ? "ocean" : "architecture"}.jpg`} alt="" fill sizes="(max-width: 720px) 100px, 140px" unoptimized/>
+                <Image src={`/noir-art/${id === "topics" ? "ideas" : id === "text" ? "writing" : id === "image" ? "visual" : "stack"}.jpg`} alt="" fill sizes="(max-width: 720px) 100px, 140px" unoptimized/>
                 {id === "carousel" && <span className="klio-card-photo-pages"><i/><i/><i/></span>}
               </span>
               <span className="klio-glass-tool-arrow" aria-hidden="true">↗</span>
             </button>)}
+            {/* Studio layout only (wide screens): photo tiles around the canvas
+                and a shortcut to attach a picture to the request. */}
+            <span className="klio-studio-deco is-r0a" aria-hidden="true"/>
+            <span className="klio-studio-deco is-r0b" aria-hidden="true"/>
+            <button type="button" className="klio-studio-add-pill" onClick={attachPicture}><ImagePlus size={14}/>Добавить фото</button>
           </div>}
           <div ref={composerPanel} className="klio-glass-input-panel">
           {attachment}
@@ -240,12 +256,14 @@ export function DialogueAssistantThread({ session, snapshot, tool, onTool, onSen
             </DialogueWritingField>
             <div className="klio-aui-compose-tools">
               <div className="klio-aui-picker" ref={picker}>
-                <button type="button" className="klio-aui-icon" aria-label="Открыть меню задач" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><svg className="klio-aui-tool-menu-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="7" cy="7" r="4"/><circle cx="17" cy="7" r="4"/><circle cx="7" cy="17" r="4"/><circle cx="17" cy="17" r="4"/></svg></button>
+                <button type="button" className="klio-aui-icon" aria-label="Открыть меню задач" aria-expanded={menuOpen} onClick={() => { setCanAttach(Boolean(composerPanel.current?.querySelector(".klio-aui-attach-trigger:not(:disabled)"))); setMenuOpen(!menuOpen); }}><svg className="klio-aui-tool-menu-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="7" cy="7" r="4"/><circle cx="17" cy="7" r="4"/><circle cx="7" cy="17" r="4"/><circle cx="17" cy="17" r="4"/></svg></button>
                 {menuOpen && <div className="klio-aui-tool-menu" aria-label="Режим генерации">
                   {TOOLS.map(({ id, label, Icon }) => <button type="button" key={id} aria-pressed={(tool || "chat") === id} onClick={() => { onTool(id); setMenuOpen(false); input.current?.focus(); }}><Icon size={18} />{label}</button>)}
+                  {canAttach && <button type="button" className="klio-aui-tool-menu-attach" title="PNG, JPEG или WEBP до 15 МБ" onClick={() => { setMenuOpen(false); composerPanel.current?.querySelector<HTMLButtonElement>(".klio-aui-attach-trigger")?.click(); }}><ImagePlus size={18} />Добавить файл</button>}
                 </div>}
               </div>
-              {tool && tool !== "chat" && <button type="button" className="klio-aui-tool-chip" onClick={() => onTool(null)} title="Переключиться на обычное общение"><activeTool.Icon size={17} />{activeTool.label}<X size={15} /></button>}
+              {([["text", "Текст", SquarePen], ["image", "Изображение", ImageIcon]] as const).map(([id, label, ChipIcon]) => <button type="button" key={id} className="klio-studio-chip" aria-pressed={tool === id} title={tool === id ? "Вернуться к обычному общению" : label} onClick={() => { onTool(tool === id ? null : id); input.current?.focus(); }}><ChipIcon size={15} />{label}</button>)}
+              {tool && tool !== "chat" && <button type="button" className="klio-aui-tool-chip" data-tool={tool} onClick={() => onTool(null)} title="Переключиться на обычное общение"><activeTool.Icon size={17} />{activeTool.label}<X size={15} /></button>}
               {emptyTopics
                 ? <button type="submit" className="klio-aui-send" aria-label="Отправить сообщение" title="Создать темы по выбранным параметрам" disabled={sendDisabled}><ArrowUp size={21} /></button>
                 : <ComposerPrimitive.Send className="klio-aui-send" aria-label="Отправить сообщение"><ArrowUp size={21} /></ComposerPrimitive.Send>}

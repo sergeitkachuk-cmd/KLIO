@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, ArrowRight, Check, ChevronDown, Menu, X, FileText, ImageIcon, CalendarDays, AudioLines, Layers, Send } from "lucide-react";
 import { BILLING_PERIODS, periodAmount, type BillingPeriod } from "./billing-pricing";
 import { landingFaq, landingPricing, BILLING_TOGGLE_LABELS } from "./landing-content";
@@ -15,6 +15,33 @@ import { LandingMaterialExamples } from "./landing-material-examples";
 import "./landing-motion.css";
 import "./landing-scenes.css";
 import "./landing-typography.css";
+import "./public-noir.css";
+import { KlioMark } from "./klio-mark";
+
+/* The "words" feature card: the top sheet of the paper stack changes every
+   five seconds — it slides off and the next line comes up from the stack. */
+const PAPER_LINES = [
+  { kicker: "КЛИО / МАТЕРИАЛ", lines: ["Слова,", "которые", "помнят."], note: "С голосом вашего бренда ↗" },
+  { kicker: "КЛИО / РЕДАКТУРА", lines: ["Меньше слов.", "Больше", "смысла."], note: "Без лишнего ↗" },
+  { kicker: "КЛИО / РЕКЛАМА", lines: ["Не громче.", "Точнее."], note: "Реклама, которую дочитывают ↗" },
+  { kicker: "КЛИО / ПОСТ", lines: ["Скажите\u00a0—", "и вас", "услышат."], note: "Пост для соцсетей ↗" },
+  { kicker: "КЛИО / САЙТ", lines: ["Текст,", "который", "продаёт", "молча."], note: "Тексты для сайта ↗" },
+  { kicker: "КЛИО / ИСТОРИЯ", lines: ["Одна идея.", "Много", "историй."], note: "Истории бренда ↗" },
+];
+function PaperRotator() {
+  const [index, setIndex] = useState(0);
+  const [leaving, setLeaving] = useState(false);
+  useEffect(() => {
+    let swap = 0;
+    const tick = window.setInterval(() => {
+      setLeaving(true);
+      swap = window.setTimeout(() => { setIndex(current => (current + 1) % PAPER_LINES.length); setLeaving(false); }, 620);
+    }, 5000);
+    return () => { window.clearInterval(tick); window.clearTimeout(swap); };
+  }, []);
+  const line = PAPER_LINES[index];
+  return <div className="kl-paper-stack is-rotating"><i/><i/><div key={index} className={leaving ? "is-leaving" : "is-entering"}><span>{line.kicker}</span><b>{line.lines.map((part, n) => <Fragment key={n}>{part}{n < line.lines.length - 1 && <br/>}</Fragment>)}</b><span>{line.note}</span></div></div>;
+}
 
 const tools = [
   { icon: FileText, title: "Слова, которые работают", text: "Статьи для поиска, посты для соцсетей, реклама и тексты для сайта. С голосом вашего бренда и пониманием задачи читателя.", href: "/workspace#generator", link: "Открыть редактор", className: "words" },
@@ -27,7 +54,7 @@ const demos = [
   { label: "Контент-план", icon: Layers, eyebrow: "От темы до материала", title: "У каждой идеи — своё продолжение", body: "01 / Как найти свой вкус\n02 / История человека за стойкой\n03 / Что меняется в одном зерне\n04 / Маленькие ритуалы большого дня", note: "Тема, поисковый запрос, структура и цель", href: "/workspace#content-plan", cta: "Собрать контент-план" },
   { label: "Публикации", icon: CalendarDays, eyebrow: "Редакционный календарь", title: "В нужное время. В нужном месте.", body: "Понедельник / История бренда\nСреда / Полезный совет\nПятница / Новая коллекция\nВоскресенье / Разговор с аудиторией", note: "Отложенные публикации в Telegram и VK", href: "/workspace#publications", cta: "Открыть публикации" },
 ];
-function Mark({ small = false }: { small?: boolean }) { return <span className={`kl-mark${small ? " kl-mark-small" : ""}`} aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i} style={{rotate:`${i*45}deg`}}/>)}</span>; }
+function Mark({ small = false }: { small?: boolean }) { return <span className={`kl-mark${small ? " kl-mark-small" : ""}`} aria-hidden="true"><KlioMark/></span>; }
 function Label({ children }: { children: React.ReactNode }) { return <span className="kl-label"><i/>{children}</span>; }
 
 export default function CinematicHome() {
@@ -109,7 +136,7 @@ export default function CinematicHome() {
     </ScrollScene><ScrollScene order={2}><section className="kl-section kl-features" id="features">
       <div className="kl-heading" data-reveal><Label>02 / Одна редакция</Label><MotionHeading lines={["Всё, что нужно идее,","чтобы стать заметной."]}/><p>От смысла и структуры до визуала и публикации.<br/>Инструменты работают вместе, а вы держите историю в своих руках.</p></div>
       <div className="kl-feature-grid">{tools.map((tool,i)=><article className={`kl-feature kl-feature-${tool.className}`} key={tool.title} data-reveal style={{"--reveal-delay":`${i*70}ms`} as React.CSSProperties}>
-        <div className="kl-feature-art" aria-hidden="true">{i===0?<div className="kl-paper-stack"><i/><i/><div><span>КЛИО / МАТЕРИАЛ</span><b>Слова,<br/>которые<br/>помнят.</b><span>С голосом вашего бренда ↗</span></div></div>:i===1?<div className="kl-visual-art"><div/><span>ИЗ ИДЕИ В ОБРАЗ</span><Mark/></div>:<div className="kl-calendar-art"><span>ВАШ ПЛАН НА НЕДЕЛЮ</span><div>{["ПН","ВТ","СР","ЧТ","ПТ"].map((d,n)=><i className={n===2?"active":""} key={d}><small>{d}</small><b>{16+n}</b>{n%2===0&&<em/>}</i>)}</div><p><i/> История бренда <span>11:00 ↗</span></p></div>}</div>
+        <div className="kl-feature-art" aria-hidden="true">{i===0?<PaperRotator/>:i===1?<div className="kl-visual-art has-photo"><img src="/landing/visual-example.jpg" alt="" loading="lazy" decoding="async"/><span>ИЗ ИДЕИ В ОБРАЗ</span><Mark/></div>:<div className="kl-calendar-art"><span>ВАШ ПЛАН НА НЕДЕЛЮ</span><div>{["ПН","ВТ","СР","ЧТ","ПТ"].map((d,n)=><i className={n===2?"active":""} key={d}><small>{d}</small><b>{16+n}</b>{n%2===0&&<em/>}</i>)}</div><p><i/> История бренда <span>11:00 ↗</span></p></div>}</div>
         <div className="kl-feature-copy"><tool.icon size={20}/><h3>{tool.title}</h3><p>{tool.text}</p><Link href={tool.href}>{tool.link}<ArrowUpRight size={16}/></Link></div>
       </article>)}</div>
     </section>

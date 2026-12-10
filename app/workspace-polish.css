@@ -1,11 +1,11 @@
 /* Remaining professional workspace surfaces. */
-html:root body main.workspace-shell:is(.is-professional,.is-dialogue) #competitors { --comp-panel:#21191e; --comp-field:#191418; --comp-rule:#e1c2ae30; --comp-text:#fff3eb; --comp-muted:#c4afb8; }
+html:root body main.workspace-shell:is(.is-professional,.is-dialogue) #competitors { --comp-panel:var(--klio-glass-panel); --comp-field:var(--klio-glass-field); --comp-rule:var(--klio-glass-line); --comp-text:#fff3eb; --comp-muted:#d9c5d2; }
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) #competitors :is(.competitor-setup-card,.competitor-optional-shell,.competitor-optional-body) { background:transparent!important; border:0!important; padding:0!important; box-shadow:none!important; }
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) #competitors .competitor-setup-head { margin-bottom:22px; }
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) #competitors .competitor-mode { background:var(--comp-panel)!important; border:1px solid var(--comp-rule)!important; color:var(--comp-muted)!important; }
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) #competitors .competitor-query-row>label { border:0!important; background:transparent!important; padding:0!important; }
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) #competitors .competitor-query-sources>button { background:var(--comp-panel)!important; border:1px solid var(--comp-rule)!important; color:var(--comp-text)!important; border-radius:18px!important; }
-html:root body main.workspace-shell:is(.is-professional,.is-dialogue) #competitors .competitor-query-sources>button>i { background:#efbf79!important; color:#30271c!important; }
+html:root body main.workspace-shell:is(.is-professional,.is-dialogue) #competitors .competitor-query-sources>button>i { background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; }
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) #competitors :is(input:not([type=checkbox]),textarea) { background:var(--comp-field)!important; color:var(--comp-text)!important; border:1px solid var(--comp-rule)!important; box-shadow:none!important; }
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) #competitors .competitor-source-row { background:#ffffff04!important; border:1px solid var(--comp-rule)!important; border-radius:20px!important; padding:16px!important; }
 html:root body main.workspace-shell:is(.is-professional,.is-dialogue) #competitors .competitor-source-row:before { background:transparent!important; border:0!important; }
@@ -57,7 +57,7 @@ html:root body .brand-create-dialog p { color:#72616a; font-size:14px; line-heig
 html:root body .brand-create-dialog>label { display:block; font-size:13px; margin-bottom:8px; }
 html:root body .brand-create-dialog .brand-create-form { display:flex; flex-direction:column; gap:14px; margin:0; padding:0; position:static; width:100%; }
 html:root body .brand-create-dialog input { box-sizing:border-box; width:100%; min-width:0; padding:14px 16px; border:1px solid #705e7130; border-radius:14px; background:#fffcf8; color:#382d30; font:inherit; }
-html:root body .brand-create-dialog .brand-create-form button { width:100%; min-height:46px; border:0; border-radius:999px; background:#f5c57e; color:#382b23; font:inherit; cursor:pointer; }
+html:root body .brand-create-dialog .brand-create-form button { width:100%; min-height:46px; border:0; border-radius:999px; background:var(--glass-on-pale-surface)!important; color:var(--glass-on-pale-ink)!important; backdrop-filter:var(--glass-frost); box-shadow:var(--glass-selected-shadow)!important; font:inherit; cursor:pointer; }
 html:root body .brand-create-dialog .brand-create-form button:disabled { opacity:.5; cursor:default; }
 html:root body main.workspace-shell #competitors .competitor-remove svg { display:block; flex:none; width:16px; height:16px; }
 
@@ -93,8 +93,8 @@ html:root body main.workspace-shell .support-overlay textarea { background:#fffb
 html:root body main.workspace-shell .support-overlay textarea::placeholder { color:#8b7786!important; }
 html:root body main.workspace-shell .support-overlay textarea:focus { outline:none!important; border-color:#93718380!important; }
 html:root body main.workspace-shell .support-overlay .publications-editor-actions { padding:0; margin:0; min-height:0; }
-html:root body main.workspace-shell .support-overlay .button.primary { background:#f4c780!important; color:#3c2c23!important; border:0!important; min-height:42px; padding:10px 24px!important; border-radius:999px; }
-html:root body main.workspace-shell .support-overlay .button.primary:hover { background:#edba6b!important; color:#3c2c23!important; }
+html:root body main.workspace-shell .support-overlay .button.primary { background:var(--glass-on-pale-surface)!important; color:var(--glass-on-pale-ink)!important; backdrop-filter:var(--glass-frost); box-shadow:var(--glass-selected-shadow)!important; border:0!important; min-height:42px; padding:10px 24px!important; border-radius:999px; }
+html:root body main.workspace-shell .support-overlay .button.primary:hover { background:var(--glass-on-pale-surface)!important; color:var(--glass-on-pale-ink)!important; border-color:#9f627780!important; }
 html:root body main.workspace-shell .support-overlay .generation-error { background:#f9e5df!important; color:#923c33!important; border-color:#c9837230!important; }
 @media(max-width:600px) {
   html:root body main.workspace-shell .support-overlay { padding:12px; }

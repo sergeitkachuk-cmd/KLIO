@@ -1,7 +1,8 @@
-/* Matte capsules: navigation, actions and utilities share one quiet material. */
+/* Navigation, actions and utilities share the same glass surfaces. */
 :root body:has(.workspace-shell.is-dialogue > .klio-glass) {
-  --ui-tray:#111113; --ui-control:#1b1a1e; --ui-hover:#29282d; --ui-selected:#38373c;
-  --ui-text:#faf8fa; --ui-muted:#b6b2bb; --ui-action:#ffcc83; --ui-action-text:#211a12;
+  --ui-tray:var(--klio-glass-control); --ui-control:var(--klio-glass-field);
+  --ui-hover:var(--klio-glass-hover); --ui-selected:var(--klio-glass-hover);
+  --ui-text:#faf8fa; --ui-muted:#d9c5d2; --ui-action:#e2b9ba; --ui-action-text:#211a12;
   --glass-edge-shadow:none!important; --glass-edge-active:none!important;
 }
 :root .workspace-shell.is-dialogue .klio-glass button {
@@ -9,7 +10,7 @@
 }
 :root .workspace-shell:is(.is-dialogue,.is-professional) .klio-glass :is(.klio-chatkit-new,.klio-chatkit-toolbar>button,.klio-chatkit-results-trigger,.klio-aui-icon,.klio-aui-tool-chip,.glass-calendar-controls button,.glass-calendar-empty>button,.glass-calendar-day-add,.glass-calendar-filters button) {
   background:var(--ui-control)!important; color:var(--ui-text)!important;
-  border-color:transparent!important; border-radius:999px;
+  border-color:var(--ck-line)!important; border-radius:999px;
 }
 :root .workspace-shell:is(.is-dialogue,.is-professional) .klio-glass :is(.klio-chatkit-new,.klio-chatkit-toolbar>button,.klio-chatkit-results-trigger,.klio-aui-icon,.klio-aui-tool-chip,.glass-calendar-controls button,.glass-calendar-empty>button,.glass-calendar-day-add,.glass-calendar-filters button):is(:hover,:focus-visible):not(:disabled) { background:var(--ui-hover)!important; }
 /* A single dark navigation tray, with a soft active capsule inside it. */
@@ -29,7 +30,7 @@
 :root .workspace-shell.is-dialogue .klio-glass .klio-chatkit-rail>nav>button svg { width:19px; height:19px; stroke-width:1.6; }
 :root .workspace-shell.is-dialogue .klio-glass .klio-chatkit-rail>nav>button .klio-glass-nav-arrow { display:none; }
 :root .workspace-shell.is-dialogue .klio-glass .klio-chatkit-new { min-height:45px; padding:7px 12px 7px 8px; gap:10px; font-weight:450; }
-:root .workspace-shell.is-dialogue .klio-glass .klio-glass-new-icon { display:grid; place-items:center; width:29px; height:29px; border:0!important; border-radius:50%; background:var(--ui-action)!important; color:var(--ui-action-text); }
+:root .workspace-shell.is-dialogue .klio-glass .klio-glass-new-icon { display:grid; place-items:center; width:29px; height:29px; border:0!important; border-radius:50%; background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; }
 :root .workspace-shell.is-dialogue .klio-glass .klio-glass-new-icon svg { width:17px; height:17px; stroke-width:1.7; }
 /* Recent conversations are rows, with no nested beveled frames. */
 :root .workspace-shell.is-dialogue .klio-glass .klio-chatkit-recent li { border-color:transparent; border-radius:14px; background:transparent; }
@@ -51,7 +52,7 @@
 :root body .workspace-shell.is-dialogue:has(> .klio-glass) .workspace-mode-switch button { border:0; border-radius:999px; background:transparent!important; color:var(--ui-muted); box-shadow:none!important; font-weight:400; transition:background .2s,color .2s; }
 :root body .workspace-shell.is-dialogue:has(> .klio-glass) .workspace-mode-switch button[aria-pressed="true"] { background:var(--ui-selected)!important; color:var(--ui-text); }
 :root body .workspace-shell.is-dialogue:has(> .klio-glass) .workspace-header :is(.theme-toggle,.workspace-account i) { border:0; border-radius:50%; background:var(--ui-tray); color:var(--ui-text); box-shadow:none!important; }
-:root .workspace-shell.is-dialogue .klio-glass .klio-aui-root .klio-aui-send { border:0; border-radius:50%; background:var(--ui-action)!important; color:var(--ui-action-text)!important; box-shadow:none; transform:none; }
+:root .workspace-shell.is-dialogue .klio-glass .klio-aui-root .klio-aui-send { border:0; border-radius:50%; background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; backdrop-filter:var(--glass-frost); box-shadow:var(--glass-selected-shadow)!important; transform:none; }
 :root .workspace-shell.is-dialogue .klio-glass .klio-aui-send:disabled { opacity:.35; }
 /* Regular module actions are matte pills too; content cards keep their shapes. */
 :root .workspace-shell.is-dialogue .is-dialogue-module-layout :is(#brand-profile,#history) button:not(.help-tip-trigger):not(.material-bento-tile),
@@ -66,7 +67,7 @@
 :root .workspace-shell:is(.is-dialogue,.is-professional) .klio-glass :is(.glass-calendar-view,.brand-tabs) button { border:0!important; border-radius:999px; background:transparent!important; color:var(--ui-muted)!important; }
 :root .workspace-shell:is(.is-dialogue,.is-professional) .klio-glass :is(.glass-calendar-view,.brand-tabs) button:is([aria-pressed="true"],[aria-selected="true"],.active) { background:var(--ui-selected)!important; color:var(--ui-text)!important; }
 :root .workspace-shell:is(.is-dialogue,.is-professional) .klio-glass .glass-calendar-add,
-:root .workspace-shell:is(.is-dialogue,.is-professional) .klio-glass .glass-calendar-day-add { background:var(--ui-action)!important; color:var(--ui-action-text)!important; }
+:root .workspace-shell:is(.is-dialogue,.is-professional) .klio-glass .glass-calendar-day-add { background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; backdrop-filter:var(--glass-frost); box-shadow:var(--glass-selected-shadow)!important; }
 :root .workspace-shell:is(.is-dialogue,.is-professional) .klio-glass .glass-calendar-week-strip button { border:0; border-radius:999px; background:transparent; }
 :root .workspace-shell:is(.is-dialogue,.is-professional) .klio-glass .glass-calendar-week-strip button[aria-pressed="true"] { background:var(--ui-selected); color:var(--ui-text); }
 :root body:has(.workspace-shell.is-dialogue > .klio-glass) :is(.klio-chatkit-thread-menu,.klio-chatkit-settings-popover,.module-select-list.module-select-chatkit) { background:var(--ui-tray); border-color:#ffffff18; border-radius:20px; color:var(--ui-text); }
@@ -75,7 +76,7 @@
 /* On phones, the active module expands its label inside a compact icon dock. */
 @media(max-width:820px) {
   :root .workspace-shell.is-dialogue .is-dialogue-module-layout>.dialogue-module-rail { background:transparent!important; border:0; backdrop-filter:none; box-shadow:none; padding:4px 0; gap:7px; }
-  :root .workspace-shell.is-dialogue .is-dialogue-module-layout>.dialogue-module-rail>.klio-chatkit-new { flex:0 0 40px; width:40px; height:40px; min-height:40px; padding:0; font-size:0; background:var(--ui-action)!important; color:var(--ui-action-text)!important; }
+  :root .workspace-shell.is-dialogue .is-dialogue-module-layout>.dialogue-module-rail>.klio-chatkit-new { flex:0 0 40px; width:40px; height:40px; min-height:40px; padding:0; font-size:0; background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; backdrop-filter:var(--glass-frost); box-shadow:var(--glass-selected-shadow)!important; }
   :root .workspace-shell.is-dialogue .is-dialogue-module-layout>.dialogue-module-rail .klio-glass-new-icon { width:40px; height:40px; font-size:19px; color:inherit; background:transparent; }
   :root .workspace-shell.is-dialogue .is-dialogue-module-layout>.dialogue-module-rail>nav { flex:1; display:flex; width:auto; padding:4px; border-radius:999px; gap:3px; margin:0; }
   :root .workspace-shell.is-dialogue .is-dialogue-module-layout>.dialogue-module-rail>nav>button { flex:1; min-width:39px; min-height:34px; gap:6px; padding:7px 10px; border-radius:999px; }
@@ -92,7 +93,7 @@
 :root .workspace-shell.is-dialogue .klio-glass .klio-chatkit-rail>nav>button[aria-label]:is(:hover,:focus-visible,.is-active,[aria-current="page"]) { background:var(--ui-selected)!important; color:var(--ui-text)!important; box-shadow:none!important; }
 :root .workspace-shell.is-dialogue .is-dialogue-module-layout #brand-profile .brand-tabs button[aria-selected="true"] { background:var(--ui-selected)!important; color:var(--ui-text)!important; }
 :root .workspace-shell:is(.is-dialogue,.is-professional) .klio-glass .glass-calendar-controls .glass-calendar-add,
-:root .workspace-shell:is(.is-dialogue,.is-professional) .klio-glass .glass-calendar-day-title .glass-calendar-day-add { background:var(--ui-action)!important; color:var(--ui-action-text)!important; }
+:root .workspace-shell:is(.is-dialogue,.is-professional) .klio-glass .glass-calendar-day-title .glass-calendar-day-add { background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; backdrop-filter:var(--glass-frost); box-shadow:var(--glass-selected-shadow)!important; }
 :root .workspace-shell.is-dialogue .workspace-layout.is-dialogue-module-layout .dialogue-module-rail>nav>button.is-active[aria-current="page"] { background:var(--ui-selected)!important; color:var(--ui-text)!important; box-shadow:none!important; }
 
 /* Labels must use the material of their control, not the page's ink colour.
@@ -187,7 +188,7 @@
   flex:1 1 150px; width:auto; min-height:42px;
 }
 :root .workspace-shell.is-dialogue .klio-glass .brand-profile-footer>div>.primary {
-  background:var(--ui-action)!important; color:var(--ui-action-text)!important;
+  background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; backdrop-filter:var(--glass-frost); box-shadow:var(--glass-selected-shadow)!important;
 }
 :root .workspace-shell.is-dialogue .klio-glass .brand-tab-shell :is(input,textarea) {
   box-shadow:none!important; background:var(--glass-control)!important;
@@ -206,7 +207,7 @@
   border-color:transparent!important; box-shadow:none!important; border-radius:999px;
 }
 :root[data-theme] body .workspace-shell.is-dialogue .workspace-content .archive-editor-overlay button.button.primary {
-  background:var(--ui-action)!important; color:var(--ui-action-text)!important;
+  background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; backdrop-filter:var(--glass-frost); box-shadow:var(--glass-selected-shadow)!important;
 }
 :root .workspace-shell.is-dialogue .archive-editor-overlay button:is(.active,[aria-pressed="true"]) { background:var(--ui-selected)!important; }
 :root .workspace-shell.is-dialogue .archive-editor-overlay { background:#100d12b8; }
@@ -223,7 +224,7 @@
 :root .workspace-shell.is-dialogue :is(.klio-mark-dot,.brand b span) { background:var(--glass-accent)!important; }
 :root .workspace-shell.is-dialogue .workspace-account:focus-visible>i { outline-color:var(--glass-accent); }
 :root .workspace-shell.is-dialogue .is-dialogue-module-layout :is(#brand-profile,#history) button:not(.profile-help-trigger):not(.help-tip-trigger) :is(span,b,strong,em,small,svg) { color:inherit!important; }
-:root .workspace-shell.is-dialogue .is-dialogue-module-layout #brand-profile .brand-profile-footer>div>.button.primary { background:var(--ui-action)!important; color:var(--ui-action-text)!important; }
+:root .workspace-shell.is-dialogue .is-dialogue-module-layout #brand-profile .brand-profile-footer>div>.button.primary { background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; backdrop-filter:var(--glass-frost); box-shadow:var(--glass-selected-shadow)!important; }
 :root .workspace-shell.is-dialogue .is-dialogue-module-layout #history .module-select-trigger,
 :root .workspace-shell.is-dialogue .is-dialogue-module-layout #history .module-select-trigger :is(b,em) { color:var(--ui-text)!important; }
 :root .workspace-shell.is-dialogue .klio-glass .material-card footer button svg { flex-shrink:0; width:16px; height:16px; }
@@ -241,7 +242,7 @@
 }
 :root body:has(.workspace-shell.is-dialogue > .klio-glass) .klio-chatkit-thread-dialog button:is([type="submit"],footer>button:last-child),
 :root body:has(.workspace-shell.is-dialogue > .klio-glass) .klio-chatkit-thread-dialog .klio-card-generation-submit {
-  background:var(--ui-action)!important; color:var(--ui-action-text)!important;
+  background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; backdrop-filter:var(--glass-frost); box-shadow:var(--glass-selected-shadow)!important;
 }
 :root body:has(.workspace-shell.is-dialogue > .klio-glass) .klio-chatkit-thread-dialog .klio-card-generation-choices button[aria-pressed="true"] {
   background:var(--ui-selected)!important; color:var(--ui-text)!important;
@@ -295,7 +296,7 @@
 /* Light mode keeps the same capsules with porcelain and rose surfaces. */
 :root[data-theme="light"] body:has(.workspace-shell.is-dialogue > .klio-glass) {
   --ui-tray:#fff8fa; --ui-control:#fffafb; --ui-hover:#f4dfe7; --ui-selected:#ecd0dc;
-  --ui-text:#54313e; --ui-muted:#805365; --ui-action:#f5c481; --ui-action-text:#442916;
+  --ui-text:#54313e; --ui-muted:#805365; --ui-action:#d8aaaf; --ui-action-text:#442916;
 }
 :root[data-theme="light"] body .workspace-shell.is-dialogue .klio-glass :is(.workspace-mode-switch,.klio-chatkit-rail>nav,.klio-chatkit-brand) { border:1px solid #9c597b18!important; }
 :root[data-theme="light"] body:has(.workspace-shell.is-dialogue > .klio-glass) :is(.klio-chatkit-thread-menu,.klio-chatkit-settings-popover,.module-select-list,.help-tip-panel) { border-color:#9c597b28!important; box-shadow:0 12px 30px #64243c12; }
@@ -321,18 +322,18 @@
 :root[data-theme="light"] body .workspace-shell.is-dialogue .material-bento-search { background:#eeebe7; }
 :root[data-theme="light"] body .workspace-shell.is-dialogue .klio-glass #history button.material-bento-tile.tile-compact { background:#eeebe7!important; color:var(--ck-text)!important; }
 
-/* Selected controls use the same warm action colour in both workspaces. */
+/* Selected controls share the glass finish in both workspaces. */
 html:root body main.workspace-shell:is(.is-dialogue,.is-professional) :is(
   button.active,button.is-active,button.is-selected,button[aria-pressed=true],button[aria-selected=true],button[aria-checked=true],
   .workspace-sidebar nav>a.active,button[aria-current=page]
 ),
 html:root body main.workspace-shell:is(.is-dialogue,.is-professional) :is(#history,#brand-profile,#generator,#images,#content-plan,#adaptation,#semantics,#competitors,#publications) :is(
   button.active,button.is-active,button.is-selected,button[aria-pressed=true],button[aria-selected=true],button[aria-checked=true]
-) { background:var(--ui-action,#ffcc83)!important; color:var(--ui-action-text,#302012)!important; border-color:transparent!important; box-shadow:none!important; }
+) { background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; border-color:var(--glass-selected-line)!important; box-shadow:var(--glass-selected-shadow)!important; text-shadow:var(--glass-selected-text-shadow)!important; }
 html:root body main.workspace-shell:is(.is-dialogue,.is-professional) :is(
   button.active,button.is-active,button.is-selected,button[aria-pressed=true],button[aria-selected=true],button[aria-checked=true],
   .workspace-sidebar nav>a.active,button[aria-current=page]
-) :is(span,b,strong,i,svg,small) { color:inherit!important; }
+) :is(span,b,strong,i,svg,small) { color:inherit!important; -webkit-text-fill-color:currentColor!important; text-shadow:inherit!important; }
 html:root body main.workspace-shell:is(.is-dialogue,.is-professional) #history .workspace-history-filters>button.active>b { background:#00000012!important; color:inherit!important; }
 /* Navigation and brand controls sit directly on the page, without a tray. */
 html:root body main.workspace-shell.is-professional .workspace-sidebar,
@@ -347,26 +348,26 @@ html:root body main.workspace-shell.is-dialogue .klio-glass .klio-chatkit-brand 
   background:transparent!important; box-shadow:none!important; backdrop-filter:none!important;
 }
 html:root body main.workspace-shell:is(.is-dialogue,.is-professional) .workspace-content :is(#history,#brand-profile,#generator,#images,#content-plan,#adaptation,#semantics,#competitors,#publications) button:is(.active,.is-active,.is-selected,[aria-pressed=true],[aria-selected=true],[aria-checked=true]):not(:disabled) {
-  background:var(--ui-action,#ffcc83)!important; color:var(--ui-action-text,#302012)!important;
+  background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important;
 }
 :root body:has(main.workspace-shell) :is(.module-select-list,.klio-chatkit-brand-options) button[aria-selected=true] {
-  background:var(--ui-action,#ffcc83)!important; color:var(--ui-action-text,#302012)!important;
+  background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important;
 }
 /* Specific navigation rules must also win over the legacy module theme. */
 html:root body main.workspace-shell.is-dialogue .workspace-header .workspace-mode-switch button[aria-pressed=true],
 html:root body main.workspace-shell.is-dialogue .workspace-layout.is-dialogue-module-layout .dialogue-module-rail>nav>button.is-active[aria-current=page],
 html:root body main.workspace-shell.is-dialogue .klio-glass .klio-chatkit-rail>nav>button.is-active[aria-label],
 html:root body main.workspace-shell:is(.is-dialogue,.is-professional) #history .editorial-materials .editorial-view-switch>button[aria-pressed=true] {
-  background:var(--ui-action,#ffcc83)!important; color:var(--ui-action-text,#302012)!important; box-shadow:none!important;
+  background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; box-shadow:var(--glass-selected-shadow)!important;
 }
 /* An active rail item keeps its action surface when its label expands. */
 html:root body main.workspace-shell.is-dialogue .klio-chatkit-rail>nav>button.is-active,
 html:root body main.workspace-shell.is-professional .workspace-sidebar>nav>a.active {
-  --rail-expansion-bg:var(--ui-action,#ffcc83);
+  --rail-expansion-bg:var(--glass-selected-surface);
 }
 html:root body main.workspace-shell.is-dialogue .klio-chatkit-rail>nav>button.is-active:focus-visible,
 html:root body main.workspace-shell.is-professional .workspace-sidebar>nav>a.active:focus-visible {
-  outline-color:var(--ui-action,#ffcc83)!important;
+  outline-color:var(--ui-action,#e2b9ba)!important;
 }
 /* Native form fields use the same focus-only warm halo as the chat composer. */
 .workspace-writing-glow-clip { position:fixed; z-index:10000; pointer-events:none; overflow:hidden; }

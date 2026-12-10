@@ -29,7 +29,7 @@ export function EditorialDesk({ material, publication, count, tools, statistics,
         <span>{publication ? new Date(publication.scheduledAt).toLocaleString("ru-RU",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}) : "Открыть календарь"}</span>
       </button>
       <button type="button" className="editorial-desk-feature" onClick={material ? onOpenMaterial : onCreate}>
-        <Image src={material?.imageUrl || "/dialogue/card-photos/architecture.jpg"} alt="" fill sizes="(max-width: 800px) 90vw, 55vw" unoptimized/>
+        <Image src={material?.imageUrl || "/noir-art/stack.jpg"} alt="" fill sizes="(max-width: 800px) 90vw, 55vw" unoptimized/>
         <span className="editorial-desk-feature-head">{material ? "Продолжить работу" : "Следующая история начинается здесь"}<ArrowUpRight size={23}/></span>
         <div><span>КЛИО / Редакционный стол</span><h2>{material?.title || "Дайте вашей идее форму."}</h2><p>{material?.body || "Создайте текст, найдите визуальный образ и подготовьте публикацию."}</p><span className="editorial-desk-feature-cta">{material ? "Открыть материал" : "Начать с идеи"}<ArrowUpRight size={18}/></span></div>
       </button>

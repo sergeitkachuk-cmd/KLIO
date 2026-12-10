@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import "../public/workspace-refresh-20260816-2.css";
 import "./workspace-module-headers.css";
@@ -21,6 +21,13 @@ import { SITE_BASE_URL } from "./site-url";
 const manrope = Manrope({
   variable: "--font-sans",
   subsets: ["latin", "cyrillic"],
+});
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-display",
+  subsets: ["latin", "cyrillic"],
+  weight: "variable",
+  style: ["normal", "italic"],
 });
 
 // Without metadataBase, Next resolves any relative OG/Twitter image URL
@@ -80,7 +87,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrapScript }} />
       </head>
-      <body className={`${manrope.variable} antialiased`}>
+      <body className={`${manrope.variable} ${cormorant.variable} antialiased`}>
         {children}
         <CookieConsent />
         <YandexMetrica />
