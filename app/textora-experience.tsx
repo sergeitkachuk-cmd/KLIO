@@ -8107,7 +8107,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                 <div className="adaptation-task"><span>Выберите режим КЛИО</span><div className="adaptation-goals">{adaptationGoals.map((item) => {
                   const active = adaptationGoal === item.id;
                   return <article className={active ? "active" : ""} key={item.id}>
-                    <button type="button" className={active ? "active" : ""} onClick={() => { setAdaptationGoal(item.id); setAdaptationResult(null); setAdaptationMode("example"); }} aria-pressed={active}><i>{active ? "✓" : ""}</i><span><b>{item.label}</b><small className="editor-mode-description">{item.detail}</small></span></button><HelpTip label={item.label} text={item.detail}/>
+                    <button type="button" className={active ? "active" : ""} onClick={() => { setAdaptationGoal(item.id); setAdaptationResult(null); setAdaptationMode("example"); }} aria-pressed={active}><i aria-hidden="true">{active ? "✓" : ""}</i><span><b>{item.label}</b><small className="editor-mode-description">{item.detail}</small></span></button><HelpTip label={item.label} text={item.detail}/>
                   </article>;
                 })}</div></div>
 
