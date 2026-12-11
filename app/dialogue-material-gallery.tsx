@@ -1,19 +1,24 @@
 "use client";
 
-import { Children, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Children, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Search, X, ChevronLeft, ChevronRight, Layers, LayoutGrid } from "lucide-react";
 import { DialogueModal } from "./dialogue-modal";
 import "./dialogue-material-bento.css";
 import "./editorial-motion.css";
 
-type MaterialCover = { id: string; title: string; label: string; date: string; body: string; imageUrl?: string; imageOnly?: boolean };
+type MaterialCover = { id: string; title: string; label: string; date: string; body: string; imageUrl?: string; imageOnly?: boolean; topics?: string[] };
+
+const PLAN_PREVIEW = 4;
+const topicsLabel = (count: number) => `${count} ${count % 10 === 1 && count % 100 !== 11 ? "тема" : [2, 3, 4].includes(count % 10) && ![12, 13, 14].includes(count % 100) ? "темы" : "тем"}`;
 
 /** Each tile owns one material; opening it never changes another tile. */
 export function DialogueMaterialGallery({ enabled, items, children, className }: {
   enabled: boolean; items: MaterialCover[]; children: ReactNode; className: string;
 }) {
   const [openedId, setOpenedId] = useState<string | null>(null);
+  // One content plan unfolds at a time: opening another folds the previous.
+  const [unfoldedPlan, setUnfoldedPlan] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [view,setView] = useState<"grid"|"stack">("grid");
   const [position,setPosition] = useState(0);
@@ -35,7 +40,7 @@ export function DialogueMaterialGallery({ enabled, items, children, className }:
   },[openedId]);
   const cards = Children.toArray(children);
   const search = query.trim().toLocaleLowerCase("ru-RU");
-  const filtered = items.filter(item => !search || `${item.title} ${item.label} ${item.body}`.toLocaleLowerCase("ru-RU").includes(search));
+  const filtered = items.filter(item => !search || `${item.title} ${item.label} ${item.body} ${item.topics?.join(" ") || ""}`.toLocaleLowerCase("ru-RU").includes(search));
   const active=Math.max(0,Math.min(Math.round(position),filtered.length-1));
   const travelTo=(next:number)=>{
     target.current=Math.max(0,Math.min(Math.max(0,filtered.length-1),next));
@@ -64,6 +69,8 @@ export function DialogueMaterialGallery({ enabled, items, children, className }:
     const node=stack.current;
     if(view!=="stack"||!node)return;
     const onWheel=(event:WheelEvent)=>{
+      // Only while the pointer is over the stack itself: beside it the page scrolls.
+      if(!(event.target instanceof Element)||!event.target.closest(".material-bento-tile"))return;
       const raw=Math.abs(event.deltaX)>Math.abs(event.deltaY)?event.deltaX:event.deltaY;
       const delta=raw*(event.deltaMode===1?16:event.deltaMode===2?node.clientHeight:1);
       if(!delta)return;
@@ -97,19 +104,39 @@ export function DialogueMaterialGallery({ enabled, items, children, className }:
       onPointerMove={event=>{const from=touch.current;if(view!=="stack"||!from)return;const delta=event.clientY-from.y;if(Math.abs(delta)>6)suppressClick.current=true;if(suppressClick.current){event.currentTarget.setPointerCapture(event.pointerId);travelTo(from.position-delta/175);}}}
       onPointerUp={event=>{if(!touch.current)return;touch.current=null;if(view==="stack"&&suppressClick.current){travelTo(Math.round(target.current));if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}}}
       onPointerCancel={()=>{touch.current=null;travelTo(Math.round(target.current));}}>
-      {filtered.map((item,index) => <button type="button" key={item.id} data-material-id={item.id}
-        style={view==="stack"?{"--ribbon-offset":index-position,"--ribbon-blur":`${Math.max(0,Math.abs(index-position)-.65)*2.2}px`,"--ribbon-tone":index%3,"--ribbon-x":`${Math.sin((index-position)*.72)*70}px`,"--ribbon-angle":`${Math.sin((index-position)*.72)*-13}deg`,"--ribbon-scale":Math.max(.72,1-Math.abs(index-position)*.065),zIndex:50-Math.round(Math.abs(index-position)*10),opacity:Math.max(0,Math.min(1,3.5-Math.abs(index-position)))} as CSSProperties:undefined} tabIndex={view==="stack"&&index!==active?-1:0} inert={view==="stack"&&Math.abs(index-active)>3} data-stack-active={view==="stack"&&index===active}
-        className={`material-bento-tile tile-${index === 0 ? "feature" : index === 1 ? "preview" : "compact"}${item.imageUrl ? " has-image" : ""}${item.imageOnly ? " is-image-only" : ""}`}
-        aria-label={`Открыть материал: ${item.title}`} aria-haspopup="dialog" onClick={event => {if(suppressClick.current){suppressClick.current=false;return;}if(view==="stack"&&index!==active){travelTo(index);return;}sourceRect.current=event.currentTarget.getBoundingClientRect();setOpenedId(item.id);}}>
-        {item.imageUrl && <Image src={item.imageUrl} alt="" fill sizes="(max-width: 700px) 90vw, 45vw" unoptimized/>}
-        <span className="material-bento-tile-meta"><span>{item.label}</span><span>{item.date}</span></span>
-        <strong>{item.title}</strong>
-        <span className="material-bento-tile-excerpt">{item.body.replace(/\s+/g," ")}</span>
-        <span className="material-bento-tile-bottom"><span>Открыть материал</span><i><ArrowUpRight size={19}/></i></span>
-      </button>)}
+      {filtered.map((item,index) => {
+        const style=(view==="stack"?{"--ribbon-offset":index-position,"--ribbon-blur":`${Math.max(0,Math.abs(index-position)-.65)*2.2}px`,"--ribbon-tone":index%3,"--ribbon-x":`${Math.sin((index-position)*.72)*70}px`,"--ribbon-angle":`${Math.sin((index-position)*.72)*-13}deg`,"--ribbon-scale":Math.max(.72,1-Math.abs(index-position)*.065),zIndex:50-Math.round(Math.abs(index-position)*10),opacity:Math.max(0,Math.min(1,3.5-Math.abs(index-position)))} as CSSProperties:undefined);
+        const tabIndex=view==="stack"&&index!==active?-1:0;
+        const className=`material-bento-tile tile-${index === 0 ? "feature" : index === 1 ? "preview" : "compact"}${item.imageUrl ? " has-image" : ""}${item.imageOnly ? " is-image-only" : ""}`;
+        const open=(event:MouseEvent<HTMLElement>)=>{if(suppressClick.current){suppressClick.current=false;return;}if(view==="stack"&&index!==active){travelTo(index);return;}sourceRect.current=(event.currentTarget.closest(".material-bento-tile")||event.currentTarget).getBoundingClientRect();setOpenedId(item.id);};
+        const bottom=<span className="material-bento-tile-bottom"><span>Открыть материал</span><i><ArrowUpRight size={19}/></i></span>;
+        if(item.topics?.length){
+          // Content plan: the topics themselves, not the prompt that produced them.
+          const unfolded=view==="grid"&&unfoldedPlan===item.id;
+          const shown=unfolded?item.topics:item.topics.slice(0,PLAN_PREVIEW);
+          const rest=item.topics.length-PLAN_PREVIEW;
+          return <div key={item.id} data-material-id={item.id} style={style} className={`${className} is-plan${unfolded?" is-unfolded":""}`}>
+            <button type="button" className="material-bento-tile-hit" tabIndex={tabIndex} aria-label={`Открыть контент-план: ${topicsLabel(item.topics.length)}`} aria-haspopup="dialog" onClick={open}/>
+            <span className="material-bento-tile-meta"><span>{item.label} · {topicsLabel(item.topics.length)}</span><span>{item.date}</span></span>
+            <ol className="material-bento-topics">{shown.map((topic,topicIndex)=><li key={topicIndex}><i>{String(topicIndex+1).padStart(2,"0")}</i><span>{topic}</span></li>)}</ol>
+            {rest>0&&(view==="grid"
+              ?<button type="button" className="material-bento-topics-toggle" aria-expanded={unfolded} onClick={()=>setUnfoldedPlan(unfolded?null:item.id)}>{unfolded?"Свернуть":`Ещё ${topicsLabel(rest)}`}<i aria-hidden="true">↓</i></button>
+              :<span className="material-bento-topics-more">и ещё {topicsLabel(rest)}</span>)}
+            {bottom}
+          </div>;
+        }
+        return <button type="button" key={item.id} data-material-id={item.id} style={style} tabIndex={tabIndex} className={className}
+          aria-label={`Открыть материал: ${item.title}`} aria-haspopup="dialog" onClick={open}>
+          {item.imageUrl && <Image src={item.imageUrl} alt="" fill sizes="(max-width: 700px) 90vw, 45vw" unoptimized/>}
+          <span className="material-bento-tile-meta"><span>{item.label}</span><span>{item.date}</span></span>
+          <strong>{item.title}</strong>
+          <span className="material-bento-tile-excerpt">{item.body.replace(/\s+/g," ")}</span>
+          {bottom}
+        </button>;
+      })}
     </div> : <div className="material-bento-empty"><Search size={25}/><h3>Ничего не найдено</h3><p>Попробуйте другое слово или название материала.</p><button type="button" onClick={() => setQuery("")}>Показать всю коллекцию</button></div>}
     {view==="stack"&&filtered.length>0&&<div className="editorial-stack-controls"><button type="button" aria-label="Предыдущий материал" disabled={active===0} onClick={()=>move(-1)}><ChevronLeft size={20}/></button><span aria-live="polite">{active+1} / {filtered.length}<small>Листайте колесом или свайпом</small></span><button type="button" aria-label="Следующий материал" disabled={active===filtered.length-1} onClick={()=>move(1)}><ChevronRight size={20}/></button></div>}
-    {opened && <DialogueModal title={opened.title} onClose={() => setOpenedId(null)}>
+    {opened && <DialogueModal title={opened.topics?.length ? `${opened.label} · ${topicsLabel(opened.topics.length)}` : opened.title} onClose={() => setOpenedId(null)} floatingClose className={`material-modal ${opened.imageUrl ? "is-image" : "is-text"}${opened.imageOnly ? " is-image-only" : ""} from-${view}`}>
       <div className="material-bento-detail workspace-history-list" onClick={event => {
         // Hand over focus when an existing action opens an editor or another view.
         const target = event.target;

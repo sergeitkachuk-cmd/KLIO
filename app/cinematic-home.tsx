@@ -16,6 +16,8 @@ import "./landing-motion.css";
 import "./landing-scenes.css";
 import "./landing-typography.css";
 import "./public-noir.css";
+import "./public-sky.css";
+import { NoirBreath } from "./noir-breath";
 import { KlioMark } from "./klio-mark";
 
 /* The "words" feature card: the top sheet of the paper stack changes every
@@ -98,6 +100,7 @@ export default function CinematicHome() {
     return () => { observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule); };
   }, []);
   return <main ref={root} className="cinematic-home" id="top">
+    <NoirBreath overlay=".cinematic-home, .kl-features, .kl-orbit-track, .kl-scene-panel, .kl-closing"/>
     <div className="kl-opening" aria-hidden="true"><Mark/><span>КЛИО / ВАША ЦИФРОВАЯ РЕДАКЦИЯ</span></div>
     <div className="kl-announcement"><span>КЛИО — цифровая редакция для вашего бренда</span><div className="kl-header-tools">
       <a href="https://t.me/kliopress" target="_blank" rel="noreferrer"><Send size={17}/>Telegram КЛИО</a>

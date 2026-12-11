@@ -1,0 +1,196 @@
+/* ==========================================================================
+   Account — noir layout. Sits on the public starry sky (public-sky.css
+   paints the background and the --account-* colours for both themes).
+   Profile column on the left, plan + billing on the right; one lamp-lit
+   plan card, everything else is quiet glass without nested frames.
+   ========================================================================== */
+html:root body main.account-page:not(#__ac):not(#__ac0):not(#__ac1):not(#__ac2) {
+  --ac-lamp-line: linear-gradient(90deg, transparent, rgba(255, 255, 255, .95) 25%, #ffffff 50%, rgba(255, 255, 255, .95) 75%, transparent);
+  --ac-lamp-glow: radial-gradient(60% 220px at 50% 0, rgba(255, 255, 255, .11), rgba(255, 255, 255, .03) 55%, transparent 85%);
+  --ac-card-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 40px 80px -50px rgba(0, 0, 0, .95);
+  --ac-tile: rgba(255, 255, 255, .025);
+  --ac-ease: cubic-bezier(.2, .8, .2, 1);
+
+  .account-content { max-width: 1180px; padding: 26px 32px 96px; }
+
+  /* Header: a quiet back pill and the wordmark */
+  .account-header { margin-bottom: 44px; }
+  .account-back {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 8px 16px;
+    border: 1px solid var(--account-line); border-radius: 999px; background: var(--ac-tile);
+    color: var(--account-muted); font-size: 13px; transition: color .3s, border-color .3s, background .3s;
+  }
+  .account-back:hover { color: var(--account-text); border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .05); }
+  .account-brand { color: var(--account-text); font-size: 15px; font-weight: 600; letter-spacing: .14em; }
+  .account-brand i { color: var(--account-accent); font-style: normal; }
+
+  /* Title floats on the sky — no plate */
+  .account-title { margin: 0 0 34px; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+  .account-title p { display: flex; align-items: center; gap: 9px; margin: 0 0 14px; color: var(--account-muted) !important; font-size: 11px; letter-spacing: .16em; }
+  .account-title p::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--account-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--account-accent) 18%, transparent); }
+  :is(h1, h2, h3) { font-family: var(--font-sans), system-ui, sans-serif !important; font-weight: 500 !important; }
+  .account-title h1 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -.05em !important; }
+
+  .account-layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 22px; align-items: start; }
+  .account-main { display: grid; gap: 22px; min-width: 0; }
+  .account-main > * { margin: 0; }
+
+  /* Cards */
+  :is(.account-card, .launch-discount-banner) {
+    margin: 0; padding: 30px; border: 1px solid var(--account-line) !important; border-radius: 30px;
+    background: var(--account-panel) !important; box-shadow: var(--ac-card-shadow) !important;
+  }
+  .account-card > span, .account-plan-head span { color: var(--account-muted); font-size: 11px; font-weight: 600; letter-spacing: .14em; }
+
+  /* Profile */
+  .account-profile { position: sticky; top: 24px; display: grid; gap: 22px; padding: 28px 26px; }
+  .account-profile > span { margin: 6px 0 -10px; }
+  .account-avatar { flex-direction: column; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .account-avatar-circle {
+    width: 96px; height: 96px; font-size: 34px; font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, .16); color: var(--account-text);
+    background: radial-gradient(80% 80% at 50% 0, rgba(255, 255, 255, .14), rgba(255, 255, 255, .02)), #101010;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 0 0 6px rgba(255, 255, 255, .025), 0 24px 40px -24px #000;
+  }
+  .account-avatar-actions { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  .account-avatar-actions button {
+    min-height: 30px; padding: 6px 12px; border: 1px solid var(--account-line); border-radius: 999px;
+    color: var(--account-text); font-size: 12px; font-weight: 500; transition: border-color .3s, background .3s;
+  }
+  .account-avatar-actions button:hover:not(:disabled) { text-decoration: none; border-color: rgba(255, 255, 255, .24); background: rgba(255, 255, 255, .05); }
+  .account-avatar-actions .account-avatar-remove { color: var(--account-muted) !important; }
+  .account-who span { gap: 4px; }
+  .account-who b { font-size: 22px; font-weight: 500; letter-spacing: -.03em; line-height: 1.15; }
+  .account-who small { font-size: 13px; }
+  .account-profile-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .account-profile-stats > div { display: grid; gap: 2px; padding: 14px 16px; border-radius: 18px; background: var(--ac-tile); }
+  .account-profile-stats b { font-size: 26px; font-weight: 500; letter-spacing: -.04em; line-height: 1.1; }
+  .account-profile-stats small { color: var(--account-muted); font-size: 12px; line-height: 1.35; }
+  .account-facts { gap: 0; }
+  .account-facts > div { padding: 11px 0; border-bottom: 1px solid var(--account-line); }
+  .account-facts > div:last-child { padding-bottom: 0; border-bottom: 0; }
+  .account-facts dt { font-size: 13px; }
+  .account-facts dd { font-size: 13px; }
+
+  /* Plan — the one card under the lamp */
+  .account-plan-card {
+    position: relative; overflow: hidden; padding: 34px 34px 30px;
+    background: var(--ac-lamp-line) 50% 0 / 66% 1px no-repeat, var(--ac-lamp-glow) no-repeat, var(--account-panel) !important;
+    border-top-color: rgba(255, 255, 255, .24) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 -12px 60px -30px rgba(255, 255, 255, .25), 0 40px 80px -50px #000 !important;
+  }
+  .account-plan-head { align-items: flex-end; margin-bottom: 30px; }
+  .account-plan-head h2 { margin: 10px 0 12px; font-size: clamp(40px, 5vw, 64px); line-height: .98; letter-spacing: -.055em !important; }
+  .account-plan-head small { display: block; font-size: 13px; }
+  .account-plan-expiry { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 12px; padding: 6px 12px; border-radius: 999px; background: var(--ac-tile); font-size: 12px !important; font-weight: 500 !important; }
+  .account-plan-expiry::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .account-plan-expiry-ok { color: var(--account-text) !important; }
+  .account-plan-expiry-ok::before { background: var(--account-accent); }
+
+  .account-progress-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+  .account-progress {
+    gap: 14px; padding: 18px 18px 16px; border-radius: 20px; background: var(--ac-tile);
+    transition: background .4s;
+  }
+  .account-progress:hover { background: rgba(255, 255, 255, .045); }
+  .account-progress > div { flex-direction: column; align-items: flex-start; gap: 6px; margin: 0; }
+  .account-progress span { font-size: 12px; letter-spacing: .02em; }
+  .account-progress b { display: grid; font-size: 32px; font-weight: 500; letter-spacing: -.05em; line-height: 1; }
+  .account-progress b small { margin-top: 6px; letter-spacing: 0; }
+  .account-progress i { height: 3px; border-radius: 3px; background: var(--account-line); }
+  .account-progress u { border-radius: 3px; background: var(--account-accent); transition: width .8s var(--ac-ease); }
+  .account-plan-note { font-size: 12.5px; }
+  .account-plan-note a { color: var(--account-text); text-decoration-color: var(--account-accent); }
+
+  /* Buttons: white light primary, glass secondary */
+  :is(.account-upgrade, .launch-discount-banner-cta, .account-billing-buttons button:first-child) {
+    min-height: 44px; padding: 11px 22px; border: 0 !important; border-radius: 999px;
+    color: #0b0b0b !important; background: linear-gradient(180deg, #ffffff, #dcdcdc) !important;
+    box-shadow: inset 0 1px 0 #fff, 0 12px 28px -14px rgba(255, 255, 255, .45) !important; text-shadow: none !important;
+    font-size: 14px; font-weight: 600; transition: transform .3s var(--ac-ease), box-shadow .3s;
+  }
+  :is(.account-upgrade, .launch-discount-banner-cta, .account-billing-buttons button:first-child):hover:not(:disabled) { opacity: 1; transform: translateY(-1px); box-shadow: inset 0 1px 0 #fff, 0 16px 34px -14px rgba(255, 255, 255, .6) !important; }
+  .account-billing-buttons :is(button + button, a) {
+    min-height: 44px; border: 1px solid var(--account-line) !important; color: var(--account-text) !important;
+    background: var(--ac-tile) !important; box-shadow: none !important; text-shadow: none !important;
+  }
+  .account-billing-buttons :is(button + button, a):hover:not(:disabled) { opacity: 1; border-color: rgba(255, 255, 255, .26) !important; background: rgba(255, 255, 255, .06) !important; }
+
+  /* Billing — no frames inside the card */
+  .account-billing-card h2 { margin: 10px 0 10px; font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -.04em !important; line-height: 1.1; }
+  .account-billing-lead { font-size: 14px; }
+  .account-billing-selects { gap: 10px; }
+  .account-billing-selects .module-select-trigger {
+    min-height: 52px; border: 1px solid var(--account-line) !important; border-radius: 16px !important;
+    background: var(--ac-tile) !important; color: var(--account-text) !important; box-shadow: none !important;
+  }
+  .account-billing-selects .module-select-trigger:hover { border-color: rgba(255, 255, 255, .22) !important; }
+  .account-billing-consent input { accent-color: var(--account-accent); }
+  .account-billing-consent a { color: var(--account-text) !important; text-decoration-color: var(--account-accent); }
+  .account-documents { margin-top: 30px; padding-top: 24px; }
+  .account-documents-heading h3 { font-size: 20px; letter-spacing: -.03em !important; }
+  .account-document { padding: 16px 0; }
+  .account-payment-status { background: var(--ac-tile); }
+  .account-documents-clear, .account-document-actions :is(button, a), .account-pending-toggle { background: var(--ac-tile); }
+
+  /* Launch discount: a calm strip with a green pip, no gold */
+  .launch-discount-banner { padding: 24px 28px; }
+  .launch-discount-banner-kicker { display: flex; align-items: center; gap: 8px; letter-spacing: .14em; font-size: 11px; }
+  .launch-discount-banner-kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--account-accent); }
+  .launch-discount-banner-copy h2 { font-size: 26px; letter-spacing: -.04em !important; }
+  .klio-mark-dot { color: var(--account-accent) !important; }
+
+  /* Entrance */
+  :is(.account-title, .account-profile, .account-main > *) { animation: ac-rise .8s var(--ac-ease) both; }
+  .account-profile { animation-delay: .08s; }
+  .account-main > :nth-child(1) { animation-delay: .14s; }
+  .account-main > :nth-child(2) { animation-delay: .2s; }
+  .account-main > :nth-child(3) { animation-delay: .26s; }
+}
+
+@keyframes ac-rise { from { opacity: 0; transform: translateY(18px); } }
+
+@media (max-width: 1100px) {
+  html:root body main.account-page:not(#__ac):not(#__ac0):not(#__ac1):not(#__ac2) .account-progress-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  html:root body main.account-page:not(#__ac):not(#__ac0):not(#__ac1):not(#__ac2) {
+    .account-layout { grid-template-columns: minmax(0, 1fr); }
+    .account-profile { position: static; grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+    .account-profile > :is(.account-profile-stats, span, .account-facts) { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 640px) {
+  html:root body main.account-page:not(#__ac):not(#__ac0):not(#__ac1):not(#__ac2) {
+    .account-content { padding: 18px 16px 64px; }
+    .account-header { margin-bottom: 30px; }
+    .account-profile { grid-template-columns: minmax(0, 1fr); }
+    :is(.account-card, .launch-discount-banner) { padding: 22px 20px; border-radius: 24px; }
+    .account-plan-card { padding: 26px 20px 22px; }
+    .account-plan-head { align-items: stretch; }
+    .account-progress-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .account-progress { padding: 14px; }
+    .account-progress b { font-size: 26px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root body main.account-page:not(#__ac):not(#__ac0):not(#__ac1):not(#__ac2) :is(.account-title, .account-profile, .account-main > *) { animation: none; }
+}
+
+/* Light (workspace paper theme): ink instead of lamp light */
+html:root[data-theme="light"] body main.account-page:not(#__ac):not(#__ac0):not(#__ac1):not(#__ac2) {
+  --ac-lamp-line: linear-gradient(90deg, transparent, rgba(0, 0, 0, .5) 30%, #141414 50%, rgba(0, 0, 0, .5) 70%, transparent);
+  --ac-lamp-glow: radial-gradient(60% 220px at 50% 0, rgba(0, 0, 0, .035), transparent 80%);
+  --ac-card-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 30px 60px -44px rgba(0, 0, 0, .3);
+  --ac-tile: rgba(0, 0, 0, .025);
+
+  .account-back:hover, .account-avatar-actions button:hover:not(:disabled), .account-billing-selects .module-select-trigger:hover { border-color: rgba(0, 0, 0, .25) !important; background: rgba(0, 0, 0, .04); }
+  .account-avatar-circle { border-color: rgba(0, 0, 0, .12); background: radial-gradient(80% 80% at 50% 0, #ffffff, #ececec); box-shadow: 0 0 0 6px rgba(0, 0, 0, .03), 0 20px 36px -24px rgba(0, 0, 0, .4); }
+  .account-plan-card { border-top-color: rgba(0, 0, 0, .2) !important; box-shadow: 0 30px 70px -44px rgba(0, 0, 0, .35) !important; }
+  .account-progress:hover { background: rgba(0, 0, 0, .045); }
+  :is(.account-upgrade, .launch-discount-banner-cta, .account-billing-buttons button:first-child) {
+    color: #ffffff !important; background: linear-gradient(180deg, #2a2a2a, #0c0c0c) !important; box-shadow: 0 12px 26px -14px rgba(0, 0, 0, .55) !important;
+  }
+  :is(.account-upgrade, .launch-discount-banner-cta, .account-billing-buttons button:first-child):hover:not(:disabled) { box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .65) !important; }
+  .account-billing-buttons :is(button + button, a):hover:not(:disabled) { border-color: rgba(0, 0, 0, .24) !important; background: rgba(0, 0, 0, .04) !important; }
+}

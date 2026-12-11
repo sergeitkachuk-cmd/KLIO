@@ -6,6 +6,7 @@ import "./workspace-module-headers.css";
 import "./workspace-typography.css";
 import "./warm-controls.css";
 import "./review-polish.css";
+import "./public-sky.css";
 import CookieConsent from "./cookie-consent";
 import YandexMetrica from "./yandex-metrica";
 import { SITE_BASE_URL } from "./site-url";

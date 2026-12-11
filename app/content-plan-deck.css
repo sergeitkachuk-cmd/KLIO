@@ -30,11 +30,8 @@ html:root body main.workspace-shell #content-plan .content-plan-deck .content-pl
 html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-item-actions svg { width:13px; height:13px; }
 html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-focus { display:block; height:var(--topic-height,0px); opacity:1; overflow:hidden; transition:height .12s ease-out; }
 html:root body main.workspace-shell #content-plan .content-plan-deck [data-scroll-active=true] .content-plan-focus { height:var(--topic-height,0px); opacity:1; }
-html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-focus-inner { min-height:0; overflow:hidden; display:grid; grid-template-columns:.85fr 1.2fr 1fr; gap:16px; padding:0 18px; }
+html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-focus-inner { min-height:0; overflow:hidden; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:16px; padding:0 18px; }
 html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-focus-inner>* { margin:0 0 18px; }
-html:root body main.workspace-shell #content-plan .content-plan-deck .topic-cover { min-height:0; height:160px; align-self:start; border-radius:17px; background-size:cover; background-position:center; position:relative; overflow:hidden; }
-html:root body main.workspace-shell #content-plan .content-plan-deck .topic-cover::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 60%,#211b1a66); pointer-events:none; }
-html:root body main.workspace-shell #content-plan .content-plan-deck .topic-cover>span { position:absolute; left:14px; bottom:14px; z-index:1; color:#fff; font-size:9px; letter-spacing:.1em; }
 html:root body main.workspace-shell #content-plan .content-plan-deck :is(.topic-direction,.topic-outline)>span { font-size:9px; text-transform:uppercase; letter-spacing:.1em; color:#776558; }
 html:root body main.workspace-shell #content-plan .content-plan-deck .topic-direction p { font-size:15px; line-height:1.45; font-weight:450; letter-spacing:-.025em; margin:10px 0; color:#29231f!important; }
 html:root body main.workspace-shell #content-plan .content-plan-deck .topic-direction small { font-size:11px; line-height:1.5; color:#6f5c4f!important; display:block; }
@@ -50,7 +47,7 @@ html:root body main.workspace-shell #content-plan .content-plan-deck .content-pl
 html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-item-main { grid-template-columns:28px 26px minmax(0,1fr) 125px; gap:12px; padding:20px!important; }
 html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-status { grid-column:4; }
 html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-item-actions { grid-column:3 / span 2; flex-direction:row; justify-content:flex-end; }
-html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-focus-inner { grid-template-columns:.85fr 1.2fr 1fr; gap:14px; padding:0 18px; }
+html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-focus-inner { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:14px; padding:0 18px; }
 html:root body main.workspace-shell #content-plan .content-plan-deck .topic-outline { grid-column:auto; }
 html:root body main.workspace-shell #content-plan .content-plan-deck .topic-outline ol { display:block; }
 }
@@ -62,7 +59,6 @@ html:root body main.workspace-shell #content-plan .content-plan-deck .content-pl
 html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-status { grid-column:2; }
 html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-item-actions { grid-column:2; justify-content:flex-start; flex-wrap:wrap; }
 html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-focus-inner { grid-template-columns:minmax(0,1fr); padding:0 18px; gap:0; }
-html:root body main.workspace-shell #content-plan .content-plan-deck .topic-cover { min-height:0; height:120px; }
 html:root body main.workspace-shell #content-plan .content-plan-deck .topic-outline { grid-column:1; }
 html:root body main.workspace-shell #content-plan .content-plan-deck .topic-outline ol { display:block; }
 html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-brief { padding:18px!important; }
@@ -91,7 +87,7 @@ html:root body main.workspace-shell #content-plan .content-plan-deck .content-pl
 html:root body main.workspace-shell:has(.content-plan-deck) { overflow-anchor:none; }
 /* Keep overview cards compact; the complete structure remains in the full brief. */
 @media(max-width:900px) {
-  html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-focus-inner { grid-template-columns:.75fr 1.25fr; }
+  html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-focus-inner { grid-template-columns:minmax(0,1fr); }
   html:root body main.workspace-shell #content-plan .content-plan-deck .topic-outline { display:none; }
 }
 @media(max-width:640px) {
@@ -130,3 +126,11 @@ html:root body .module-select-list.module-select-topic-status>button>em { flex:0
 html:root body .module-select-list.module-select-topic-status>button:is([aria-selected=true],:hover,:focus-visible) { background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; outline:none!important; }
 html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-status .module-select-trigger>em.ui-chevron { color:var(--topic-ink)!important; }
 html:root body main.workspace-shell #content-plan .content-plan-replacement-groups>article>div:last-child>button { background:var(--pro-field,#251d20)!important; color:var(--pro-text,#fff3eb)!important; border-color:var(--warm-rule,#e1c2ae3d)!important; }
+/* Without the cover image the opened topic reads in the title's column. */
+html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-focus-inner { padding:4px 24px 0 122px; column-gap:44px; }
+@media(max-width:1150px) {
+  html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-focus-inner { padding-left:98px; }
+}
+@media(max-width:640px) {
+  html:root body main.workspace-shell #content-plan .content-plan-deck .content-plan-focus-inner { padding:4px 18px 0 54px; }
+}

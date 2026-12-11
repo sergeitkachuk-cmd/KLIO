@@ -3,6 +3,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import "./login/login-design.css";
 import "./public-noir.css";
+import "./public-sky.css";
+import { NoirBreath } from "./noir-breath";
 import { KlioMark } from "./klio-mark";
 
 function Star({ className }: {className:string}) {
@@ -11,6 +13,7 @@ function Star({ className }: {className:string}) {
 
 export function AuthEditorial({ children, signup=false, returnTo="/workspace" }: {children:ReactNode;signup?:boolean;returnTo?:string}) {
   return <main className={`auth-shell login-editorial auth-animated${signup?" signup-editorial":""}`}>
+    <NoirBreath overlay=".auth-shell, .login-art, .auth-card"/>
     <div className="auth-entry-stage" aria-hidden="true"><Star className="login-star auth-entry-star"/></div>
     <section className="login-art" aria-label="КЛИО — цифровая редакция">
       <Link className="login-wordmark" href="/">КЛИО<span>.</span><small>Цифровая редакция</small></Link>

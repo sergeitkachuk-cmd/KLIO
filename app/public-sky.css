@@ -1,0 +1,216 @@
+/* ==========================================================================
+   KLIO · one black starry sky for the landing and the login/signup pages
+   The same black and the same 26px dot grid as the workspace. The pattern is
+   fixed to the viewport, so every dark surface shares one continuous grid and
+   the sparks of <NoirBreath overlay> line up with it. Light "paper" sections
+   of the landing keep their own look. The #__ps ids outrank public-noir.css.
+   ========================================================================== */
+
+html:root:has(main:is(.cinematic-home, .auth-shell)):not(#__ps):not(#__ps0):not(#__ps1) {
+  --sky-black: #060606;
+  --sky-dots: radial-gradient(rgba(255, 255, 255, .045) 1px, transparent 1.2px) 0 0 / 26px 26px fixed;
+  background: var(--sky-black) !important;
+}
+html:root:has(main:is(.cinematic-home, .auth-shell)):not(#__ps):not(#__ps0):not(#__ps1) body {
+  background: var(--sky-black) !important;
+}
+
+/* ---------- Landing ---------- */
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.cinematic-home {
+  isolation: isolate;
+  background:
+    radial-gradient(1100px 520px at 50% -160px, rgba(255, 255, 255, .045), transparent 70%) no-repeat,
+    var(--sky-dots),
+    var(--sky-black) !important;
+}
+/* Dark scenes stay opaque (they slide over one another) but wear the sky. */
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.cinematic-home :is(.kl-opening, .kl-features, .kl-orbit-track, .kl-scene-panel) {
+  background: var(--sky-dots), var(--sky-black) !important;
+}
+/* The closing scene is no longer a rounded plate: only its horizon glows. */
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.cinematic-home .kl-closing {
+  border-radius: 0 !important;
+  background: var(--sky-dots), var(--sky-black) !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Login / signup: one background, no panels ---------- */
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.auth-shell {
+  isolation: isolate;
+  background:
+    radial-gradient(900px 520px at 26% 50%, rgba(255, 255, 255, .05), transparent 70%) no-repeat,
+    var(--sky-dots),
+    var(--sky-black) !important;
+}
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.auth-shell :is(.login-art, .auth-card) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.auth-shell :is(.login-art, .auth-card)::before,
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.auth-shell :is(.login-art, .auth-card)::after,
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.auth-shell .login-art-grid {
+  display: none !important;
+}
+
+/* ---------- The breathing sparks ---------- */
+main:is(.cinematic-home, .auth-shell) > .noir-breath {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  main:is(.cinematic-home, .auth-shell) > .noir-breath { display: none; }
+}
+
+/* ==========================================================================
+   The rest of the site in the same sky: examples, legal pages, invoice,
+   password reset (always dark, like the landing) and the account page
+   (follows the workspace theme). No plates behind headings; content cards
+   are neutral glass. Imported globally from app/layout.tsx.
+   ========================================================================== */
+html:root:has(main:is(.examples-page, .legal-page, .invoice-page, .account-page)):not(#__ps):not(#__ps0):not(#__ps1),
+html:root:has(main:is(.examples-page, .legal-page, .invoice-page, .account-page)):not(#__ps):not(#__ps0):not(#__ps1) body {
+  --sky-black: #060606;
+  --sky-dots: radial-gradient(rgba(255, 255, 255, .045) 1px, transparent 1.2px) 0 0 / 26px 26px fixed;
+  background: var(--sky-black) !important;
+}
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main:is(.examples-page, .legal-page, .invoice-page, .account-page) {
+  min-height: 100vh;
+  color: #efefef !important;
+  background:
+    radial-gradient(1100px 520px at 50% -160px, rgba(255, 255, 255, .045), transparent 70%) no-repeat,
+    var(--sky-dots),
+    var(--sky-black) !important;
+}
+/* Legal pages are a narrow column with inline sizes: paint the sky edge to edge. */
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.legal-page { box-shadow: 0 0 0 100vmax var(--sky-black); clip-path: inset(0 -100vmax); }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.legal-page :is(h1, h2, h3, strong, b) { color: #f4f4f4 !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.legal-page :is(p, li, span, small, dd, dt) { color: #b9b9b9 !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.legal-page a { color: #6fd08f !important; }
+
+/* Examples */
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.examples-page :is(h1, h2, h3, h4, strong, .examples-brand) { color: #f4f4f4 !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.examples-page .examples-header { border-bottom-color: rgba(255, 255, 255, .09) !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.examples-page :is(.examples-header nav a, .examples-brand span) { color: #9a9a9a !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.examples-page .examples-header nav a:hover { color: #ffffff !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.examples-page :is(.examples-kicker, .examples-scroll, .scenario-result b, .preview-screen p b) { color: #4fbf72 !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.examples-page :is(.examples-hero > p, .examples-closing > p, .scenario-intro > p, .scenario-result p, .scenario-route li p, .scenario-intro > span, .scenario-route > div > span) { color: #a3a3a3 !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.examples-page :is(.examples-hero h1 em, .examples-closing em) { color: #8c8c8c !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.examples-page .scenario-card {
+  border-color: rgba(255, 255, 255, .1) !important;
+  background: linear-gradient(170deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .014)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 70px -40px rgba(0, 0, 0, .9) !important;
+}
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.examples-page .scenario-result { border-left-color: #4fbf72 !important; background: rgba(255, 255, 255, .03) !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.examples-page .scenario-preview { border-color: rgba(255, 255, 255, .12) !important; background: #111111 !important; box-shadow: 12px 18px 0 rgba(0, 0, 0, .35) !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.examples-page .preview-browser { background: #0a0a0a !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.examples-page .preview-browser i { background: #4a4a4a !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.examples-page :is(.preview-browser span, .preview-screen p i) { color: #8c8c8c !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.examples-page .preview-screen small { color: #f4f4f4 !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.examples-page .preview-screen p { background: rgba(255, 255, 255, .06) !important; color: #cfcfcf !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.examples-page .scenario-route li > b { background: #f2f2f2 !important; color: #0b0b0b !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main:is(.examples-page, .invoice-page) .button {
+  border: 1px solid rgba(255, 255, 255, .16) !important;
+  color: #f2f2f2 !important;
+  background: rgba(255, 255, 255, .05) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+}
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main:is(.examples-page, .invoice-page) .button:is(.primary, :hover) {
+  border-color: transparent !important;
+  color: #0b0b0b !important;
+  background: linear-gradient(180deg, #f7f7f7, #dcdcdc) !important;
+}
+
+/* Invoice */
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.invoice-page { --paper: #060606; --ink: #efefef; --muted: #9a9a9a; --line: rgba(255, 255, 255, .1); }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.invoice-page .invoice-card {
+  border-color: rgba(255, 255, 255, .1) !important;
+  background: linear-gradient(170deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .014)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06) !important;
+  color: #efefef !important;
+}
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.invoice-page :is(.invoice-back, .invoice-card p) { color: #9a9a9a !important; }
+
+/* Account — dark */
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.account-page {
+  --account-bg: transparent;
+  --account-panel: linear-gradient(170deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .014));
+  --account-hover: rgba(255, 255, 255, .08);
+  --account-text: #efefef;
+  --account-muted: #8c8c8c;
+  --account-line: rgba(255, 255, 255, .1);
+  --account-accent: #4fbf72;
+  --account-on-accent: #0b0b0b;
+  --account-warning: #e8c46a;
+  --account-danger: #ff9b9b;
+  --account-success: #6fd08f;
+  --glass-selected-surface: linear-gradient(180deg, #f7f7f7, #dcdcdc);
+  --glass-selected-ink: #0b0b0b;
+  --glass-selected-shadow: 0 0 0 1px rgba(255, 255, 255, .85) inset, 0 10px 22px -16px rgba(0, 0, 0, .9);
+}
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.account-page :is(h1, h2, h3, b, strong, dd) { color: #f2f2f2 !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.account-page .account-title {
+  padding: 8px 0 6px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.account-page .account-title p { display: flex; align-items: center; gap: 8px; color: #8c8c8c !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.account-page .account-title p::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #4fbf72; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.account-page :is(.account-card, .launch-discount-banner) {
+  border-color: var(--account-line) !important;
+  background: var(--account-panel) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 70px -44px rgba(0, 0, 0, .9) !important;
+}
+
+/* Account — light (workspace paper theme) */
+html:root[data-theme="light"]:has(main.account-page):not(#__ps):not(#__ps0):not(#__ps1),
+html:root[data-theme="light"]:has(main.account-page):not(#__ps):not(#__ps0):not(#__ps1) body {
+  --sky-black: #f9f9f9;
+  --sky-dots: radial-gradient(rgba(0, 0, 0, .1) .9px, transparent 1.4px) 0 0 / 26px 26px fixed;
+}
+html:root[data-theme="light"]:not(#__ps):not(#__ps0):not(#__ps1) body main.account-page {
+  color: #141414 !important;
+  background: var(--sky-dots), var(--sky-black) !important;
+  --account-panel: linear-gradient(170deg, #ffffff, #f4f4f4);
+  --account-hover: rgba(0, 0, 0, .05);
+  --account-text: #141414;
+  --account-muted: #6b6b6b;
+  --account-line: rgba(0, 0, 0, .09);
+  --account-accent: #2e9654;
+  --account-warning: #8a5a00;
+  --account-danger: #b42332;
+  --account-success: #25643c;
+  --glass-selected-surface: linear-gradient(180deg, #2a2a2a, #0c0c0c);
+  --glass-selected-ink: #ffffff;
+  --glass-selected-shadow: 0 8px 22px -10px rgba(0, 0, 0, .45);
+}
+html:root[data-theme="light"]:not(#__ps):not(#__ps0):not(#__ps1) body main.account-page :is(h1, h2, h3, b, strong, dd) { color: #141414 !important; }
+html:root[data-theme="light"]:not(#__ps):not(#__ps0):not(#__ps1) body main.account-page .account-title p { color: #6b6b6b !important; }
+html:root[data-theme="light"]:not(#__ps):not(#__ps0):not(#__ps1) body main.account-page :is(.account-card, .launch-discount-banner) {
+  box-shadow: 0 24px 60px -40px rgba(0, 0, 0, .25) !important;
+}
+
+/* Password reset (main.auth-shell without the editorial layout): the form
+   floats on the sky like the login page. */
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.auth-shell:not(.login-editorial) .auth-card :is(h1, h2, b) { color: #f4f4f4 !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.auth-shell:not(.login-editorial) .auth-card :is(p, small, label, span) { color: #a3a3a3 !important; }
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.auth-shell:not(.login-editorial) .auth-card input {
+  border: 1px solid rgba(255, 255, 255, .14) !important;
+  color: #f2f2f2 !important;
+  background: rgba(255, 255, 255, .04) !important;
+}
+html:root:not(#__ps):not(#__ps0):not(#__ps1) body main.auth-shell:not(.login-editorial) .auth-card .button.primary {
+  border: 0 !important;
+  color: #0b0b0b !important;
+  background: linear-gradient(180deg, #f7f7f7, #dcdcdc) !important;
+  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .9) !important;
+}

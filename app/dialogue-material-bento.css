@@ -10,16 +10,16 @@
 :root body .workspace-shell:is(.is-dialogue,.is-professional) #history .material-bento-search button { display:grid; place-items:center; padding:0; width:20px; height:20px; min-height:20px; background:transparent!important; color:#faf7f0!important; }
 .material-bento-total { font-size:15px; color:var(--bento-paper); white-space:nowrap; }.material-bento-total>span { font-size:9px; color:#c2beb7; margin-left:4px; }
 .material-bento-cards { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); grid-template-rows:190px minmax(290px,auto); grid-auto-rows:minmax(230px,auto); gap:9px; }
-:root body .workspace-shell:is(.is-dialogue,.is-professional) #history button.material-bento-tile {
+:root body .workspace-shell:is(.is-dialogue,.is-professional) #history :is(button,div).material-bento-tile {
   display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:22px; position:relative; isolation:isolate; min-width:0; padding:26px; overflow:hidden;
   border:1px solid transparent!important; border-radius:25px; background:var(--klio-glass-deep)!important; color:#faf7f0!important; text-align:left;
 }
-:root body .workspace-shell:is(.is-dialogue,.is-professional) #history button.material-bento-tile:hover { border-color:#ffffff55!important; }
-:root body .workspace-shell:is(.is-dialogue,.is-professional) #history button.material-bento-tile.tile-feature { grid-column:1; grid-row:2; background:var(--bento-paper)!important; color:var(--bento-ink)!important; }
-:root body .workspace-shell:is(.is-dialogue,.is-professional) #history button.material-bento-tile.tile-preview { grid-column:2; grid-row:1 / span 2; padding:34px; }
-:root body .workspace-shell:is(.is-dialogue,.is-professional) #history button.material-bento-tile:nth-child(3) { grid-column:1; grid-row:1; }
-:root[data-theme="light"] body .workspace-shell:is(.is-dialogue,.is-professional) #history button.material-bento-tile.tile-preview { background:#f6eee7!important; color:#54313e!important; }
-:root body .workspace-shell:is(.is-dialogue,.is-professional) #history button.material-bento-tile.has-image { background:var(--klio-glass-deep)!important; color:#fff7f0!important; }
+:root body .workspace-shell:is(.is-dialogue,.is-professional) #history :is(button,div).material-bento-tile:hover { border-color:#ffffff55!important; }
+:root body .workspace-shell:is(.is-dialogue,.is-professional) #history :is(button,div).material-bento-tile.tile-feature { grid-column:1; grid-row:2; background:var(--bento-paper)!important; color:var(--bento-ink)!important; }
+:root body .workspace-shell:is(.is-dialogue,.is-professional) #history :is(button,div).material-bento-tile.tile-preview { grid-column:2; grid-row:1 / span 2; padding:34px; }
+:root body .workspace-shell:is(.is-dialogue,.is-professional) #history :is(button,div).material-bento-tile:nth-child(3) { grid-column:1; grid-row:1; }
+:root[data-theme="light"] body .workspace-shell:is(.is-dialogue,.is-professional) #history :is(button,div).material-bento-tile.tile-preview { background:#f6eee7!important; color:#54313e!important; }
+:root body .workspace-shell:is(.is-dialogue,.is-professional) #history :is(button,div).material-bento-tile.has-image { background:var(--klio-glass-deep)!important; color:#fff7f0!important; }
 .material-bento-tile>img { object-fit:cover; z-index:-2; }.material-bento-tile.has-image:after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg,#332641f2, #33264166 80%); pointer-events:none; }
 .material-bento-tile-meta { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px 15px; font-size:9px; line-height:1.4; opacity:.7; }
 :root body .workspace-shell:is(.is-dialogue,.is-professional) #history .material-bento-tile>strong { color:inherit!important; font-size:29px; line-height:1.12; letter-spacing:-.05em; font-weight:450; }
@@ -54,7 +54,7 @@
 @container(max-width:680px) {
   .material-bento-bar { gap:10px; padding:4px 4px 12px; }.material-bento-brand { display:none; }.material-bento-total>span { display:none; }
   .material-bento-cards { grid-template-columns:minmax(0,1fr); grid-template-rows:none; grid-auto-rows:minmax(230px,auto); }
-  :root body .workspace-shell:is(.is-dialogue,.is-professional) #history .material-bento-cards>button.material-bento-tile { grid-column:1; grid-row:auto; padding:24px; }
+  :root body .workspace-shell:is(.is-dialogue,.is-professional) #history .material-bento-cards>:is(button,div).material-bento-tile { grid-column:1; grid-row:auto; padding:24px; }
   :root body .workspace-shell:is(.is-dialogue,.is-professional) #history .material-bento-tile.tile-preview>strong { font-size:30px; }
 }
 :root body:has(.workspace-shell:is(.is-dialogue,.is-professional)) .material-bento-detail .material-card-badges>span { color:var(--ui-text)!important; border-color:transparent!important; background:var(--ui-selected)!important; }
@@ -66,8 +66,8 @@
 :root[data-theme="light"] body .workspace-shell:is(.is-dialogue,.is-professional) #history .material-bento-search { color:#805365!important; }
 :root[data-theme="light"] body .workspace-shell:is(.is-dialogue,.is-professional) #history .material-bento-search :is(input,button) { color:#54313e!important; }
 :root[data-theme="light"] body .workspace-shell:is(.is-dialogue,.is-professional) #history .material-bento-search input::placeholder { color:#805365; }
-:root[data-theme="light"] body .workspace-shell:is(.is-dialogue,.is-professional) #history button.material-bento-tile.tile-compact { background:#f2e3e9!important; color:#54313e!important; }
-:root[data-theme="light"] body .workspace-shell:is(.is-dialogue,.is-professional) #history button.material-bento-tile.has-image { background:var(--klio-glass-deep)!important; color:#fff7f0!important; }
+:root[data-theme="light"] body .workspace-shell:is(.is-dialogue,.is-professional) #history :is(button,div).material-bento-tile.tile-compact { background:#f2e3e9!important; color:#54313e!important; }
+:root[data-theme="light"] body .workspace-shell:is(.is-dialogue,.is-professional) #history :is(button,div).material-bento-tile.has-image { background:var(--klio-glass-deep)!important; color:#fff7f0!important; }
 :root[data-theme="light"] body .workspace-shell:is(.is-dialogue,.is-professional) #history .material-bento-empty :is(h3,p) { color:#54313e!important; }
 
 /* The collection is a layout on the workspace background, not a tray. */

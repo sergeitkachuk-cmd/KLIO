@@ -25,8 +25,9 @@ export function ContentPlanDeck({ children }: { children: ReactNode }) {
       const gap = parseFloat(getComputedStyle(deck).rowGap) || 12;
       const clamp = (value: number) => Math.max(0, Math.min(1, value));
       const ease = (value: number) => { const p = clamp(value); return p * p * (3 - 2 * p); };
-      const enterStart = innerHeight * 0.62;
-      const enterEnd = innerHeight * 0.3;
+      // Topics open in the middle of the screen, not under the floating nav.
+      const enterStart = innerHeight * 0.8;
+      const enterEnd = innerHeight * 0.5;
       let top = rect.top;
       const amounts: number[] = [];
       cards.forEach((card, index) => {
@@ -35,8 +36,8 @@ export function ContentPlanDeck({ children }: { children: ReactNode }) {
         const previewHeight = previewHeights[index] || 0;
         const fullHeight = headerHeight + previewHeight + briefHeight;
         // Hold until the lower content has reached a comfortable reading position.
-        const leaveStart = -Math.max(48, fullHeight - innerHeight * 0.65);
-        const leaveDistance = Math.max(180, innerHeight * 0.28);
+        const leaveStart = innerHeight * 0.24 - Math.max(0, fullHeight - innerHeight * 0.7);
+        const leaveDistance = Math.max(160, innerHeight * 0.22);
         // The entire closed header is visible before its content starts opening.
         const revealStart = Math.min(enterStart, innerHeight - headerHeight - 64);
         const entering = ease((revealStart - top) / Math.max(1, revealStart - enterEnd));

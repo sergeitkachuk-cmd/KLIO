@@ -320,7 +320,7 @@
 :root[data-theme="light"] body .workspace-shell.is-dialogue .klio-glass .klio-glass-input-panel { background:linear-gradient(135deg,#ffffffc9,#f4f0eab3); border-color:#ffffff; }
 :root[data-theme="light"] body .workspace-shell.is-dialogue .material-bento { background:var(--ui-tray); }
 :root[data-theme="light"] body .workspace-shell.is-dialogue .material-bento-search { background:#eeebe7; }
-:root[data-theme="light"] body .workspace-shell.is-dialogue .klio-glass #history button.material-bento-tile.tile-compact { background:#eeebe7!important; color:var(--ck-text)!important; }
+:root[data-theme="light"] body .workspace-shell.is-dialogue .klio-glass #history :is(button,div).material-bento-tile.tile-compact { background:#eeebe7!important; color:var(--ck-text)!important; }
 
 /* Selected controls share the glass finish in both workspaces. */
 html:root body main.workspace-shell:is(.is-dialogue,.is-professional) :is(

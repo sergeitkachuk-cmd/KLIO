@@ -63,9 +63,9 @@ html:root body main.workspace-shell .editorial-materials .material-bento-search 
 /* Stack moves only in response to navigation. Each card retains its own identity. */
 .editorial-materials.is-stack .material-bento-cards { display:block; position:relative; height:700px; overflow:hidden; perspective:1400px; touch-action:pan-x; cursor:grab; contain:layout paint; }
 .editorial-materials.is-stack .material-bento-cards:active { cursor:grabbing; }
-html:root body main.workspace-shell #history .editorial-materials.is-stack button.material-bento-tile { position:absolute; inset:auto; top:40%; left:50%; margin:0; width:min(72%,540px); height:230px; min-height:0; padding:24px; gap:14px; border:1px solid var(--ed-line)!important; border-radius:24px; transform:translate(-50%,-50%) translate3d(var(--ribbon-x),calc(var(--ribbon-offset) * 175px),0) rotate(var(--ribbon-angle)) scale(var(--ribbon-scale)); transition:none!important; background:var(--ed-panel)!important; color:var(--ed-text)!important; filter:none; will-change:transform; user-select:none; cursor:inherit; }
-html:root body main.workspace-shell #history .editorial-materials.is-stack button.material-bento-tile[data-stack-active=true] { border-color:var(--ui-action)!important; background:var(--ed-panel)!important; color:var(--ed-text)!important; box-shadow:0 10px 25px #0002; }
-html:root body main.workspace-shell #history .editorial-materials.is-stack button.material-bento-tile.has-image { color:#fff7f0!important; }
+html:root body main.workspace-shell #history .editorial-materials.is-stack :is(button,div).material-bento-tile { position:absolute; inset:auto; top:40%; left:50%; margin:0; width:min(72%,540px); height:230px; min-height:0; padding:24px; gap:14px; border:1px solid var(--ed-line)!important; border-radius:24px; transform:translate(-50%,-50%) translate3d(var(--ribbon-x),calc(var(--ribbon-offset) * 175px),0) rotate(var(--ribbon-angle)) scale(var(--ribbon-scale)); transition:none!important; background:var(--ed-panel)!important; color:var(--ed-text)!important; filter:none; will-change:transform; user-select:none; cursor:inherit; }
+html:root body main.workspace-shell #history .editorial-materials.is-stack :is(button,div).material-bento-tile[data-stack-active=true] { border-color:var(--ui-action)!important; background:var(--ed-panel)!important; color:var(--ed-text)!important; box-shadow:0 10px 25px #0002; }
+html:root body main.workspace-shell #history .editorial-materials.is-stack :is(button,div).material-bento-tile.has-image { color:#fff7f0!important; }
 html:root body main.workspace-shell #history .editorial-materials.is-stack .material-bento-tile>strong { font-size:clamp(22px,2.4vw,32px); line-height:1.15; margin:0; max-width:100%; }
 html:root body main.workspace-shell #history .editorial-materials.is-stack .material-bento-tile-excerpt { display:none; }
 html:root body main.workspace-shell #history .editorial-materials.is-stack .material-bento-tile-bottom { padding-top:10px; font-size:14px; }
@@ -100,7 +100,7 @@ html:root body main.workspace-shell #publications .glass-calendar-detail { anima
 @media(max-width:800px) {
   .editorial-desk-grid { grid-template-columns:minmax(0,1fr); grid-template-rows:auto; }.editorial-desk-grid>.editorial-desk-feature { grid-column:1!important; grid-row:1!important; min-height:400px; }.editorial-desk-note { min-height:290px; }.editorial-desk-tools { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .editorial-view-switch>button>span { display:none; }.editorial-materials .material-bento-total { display:none; }.editorial-materials.is-stack .material-bento-cards { height:610px; }
-  html:root body main.workspace-shell #history .editorial-materials.is-stack button.material-bento-tile { width:78%; height:230px; padding:18px; --ribbon-x:0px!important; }
+  html:root body main.workspace-shell #history .editorial-materials.is-stack :is(button,div).material-bento-tile { width:78%; height:230px; padding:18px; --ribbon-x:0px!important; }
   .editorial-visual-stage { height:400px; }.editorial-visual-slide { inset:12px 10% 0; }
 }
 @media(max-width:440px) { .editorial-desk-top { align-items:flex-start; flex-direction:column; }.editorial-desk-tools { grid-template-columns:1fr; }.editorial-desk-feature>div { margin-top:80px; }.editorial-desk-grid>.editorial-desk-feature { padding:22px!important; }.editorial-visual-stage { height:350px; } }
@@ -140,18 +140,18 @@ html:root body main.workspace-shell.is-professional #start .editorial-desk .edit
   mask-image:linear-gradient(to bottom,transparent,black 17%,black 80%,transparent);
   -webkit-mask-image:linear-gradient(to bottom,transparent,black 17%,black 80%,transparent);
 }
-html:root body main.workspace-shell #history .editorial-materials.is-stack button.material-bento-tile {
+html:root body main.workspace-shell #history .editorial-materials.is-stack :is(button,div).material-bento-tile {
   top:46%; width:min(62%,360px); height:370px; padding:25px; border-radius:44px;
   display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center;
   transform:translate(-50%,-50%) translate3d(var(--ribbon-x),calc(var(--ribbon-offset) * 265px),0) rotate(var(--ribbon-angle)) scale(var(--ribbon-scale));
   filter:blur(var(--ribbon-blur)); border-color:#ffffff35!important; overflow:hidden;
   background:linear-gradient(155deg,#797773,#b96d49 65%,#efa572)!important; color:#fffaf3!important;
 }
-html:root body main.workspace-shell #history .editorial-materials.is-stack button.material-bento-tile[data-stack-active=true] {
+html:root body main.workspace-shell #history .editorial-materials.is-stack :is(button,div).material-bento-tile[data-stack-active=true] {
   border-color:#ffffff60!important; box-shadow:0 18px 42px #00000018;
 }
-.editorial-materials.is-stack button.material-bento-tile img { filter:blur(14px) saturate(.75); transform:scale(1.16); opacity:.48; }
-.editorial-materials.is-stack button.material-bento-tile:after { background:linear-gradient(160deg,#24242d33,transparent 32%,#e8824280 80%,#ffc491b3)!important; }
+.editorial-materials.is-stack :is(button,div).material-bento-tile img { filter:blur(14px) saturate(.75); transform:scale(1.16); opacity:.48; }
+.editorial-materials.is-stack :is(button,div).material-bento-tile:after { background:linear-gradient(160deg,#24242d33,transparent 32%,#e8824280 80%,#ffc491b3)!important; }
 .editorial-materials.is-stack .material-bento-tile-meta { justify-content:center; font-size:13px; gap:8px; flex-wrap:wrap; opacity:.8; }
 .editorial-materials.is-stack .material-bento-tile-meta>span:last-child { display:none; }
 .editorial-materials.is-stack .material-bento-tile>strong { font-size:clamp(23px,2.4vw,30px); line-height:1.18; font-weight:600; letter-spacing:-.04em; }
@@ -159,7 +159,7 @@ html:root body main.workspace-shell #history .editorial-materials.is-stack butto
 html:root body main.workspace-shell #history .editorial-materials .material-bento-bar .editorial-view-switch>button[aria-pressed=true] { background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; backdrop-filter:var(--glass-frost); box-shadow:var(--glass-selected-shadow)!important; }
 @media(max-width:800px) {
   .editorial-materials.is-stack .material-bento-cards { height:700px; }
-  html:root body main.workspace-shell #history .editorial-materials.is-stack button.material-bento-tile { width:76%; height:330px; padding:22px; border-radius:36px; }
+  html:root body main.workspace-shell #history .editorial-materials.is-stack :is(button,div).material-bento-tile { width:76%; height:330px; padding:22px; border-radius:36px; }
 }
-html:root body main.workspace-shell #history .editorial-materials.is-stack button.material-bento-tile>strong { display:grid; place-items:center; flex:1; margin:0; font-size:clamp(23px,2.4vw,30px)!important; line-height:1.18; font-weight:600; }
+html:root body main.workspace-shell #history .editorial-materials.is-stack :is(button,div).material-bento-tile>strong { display:grid; place-items:center; flex:1; margin:0; font-size:clamp(23px,2.4vw,30px)!important; line-height:1.18; font-weight:600; }
 html:root body main.workspace-shell #history .editorial-materials.is-stack .material-bento-tile.has-image:after { background:linear-gradient(160deg,#30303b55,transparent 32%,#e8824280 80%,#ffc491b3)!important; }

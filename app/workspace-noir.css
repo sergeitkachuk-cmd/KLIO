@@ -69,8 +69,8 @@
   --glass-accent:#f2f2f2;
   --glass-on-accent:var(--nx-on-green);
   --glass-shadow:0 14px 34px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);
-  /* Wet-asphalt room the black "device" sits in. */
-  background:radial-gradient(1200px 700px at 50% -10%,#6c6c6c 0%,#3c3c3c 45%,#1d1d1d 100%) fixed!important;
+  /* One continuous black sky: no room around a "device" any more. */
+  background:#060606!important;
   color:var(--nx-text);
 }
 :root:not([data-theme="light"]) body:has(main.workspace-shell) ::selection { background:rgba(95,200,125,.35); color:#ffffff; }
@@ -81,16 +81,18 @@
   --cobalt:#f2f2f2; --acid:#f2f2f2;
   --profile-text:var(--nx-text); --profile-muted:var(--nx-muted); --profile-rule:var(--nx-line); --profile-help-bg:#161616;
   position:relative;
-  border:1px solid rgba(255,255,255,.07)!important;
-  border-radius:34px!important;
+  isolation:isolate;
+  min-height:100vh;
+  border:0!important;
+  border-radius:0!important;
   color:var(--nx-text);
   background:
     radial-gradient(900px 420px at 50% -120px,rgba(255,255,255,.035),transparent 70%),
     radial-gradient(rgba(255,255,255,.04) 1px,transparent 1.2px) 0 0/26px 26px,
     linear-gradient(180deg,#080808,#050505 60%,#060606)!important;
-  box-shadow:0 0 0 7px #050505,0 0 0 8px rgba(255,255,255,.07),0 50px 120px -30px rgba(0,0,0,.85)!important;
+  box-shadow:none!important;
 }
-:root:not([data-theme="light"]) body main.workspace-shell.is-professional { width:calc(100% - 40px)!important; margin:20px auto!important; }
+:root:not([data-theme="light"]) body main.workspace-shell.is-professional { width:100%!important; margin:0!important; }
 
 /* ---------- 3. Header ---------- */
 :root:not([data-theme="light"]) body .workspace-shell.is-professional .workspace-header { min-height:84px; padding:18px 26px 6px; }
@@ -327,16 +329,16 @@ main.workspace-shell .nav-short { display:none; }
 
 /* materials bento: neutral photo veil, green hover edge */
 :root:not([data-theme="light"]) body main.workspace-shell .material-bento-tile.has-image::after { background:linear-gradient(0deg,rgba(6,8,7,.94),rgba(6,8,7,.35) 80%)!important; }
-:root:not([data-theme="light"]) body main.workspace-shell #history button.material-bento-tile { transition:transform .45s var(--nx-ease),border-color .3s,box-shadow .45s!important; }
-:root:not([data-theme="light"]) body main.workspace-shell #history button.material-bento-tile:hover { transform:translateY(-3px); border-color:rgba(255,255,255,0.35)!important; box-shadow:0 30px 60px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,0.14)!important; }
-:root:not([data-theme="light"]) body main.workspace-shell #history button.material-bento-tile.tile-feature:not(.has-image) { background:linear-gradient(170deg,#f4f4f4,#e3e3e3)!important; color:#151515!important; }
+:root:not([data-theme="light"]) body main.workspace-shell #history :is(button,div).material-bento-tile { transition:transform .45s var(--nx-ease),border-color .3s,box-shadow .45s!important; }
+:root:not([data-theme="light"]) body main.workspace-shell #history :is(button,div).material-bento-tile:hover { transform:translateY(-3px); border-color:rgba(255,255,255,0.35)!important; box-shadow:0 30px 60px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,0.14)!important; }
+:root:not([data-theme="light"]) body main.workspace-shell #history :is(button,div).material-bento-tile.tile-feature:not(.has-image) { background:linear-gradient(170deg,#f4f4f4,#e3e3e3)!important; color:#151515!important; }
 
 /* ---------- 6c. Dialogue mode ---------- */
 :root:not([data-theme="light"]) body:has(main.workspace-shell.is-dialogue) {
   --ui-tray:var(--nx-glass); --ui-control:rgba(255,255,255,.045); --ui-hover:var(--nx-glass-hover); --ui-selected:var(--nx-glass-hover);
   --ui-text:var(--nx-text); --ui-muted:var(--nx-muted); --ui-action:#f2f2f2; --ui-action-text:#0b0b0b;
   --ui-surface:#161616; --ui-field:rgba(255,255,255,.04); --ui-line:var(--nx-line); --ui-accent:#f2f2f2;
-  background:radial-gradient(1200px 700px at 50% -10%,#6c6c6c 0%,#3c3c3c 45%,#1d1d1d 100%) fixed!important;
+  background:#060606!important;
 }
 :root:not([data-theme="light"]) body main.workspace-shell.workspace-shell.is-dialogue:has(> .klio-glass),
 :root:not([data-theme="light"]) body main.workspace-shell.workspace-shell.is-dialogue {
@@ -350,7 +352,7 @@ main.workspace-shell .nav-short { display:none; }
     radial-gradient(900px 420px at 50% -120px,rgba(255,255,255,.035),transparent 70%),
     radial-gradient(rgba(255,255,255,.04) 1px,transparent 1.2px) 0 0/26px 26px,
     linear-gradient(180deg,#080808,#050505 60%,#060606)!important;
-  border:1px solid rgba(255,255,255,.07)!important;
+  border:0!important;
 }
 :root:not([data-theme="light"]) body main.workspace-shell.is-dialogue .klio-glass .klio-aui-welcome h1>span { color:var(--nx-green)!important; }
 :root:not([data-theme="light"]) body main.workspace-shell.is-dialogue .klio-glass .klio-aui-welcome h1 { font-family:var(--font-sans),sans-serif!important; letter-spacing:-.05em!important; }
@@ -741,11 +743,11 @@ main.workspace-shell .noir-stage { display:none; }
 :root:not([data-theme="light"]) body .workspace-shell.is-professional :is(.content-plan-deck-intro,.content-plan-actions) { border:0!important; background:none!important; }
 
 /* material tiles: stacked sheets peeking above each tile */
-:root:not([data-theme="light"]) body main.workspace-shell #history button.material-bento-tile {
+:root:not([data-theme="light"]) body main.workspace-shell #history :is(button,div).material-bento-tile {
   border-radius:26px!important;
   box-shadow:0 -9px 0 -5px rgba(255,255,255,.05),0 -16px 0 -10px rgba(255,255,255,.025),0 30px 60px -34px rgba(0,0,0,.95)!important;
 }
-:root:not([data-theme="light"]) body main.workspace-shell #history button.material-bento-tile:hover {
+:root:not([data-theme="light"]) body main.workspace-shell #history :is(button,div).material-bento-tile:hover {
   box-shadow:0 -12px 0 -5px rgba(255,255,255,0.154),0 -21px 0 -10px rgba(255,255,255,0.07),0 0 0 1px rgba(255,255,255,0.28),0 30px 60px -30px rgba(0,0,0,.95)!important;
 }
 :root:not([data-theme="light"]) body main.workspace-shell .workspace-history-filters > button {
@@ -1071,13 +1073,13 @@ main.workspace-shell .noir-stage { display:none; }
 :root:not([data-theme="light"]) body main.workspace-shell:is(.is-professional,.is-dialogue) #competitors#competitors .competitor-summary-grid>article.competitor-summary-accent b { color:var(--nx-green-hi)!important; text-shadow:0 0 20px rgba(120,230,150,.7); }
 
 /* material tiles: a tube lights up over the hovered tile */
-:root:not([data-theme="light"]) body main.workspace-shell #history button.material-bento-tile { isolation:isolate; }
-:root:not([data-theme="light"]) body main.workspace-shell #history button.material-bento-tile::before {
+:root:not([data-theme="light"]) body main.workspace-shell #history :is(button,div).material-bento-tile { isolation:isolate; }
+:root:not([data-theme="light"]) body main.workspace-shell #history :is(button,div).material-bento-tile::before {
   content:""; position:absolute; z-index:6; top:-1px; left:50%; width:0; height:2px; border-radius:2px; pointer-events:none;
   background:linear-gradient(90deg,transparent,#ffffff 25%,#ffffff 75%,transparent); box-shadow:0 0 10px #ffffff,0 0 28px rgba(255,255,255,0.56);
   transition:left .6s var(--nx-ease),width .6s var(--nx-ease); 
 }
-:root:not([data-theme="light"]) body main.workspace-shell #history button.material-bento-tile:is(:hover,:focus-visible)::before { left:18%; width:64%; }
+:root:not([data-theme="light"]) body main.workspace-shell #history :is(button,div).material-bento-tile:is(:hover,:focus-visible)::before { left:18%; width:64%; }
 
 /* publications: lamp over today, glow on days with posts */
 :root:not([data-theme="light"]) body main.workspace-shell .glass-calendar-day.has-publications:not(.is-today) { box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 -4px 18px -12px rgba(255,255,255,.4)!important; }
@@ -1970,12 +1972,12 @@ html body main.workspace-shell.is-dialogue .klio-aui-tool-menu .klio-aui-tool-me
 :root:not([data-theme="light"]) body main.workspace-shell:not(.__) #publications#publications .glass-calendar-post:has(.glass-calendar-post-image)::after {
   background:linear-gradient(0deg,rgba(6,6,6,.92) 8%,rgba(6,6,6,.55) 55%,rgba(6,6,6,.12))!important;
 }
-:root:not([data-theme="light"]) body main.workspace-shell:not(.__) #history#history .editorial-materials button.material-bento-tile.has-image { color:#f4f4f4!important; }
+:root:not([data-theme="light"]) body main.workspace-shell:not(.__) #history#history .editorial-materials :is(button,div).material-bento-tile.has-image { color:#f4f4f4!important; }
 /* «Стопка»: the cards behind the active one glow in brand green (was amber). */
-:root:not([data-theme="light"]) body main.workspace-shell:not(.__) #history#history .editorial-materials.is-stack button.material-bento-tile:not([data-stack-active=true])::after {
+:root:not([data-theme="light"]) body main.workspace-shell:not(.__) #history#history .editorial-materials.is-stack :is(button,div).material-bento-tile:not([data-stack-active=true])::after {
   background:linear-gradient(160deg,rgba(10,10,10,.35),transparent 34%,rgba(79,191,114,.26) 78%,rgba(79,191,114,.5))!important;
 }
-:root:not([data-theme="light"]) body main.workspace-shell:not(.__) #history#history .editorial-materials.is-stack button.material-bento-tile[data-stack-active=true]::after {
+:root:not([data-theme="light"]) body main.workspace-shell:not(.__) #history#history .editorial-materials.is-stack :is(button,div).material-bento-tile[data-stack-active=true]::after {
   background:linear-gradient(0deg,rgba(6,6,6,.9) 8%,rgba(6,6,6,.5) 60%,rgba(6,6,6,.15))!important;
 }
 :root:not([data-theme="light"]) body main.workspace-shell:not(.__) #history#history .editorial-materials:not(.is-stack) .material-bento-tile.has-image > img { opacity:.7; }
@@ -2236,7 +2238,9 @@ html body .klio-chatkit-shell :is(.klio-studio-bar,.klio-studio-actions,.klio-st
 
 @media (min-width:960px) {
   html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) {
-    --cv-w:min(clamp(440px,47vw,660px), calc((100vh - 330px) * 1.8)); --cv-h:calc(var(--cv-w) * .55); --cv-top:clamp(40px,7vh,92px); --g:6px; --tile:calc((var(--cv-h) - 52px) / 2); --cmp-w:calc(var(--cv-w) - 64px); --dock-w:232px;
+    --cv-w:min(clamp(440px,47vw,660px), calc((100vh - 330px) * 1.8)); --cv-h:calc(var(--cv-w) * .55); --cv-top:clamp(40px,7vh,92px); --g:clamp(6px,(100vw - 1400px) * .02,14px); --tile:calc((var(--cv-h) - 52px) / 2 + clamp(0px,min((100vw - 1500px) * .06,(100vh - 820px) * .2),48px));
+    /* --off: canvas-to-tiles distance; grows with the free space beside the canvas on wide screens */
+    --off:clamp(6px,((100vw - var(--cv-w)) / 2 - 2 * var(--tile) - var(--g) - 70px) * .5,150px); --cmp-w:calc(var(--cv-w) - 64px); --dock-w:232px;
     grid-template-columns:minmax(0,1fr)!important;
   }
   html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) > :is(.klio-chatkit-rail,.klio-chatkit-backdrop) { display:none!important; }
@@ -2342,13 +2346,13 @@ html body .klio-chatkit-shell :is(.klio-studio-bar,.klio-studio-actions,.klio-st
   }
   @keyframes klio-studio-tile { from { opacity:0; scale:.92; } }
   html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) .klio-aui-root.is-empty .klio-glass-tool-card:is(:hover,:focus-visible) { translate:0 -4px!important; }
-  html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) .klio-aui-root.is-empty .klio-glass-tool-card[data-tool=topics] { top:calc(23px - var(--ft))!important; left:calc(50% - var(--cv-w) / 2 - var(--g) - var(--tile))!important; }
-  html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) .klio-aui-root.is-empty .klio-glass-tool-card[data-tool=image] { top:calc(23px + var(--tile) + var(--g) - var(--ft))!important; left:calc(50% - var(--cv-w) / 2 - var(--g) - var(--tile))!important; animation-delay:.05s; }
-  html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) .klio-aui-root.is-empty .klio-glass-tool-card[data-tool=text] { top:calc(23px + var(--tile) + var(--g) - var(--ft))!important; left:calc(50% - var(--cv-w) / 2 - 2 * var(--g) - 2 * var(--tile))!important; animation-delay:.1s; }
-  html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) .klio-aui-root.is-empty .klio-glass-tool-card[data-tool=carousel] { top:calc(23px - var(--ft))!important; left:calc(50% + var(--cv-w) / 2 + var(--g))!important; animation-delay:.05s; }
-  html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) .klio-aui-root.is-empty .klio-studio-deco.is-r0a { top:calc(23px - var(--ft))!important; left:calc(50% + var(--cv-w) / 2 + 2 * var(--g) + var(--tile))!important; }
-  html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) .klio-aui-root.is-empty .klio-studio-deco.is-r0b { top:calc(23px + var(--tile) + var(--g) - var(--ft))!important; left:calc(50% + var(--cv-w) / 2 + var(--g))!important; }
-  html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) .klio-aui-root.is-empty .klio-studio-add-pill { top:calc(23px + var(--tile) - 34px - var(--ft))!important; left:calc(50% - var(--cv-w) / 2 - 2 * var(--g) - var(--tile))!important; translate:-100% 0; }
+  html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) .klio-aui-root.is-empty .klio-glass-tool-card[data-tool=topics] { top:calc(23px - var(--ft))!important; left:calc(50% - var(--cv-w) / 2 - var(--off) - var(--tile))!important; }
+  html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) .klio-aui-root.is-empty .klio-glass-tool-card[data-tool=image] { top:calc(23px + var(--tile) + var(--g) - var(--ft))!important; left:calc(50% - var(--cv-w) / 2 - var(--off) - var(--tile))!important; animation-delay:.05s; }
+  html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) .klio-aui-root.is-empty .klio-glass-tool-card[data-tool=text] { top:calc(23px + var(--tile) + var(--g) - var(--ft))!important; left:calc(50% - var(--cv-w) / 2 - var(--off) - var(--g) - 2 * var(--tile))!important; animation-delay:.1s; }
+  html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) .klio-aui-root.is-empty .klio-glass-tool-card[data-tool=carousel] { top:calc(23px - var(--ft))!important; left:calc(50% + var(--cv-w) / 2 + var(--off))!important; animation-delay:.05s; }
+  html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) .klio-aui-root.is-empty .klio-studio-deco.is-r0a { top:calc(23px - var(--ft))!important; left:calc(50% + var(--cv-w) / 2 + var(--off) + var(--g) + var(--tile))!important; }
+  html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) .klio-aui-root.is-empty .klio-studio-deco.is-r0b { top:calc(23px + var(--tile) + var(--g) - var(--ft))!important; left:calc(50% + var(--cv-w) / 2 + var(--off))!important; }
+  html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) .klio-aui-root.is-empty .klio-studio-add-pill { top:calc(23px + var(--tile) - 34px - var(--ft))!important; left:calc(50% - var(--cv-w) / 2 - var(--off) - var(--g) - var(--tile))!important; translate:-100% 0; }
   html body main.workspace-shell.is-dialogue .klio-chatkit-shell.klio-studio:not(#__ds):not(#__ds0) .klio-aui-root.is-empty .klio-glass-tool-card .klio-card-photo-frame {
     position:absolute!important; inset:0!important; width:auto!important; height:auto!important; margin:0!important; transform:none!important; rotate:none!important; border-radius:inherit!important; z-index:-1; overflow:hidden!important;
   }
@@ -2855,4 +2859,403 @@ html body .klio-chatkit-shell :is(.klio-studio-bar,.klio-studio-actions,.klio-st
   html body main.workspace-shell:not(#__mb):not(#__mb1):not(#__mb2) .brand-project-switcher, html body main.workspace-shell:not(#__mb):not(#__mb1):not(#__mb2) .brand-project-switcher :is(.brand-menu,.brand-menu-trigger) { width:auto!important; max-width:min(100%,300px)!important; }
   html body main.workspace-shell:not(#__mb):not(#__mb1):not(#__mb2) .brand-project-switcher .brand-menu-trigger > span { width:auto!important; min-width:0; }
   html body main.workspace-shell:not(#__mb):not(#__mb1):not(#__mb2) .brand-project-switcher .brand-menu-trigger :is(b,small,strong) { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+}
+
+/* ---------- 36. Materials: clean photo tiles, a solid stack, an animated opening ----------
+   Photos are never veiled: no gradient and no strip lies over a picture. The
+   label, date (and title) sit in a footer under the photo; the round arrow
+   stays at the bottom-right. The same tile design is used in the grid and in
+   the stack. Layout here is theme-neutral; colours follow per theme. */
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image {
+  --foot: 64px;
+  justify-content: flex-end !important;
+  gap: 0 !important;
+  padding: 10px 10px 0 !important;
+  overflow: hidden !important;
+  filter: none !important;
+}
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image:not(.is-image-only) { --foot: 78px; }
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image > img {
+  position: absolute !important;
+  inset: 10px 10px auto 10px !important;
+  width: calc(100% - 20px) !important;
+  height: calc(100% - 10px - var(--foot)) !important;
+  object-fit: cover !important;
+  border-radius: 18px !important;
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+  z-index: 0 !important;
+  transition: filter .35s ease !important;
+}
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image:is(:hover, :focus-visible) > img { filter: brightness(1.06) !important; }
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image::after { display: none !important; }
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image > .material-bento-tile-meta {
+  position: relative !important;
+  z-index: 1;
+  order: 3;
+  align-self: stretch !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: baseline !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  width: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 60px 15px 8px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  opacity: 1 !important;
+  font-size: 12.5px !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+}
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image > .material-bento-tile-meta > span { display: inline !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image > .material-bento-tile-meta > span + span::before { content: "·"; margin-right: 8px; }
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.is-image-only > .material-bento-tile-meta {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  padding-bottom: 13px !important;
+}
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.is-image-only > .material-bento-tile-meta > span:first-child { font-size: 14.5px; font-weight: 500; }
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.is-image-only > .material-bento-tile-meta > span + span::before { content: none; }
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image:not(.is-image-only) > strong {
+  position: relative !important;
+  z-index: 1;
+  order: 2;
+  align-self: stretch !important;
+  display: block !important;
+  flex: 0 0 auto !important;
+  max-width: 100% !important;
+  margin: 0 0 3px !important;
+  padding: 0 60px 0 8px !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.01em !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.is-image-only > strong,
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image > .material-bento-tile-excerpt { display: none !important; }
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image > .material-bento-tile-bottom {
+  position: absolute !important;
+  right: 12px !important;
+  bottom: calc((var(--foot) - 40px) / 2) !important;
+  z-index: 2;
+  width: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image > .material-bento-tile-bottom > span { display: none !important; }
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image > .material-bento-tile-bottom > i { width: 40px !important; height: 40px !important; }
+
+/* Stack: crisp photos, solid cards, no tinted veils. */
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials.is-stack :is(button,div).material-bento-tile { filter: none !important; }
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials.is-stack :is(button,div).material-bento-tile::after { display: none !important; }
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials.is-stack :is(button,div).material-bento-tile.has-image { padding: 12px 12px 0 !important; border-radius: 30px !important; --foot: 70px; }
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials.is-stack :is(button,div).material-bento-tile.has-image:not(.is-image-only) { --foot: 82px; }
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials.is-stack :is(button,div).material-bento-tile.has-image > img {
+  inset: 12px 12px auto 12px !important;
+  width: calc(100% - 24px) !important;
+  height: calc(100% - 12px - var(--foot)) !important;
+  border-radius: 20px !important;
+}
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials.is-stack :is(button,div).material-bento-tile.has-image > .material-bento-tile-meta { padding-left: 10px !important; }
+html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials.is-stack :is(button,div).material-bento-tile.has-image:not(.is-image-only) > strong { padding-left: 10px !important; font-size: 17px !important; place-items: unset !important; }
+
+/* The opened material: the whole picture, picture left / words right. */
+body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal .material-card-image {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-height: calc(100vh - 200px) !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  border-radius: 20px !important;
+}
+body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal .image-generator-result-trigger {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  border-radius: 20px !important;
+  cursor: zoom-in;
+}
+body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal .image-generator-result-trigger:focus:not(:focus-visible) { outline: none !important; }
+body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal .image-generator-result-trigger:focus-visible { outline-offset: 3px !important; }
+/* A larger stack card, so the photo reads at a glance. */
+@media (min-width: 761px) {
+  html body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials.is-stack :is(button,div).material-bento-tile { width: min(78%, 520px) !important; height: 400px !important; }
+}
+@media (min-width: 900px) {
+  body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal.is-image .klio-chatkit-thread-dialog {
+    width: min(1220px, calc(100vw - 150px)) !important;
+    max-width: none !important;
+  }
+  body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal.is-image .material-bento-detail > article.material-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    column-gap: 34px;
+    row-gap: 14px;
+    align-items: start;
+  }
+  body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal.is-image .material-bento-detail > article.material-card > * { grid-column: 2; min-width: 0; margin: 0 !important; }
+  body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal.is-image .material-bento-detail > article.material-card > .image-generator-result-trigger {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    position: sticky;
+    top: 0;
+  }
+  body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal.is-image .material-bento-detail > article.material-card > footer {
+    align-self: end;
+    padding-top: 16px !important;
+  }
+  body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal.is-image-only .material-bento-detail > article.material-card { grid-template-rows: auto minmax(0, 1fr); }
+  body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal.is-image .material-bento-detail > article.material-card > footer > div { flex-wrap: wrap !important; justify-content: flex-start !important; }
+}
+@media (max-width: 899px) {
+  body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal.is-image .material-bento-detail > article.material-card > .image-generator-result-trigger { order: -1; }
+}
+
+/* Opening choreography. */
+@keyframes mm-picture-left { from { opacity: 0; transform: translateX(32%) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes mm-words-right { from { opacity: 0; transform: translateX(-24%); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes mm-rise { from { opacity: 0; transform: translateY(22px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes mm-lamp { from { opacity: 0; transform: scaleX(.2); } to { opacity: 1; transform: scaleX(1); } }
+@keyframes mm-close-in { from { opacity: 0; transform: scale(.6) rotate(-90deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal .klio-aui-modal-head h2 { animation: mm-rise .6s .05s cubic-bezier(.16, 1, .3, 1) both; }
+  body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal .material-bento-detail > article.material-card > * { animation: mm-rise .7s cubic-bezier(.16, 1, .3, 1) both; }
+  body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal .material-bento-detail > article.material-card > :nth-child(1) { animation-delay: .1s; }
+  body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal .material-bento-detail > article.material-card > :nth-child(2) { animation-delay: .17s; }
+  body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal .material-bento-detail > article.material-card > :nth-child(3) { animation-delay: .24s; }
+  body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal .material-bento-detail > article.material-card > :nth-child(4) { animation-delay: .31s; }
+  body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal .material-bento-detail > article.material-card > :nth-child(5) { animation-delay: .38s; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+  body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal.is-image .material-bento-detail > article.material-card > :not(.image-generator-result-trigger) { animation-name: mm-words-right; animation-duration: .8s; }
+  body:has(main.workspace-shell) .klio-chatkit-thread-dialog-layer.material-modal.is-image .material-bento-detail > article.material-card > .image-generator-result-trigger { animation: mm-picture-left .85s .05s cubic-bezier(.16, 1, .3, 1) both; }
+}
+
+/* The close button floats outside the panel, pinned to the corner. */
+.klio-chatkit-thread-dialog-layer.has-floating-close .klio-modal-floating-close {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color .25s, color .25s, transform .25s, border-color .25s;
+}
+.klio-chatkit-thread-dialog-layer.has-floating-close .klio-modal-floating-close:is(:hover, :focus-visible) { transform: rotate(90deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .klio-chatkit-thread-dialog-layer.has-floating-close .klio-modal-floating-close { animation: mm-close-in .5s .2s cubic-bezier(.16, 1, .3, 1) both; }
+}
+@media (max-width: 640px) {
+  .klio-chatkit-thread-dialog-layer.has-floating-close .klio-modal-floating-close { top: 12px; right: 12px; width: 46px; height: 46px; }
+  body .klio-chatkit-thread-dialog-layer.has-floating-close { padding-top: 68px !important; align-items: start !important; }
+  body .klio-chatkit-thread-dialog-layer.has-floating-close .klio-chatkit-thread-dialog { max-height: calc(100dvh - 84px) !important; }
+}
+
+/* Colours — dark. */
+:root:not([data-theme="light"]) body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image {
+  color: #f2f2f2 !important;
+  background: linear-gradient(170deg, #151515, #0b0b0b) !important;
+}
+:root:not([data-theme="light"]) body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image > .material-bento-tile-meta { color: #8f8f8f !important; }
+:root:not([data-theme="light"]) body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.is-image-only > .material-bento-tile-meta > span:first-child,
+:root:not([data-theme="light"]) body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image > strong { color: #f2f2f2 !important; }
+:root:not([data-theme="light"]) body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials.is-stack :is(button,div).material-bento-tile:not(.has-image) {
+  color: #f2f2f2 !important;
+  background: radial-gradient(80% 60% at 50% 0, rgba(255, 255, 255, .07), transparent 70%), linear-gradient(170deg, #171717, #0b0b0b) !important;
+  border-color: rgba(255, 255, 255, .16) !important;
+}
+:root:not([data-theme="light"]) body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials.is-stack :is(button,div).material-bento-tile[data-stack-active=true] {
+  border-color: rgba(255, 255, 255, .42) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 40px 90px -30px rgba(0, 0, 0, .95) !important;
+}
+:root:not([data-theme="light"]) .klio-chatkit-thread-dialog-layer.has-floating-close .klio-modal-floating-close {
+  color: #f2f2f2;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(18, 18, 18, .72);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .9);
+}
+:root:not([data-theme="light"]) .klio-chatkit-thread-dialog-layer.has-floating-close .klio-modal-floating-close:is(:hover, :focus-visible) {
+  color: #0b0b0b;
+  border-color: transparent;
+  background: #f2f2f2;
+}
+
+/* ---------- 37. The workspace is the page: edge to edge, nothing around it ----------
+   No room, frame, margin, rounding or shadow around the main block — in both
+   modes and both themes, at every width. */
+html body main.workspace-shell:not(#__fb):not(#__fb0):not(#__fb1) {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100vh;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   38. Content-plan status tints — every topic shows its status at a glance:
+       planned stays neutral, "in work" is lifted with a white edge, "done"
+       carries a green edge and a faint green wash. The status pill follows.
+   ========================================================================== */
+:root:not([data-theme="light"]) body main.workspace-shell #content-plan .content-plan-deck .content-plan-item:not(#__cs):not(#__cs0):not(#__cs1) {
+  --cp-edge:transparent; --cp-wash:transparent;
+  background:
+    linear-gradient(var(--cp-edge),var(--cp-edge)) 0 50%/3px 44% no-repeat,
+    linear-gradient(100deg,var(--cp-wash),transparent 64%),
+    linear-gradient(172deg,rgba(255,255,255,.025),rgba(255,255,255,.008))!important;
+}
+:root:not([data-theme="light"]) body main.workspace-shell #content-plan .content-plan-deck .content-plan-item[data-scroll-active=true]:not(#__cs):not(#__cs0):not(#__cs1) {
+  background:
+    linear-gradient(90deg,transparent,#ffffff 20%,#ffffff 50%,#ffffff 80%,transparent) 50% 0/72% 2px no-repeat,
+    linear-gradient(var(--cp-edge),var(--cp-edge)) 0 50%/3px 44% no-repeat,
+    radial-gradient(60% 180px at 50% 0,rgba(255,255,255,0.14),rgba(255,255,255,0.042) 55%,transparent 88%),
+    linear-gradient(100deg,var(--cp-wash),transparent 64%),
+    linear-gradient(180deg,rgba(255,255,255,0.049),rgba(255,255,255,.015)),
+    #0f0f0f!important;
+}
+:root:not([data-theme="light"]) body main.workspace-shell #content-plan .content-plan-deck .content-plan-item.status-work:not(#__cs):not(#__cs0):not(#__cs1) {
+  --cp-edge:rgba(255,255,255,.88); --cp-wash:rgba(255,255,255,.075);
+  border-color:rgba(255,255,255,.18)!important;
+}
+:root:not([data-theme="light"]) body main.workspace-shell #content-plan .content-plan-deck .content-plan-item.status-done:not(#__cs):not(#__cs0):not(#__cs1) {
+  --cp-edge:#4fbf72; --cp-wash:rgba(79,191,114,.08);
+  border-color:rgba(79,191,114,.32)!important;
+}
+:root:not([data-theme="light"]) body main.workspace-shell #content-plan .content-plan-deck .content-plan-item.status-done:not(#__cs):not(#__cs0):not(#__cs1) .content-plan-item-copy h3 button { opacity:.78; }
+:root:not([data-theme="light"]) body main.workspace-shell #content-plan .content-plan-deck .content-plan-item.status-work:not(#__cs):not(#__cs0):not(#__cs1) .content-plan-status .module-select-trigger {
+  background:linear-gradient(180deg,#f7f7f7,#dcdcdc)!important; border-color:transparent!important;
+  box-shadow:inset 0 1px 0 #fff,0 8px 20px -12px rgba(255,255,255,.5)!important;
+}
+:root:not([data-theme="light"]) body main.workspace-shell #content-plan .content-plan-deck .content-plan-item.status-done:not(#__cs):not(#__cs0):not(#__cs1) .content-plan-status .module-select-trigger {
+  background:#4fbf72!important; border-color:transparent!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px -12px rgba(79,191,114,.6)!important;
+}
+:root:not([data-theme="light"]) body main.workspace-shell #content-plan .content-plan-deck .content-plan-item:is(.status-work,.status-done):not(#__cs):not(#__cs0):not(#__cs1) .content-plan-status .module-select-trigger :is(span,b,svg) {
+  color:#0b0b0b!important; -webkit-text-fill-color:#0b0b0b!important;
+}
+
+/* ==========================================================================
+   39. Lighter editors — fewer frames inside frames. The two columns stand
+       on the canvas without plates; inner fields keep a soft fill but lose
+       their outlines; the manuscript is plain typography, no ruled box.
+   ========================================================================== */
+:root:not([data-theme="light"]) body main.workspace-shell:not(#__lf):not(#__lf0):not(#__lf1) #adaptation {
+  :is(.adaptation-input-card,.adaptation-result-card) {
+    border:0!important; border-radius:0!important; background:none!important; box-shadow:none!important;
+    padding:6px 0 0!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
+  }
+  :is(.adaptation-input-card,.adaptation-result-card)::before,
+  :is(.adaptation-input-card,.adaptation-result-card)::after { content:none!important; }
+  .adaptation-shell { column-gap:44px!important; }
+
+  /* fields: fill, no outline */
+  :is(.adaptation-source-textarea,.adaptation-field textarea) {
+    border:0!important; border-radius:20px!important; background:rgba(255,255,255,.035)!important;
+    box-shadow:none!important; transition:background .3s,box-shadow .3s;
+  }
+  :is(.adaptation-source-textarea,.adaptation-field textarea):hover { background:rgba(255,255,255,.05)!important; }
+  :is(.adaptation-source-textarea,.adaptation-field textarea):focus { background:rgba(255,255,255,.055)!important; box-shadow:0 0 0 1px rgba(255,255,255,.22),0 0 40px -18px rgba(255,255,255,.35)!important; outline:none!important; }
+  :is(.text-desk-settings,.adaptation-brand-switch) { border:0!important; background:rgba(255,255,255,.03)!important; box-shadow:none!important; }
+
+  /* modes and tones: soft tiles, the active one stays lit */
+  .adaptation-goals>article>button:not(.active),
+  .editor-tone-picker button:not(.active) { border-color:transparent!important; background:rgba(255,255,255,.035)!important; box-shadow:none!important; }
+  .adaptation-goals>article>button:not(.active):hover,
+  .editor-tone-picker button:not(.active):hover { background:rgba(255,255,255,.065)!important; }
+
+  /* manuscript: typography on the canvas */
+  .text-desk-preview { border:0!important; background:none!important; box-shadow:none!important; padding:0!important; }
+  .text-desk-manuscript {
+    border:0!important; border-radius:0!important; box-shadow:none!important; padding:4px 0 26px!important;
+    background:none!important;
+  }
+  .text-desk-manuscript::before,.text-desk-manuscript::after { content:none!important; }
+  .text-desk-paper-head { border:0!important; padding:0 0 18px!important; }
+  .text-desk-paper-lines { opacity:.6; }
+  .text-desk-source-preview { background:none!important; border:0!important; }
+  .text-desk-paper-foot { border:0!important; border-top:1px solid rgba(255,255,255,.08)!important; padding-top:14px!important; }
+  .text-desk-plan {
+    border:0!important; border-radius:0!important; background:none!important; box-shadow:none!important;
+    border-top:1px solid rgba(255,255,255,.08)!important; padding:26px 0 0!important; margin-top:6px!important;
+  }
+  .text-desk-plan::before,.text-desk-plan::after { content:none!important; }
+}
+
+/* ==========================================================================
+   40. Content plan in Materials — the tile lists the plan's topics in a
+       compact column (not the prompt); "Ещё N тем" unfolds the rest in the
+       same tile, and only one plan is unfolded at a time.
+   ========================================================================== */
+html body main.workspace-shell:not(#__pt):not(#__pt0):not(#__pt1) #history .material-bento-tile.is-plan {
+  position:relative; display:flex; flex-direction:column; justify-content:flex-start; gap:14px; text-align:left; cursor:pointer;
+  .material-bento-tile-hit {
+    position:absolute; inset:0; z-index:1; margin:0; padding:0; border:0; border-radius:inherit; background:transparent; cursor:pointer;
+  }
+  .material-bento-tile-hit:focus-visible { outline:2px solid rgba(127,127,127,.7); outline-offset:-3px; }
+  .material-bento-topics { list-style:none; margin:0; padding:0; display:grid; }
+  .material-bento-topics li { display:flex; align-items:baseline; gap:12px; padding:9px 0; font-size:14px; line-height:1.38; font-weight:450; letter-spacing:-.01em; }
+  .material-bento-topics li + li { border-top:1px solid var(--plan-rule,rgba(255,255,255,.07)); }
+  .material-bento-topics li i { flex:0 0 18px; font-style:normal; font-size:10px; letter-spacing:.04em; font-variant-numeric:tabular-nums; }
+  .material-bento-topics li span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+  &.is-unfolded .material-bento-topics li:nth-child(n+5) { animation:pt-topic-in .5s cubic-bezier(.2,.8,.2,1) both; }
+  &.is-unfolded .material-bento-topics li:nth-child(6) { animation-delay:.04s; }
+  &.is-unfolded .material-bento-topics li:nth-child(7) { animation-delay:.08s; }
+  &.is-unfolded .material-bento-topics li:nth-child(8) { animation-delay:.12s; }
+  &.is-unfolded .material-bento-topics li:nth-child(n+9) { animation-delay:.16s; }
+  .material-bento-topics-toggle {
+    position:relative; z-index:2; align-self:flex-start; display:inline-flex; align-items:center; gap:8px;
+    min-height:32px; margin:-2px 0 0; padding:6px 14px; border-radius:999px; font:inherit; font-size:12px; font-weight:500; cursor:pointer;
+    transition:background .3s,border-color .3s;
+  }
+  .material-bento-topics-toggle i { font-style:normal; transition:transform .4s cubic-bezier(.2,.8,.2,1); }
+  &.is-unfolded .material-bento-topics-toggle i { transform:rotate(180deg); }
+  .material-bento-topics-more { font-size:12px; }
+  .material-bento-tile-bottom { margin-top:auto; }
+}
+@keyframes pt-topic-in { from { opacity:0; transform:translateY(-6px); } }
+@media (prefers-reduced-motion:reduce) {
+  html body main.workspace-shell:not(#__pt):not(#__pt0):not(#__pt1) #history .material-bento-tile.is-plan .material-bento-topics li { animation:none!important; }
+}
+:root:not([data-theme="light"]) body main.workspace-shell:not(#__pt):not(#__pt0):not(#__pt1) #history .material-bento-tile.is-plan {
+  --plan-rule:color-mix(in srgb,currentColor 12%,transparent);
+  .material-bento-topics li { color:inherit; }
+  .material-bento-topics li i { color:#4fbf72; }
+  .material-bento-topics-toggle { border:1px solid color-mix(in srgb,currentColor 22%,transparent); background:color-mix(in srgb,currentColor 6%,transparent); color:inherit; }
+  .material-bento-topics-toggle:hover { border-color:color-mix(in srgb,currentColor 45%,transparent); background:color-mix(in srgb,currentColor 11%,transparent); }
+  .material-bento-topics-more { color:inherit; opacity:.6; }
 }

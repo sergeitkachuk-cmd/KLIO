@@ -61,8 +61,8 @@
   --glass-accent:#0d0d0d;
   --glass-on-accent:var(--nx-on-green);
   --glass-shadow:0 14px 34px -18px rgba(20,20,20,0.234),inset 0 1px 0 rgba(20,20,20,0.012);
-  /* Wet-asphalt room the black "device" sits in. */
-  background:radial-gradient(1200px 700px at 50% -10%,#939393 0%,#c3c3c3 45%,#e2e2e2 100%) fixed!important;
+  /* One continuous black sky: no room around a "device" any more. */
+  background:#f9f9f9!important;
   color:var(--nx-text)}
 :root[data-theme="light"] body:has(main.workspace-shell) ::selection { background:rgba(95,200,125,.35); color:#000000}
 :root[data-theme="light"] body main.workspace-shell.workspace-shell {
@@ -70,15 +70,17 @@
   --cobalt:#0d0d0d; --acid:#0d0d0d;
   --profile-text:var(--nx-text); --profile-muted:var(--nx-muted); --profile-rule:var(--nx-line); --profile-help-bg:#e9e9e9;
   position:relative;
-  border:1px solid rgba(0,0,0,0.074)!important;
-  border-radius:34px!important;
+  isolation:isolate;
+  min-height:100vh;
+  border:0!important;
+  border-radius:0!important;
   color:var(--nx-text);
   background:
     radial-gradient(900px 420px at 50% -120px,rgba(0,0,0,0.037),transparent 70%),
     radial-gradient(rgba(0,0,0,0.042) 1px,transparent 1.2px) 0 0/26px 26px,
     linear-gradient(180deg,#f7f7f7,#fafafa 60%,#f9f9f9)!important;
-  box-shadow:0 0 0 7px rgba(20,20,20,0.26),0 0 0 8px rgba(20,20,20,0.014),0 50px 120px -30px rgba(20,20,20,0.221)!important}
-:root[data-theme="light"] body main.workspace-shell.is-professional { width:calc(100% - 40px)!important; margin:20px auto!important}
+  box-shadow:none!important}
+:root[data-theme="light"] body main.workspace-shell.is-professional { width:100%!important; margin:0!important}
 :root[data-theme="light"] body .workspace-shell.is-professional .workspace-header { min-height:84px; padding:18px 26px 6px}
 :root[data-theme="light"] body main.workspace-shell .workspace-header .wordmark { color:var(--nx-text)!important}
 :root[data-theme="light"] body main.workspace-shell .workspace-header .wordmark :is(span,b,small,em) { color:inherit}
@@ -254,14 +256,14 @@
 :root[data-theme="light"] body main.workspace-shell .text-desk-manuscript :is(h1,h2,h3,p,span,small) { color:inherit}
 :root[data-theme="light"] body main.workspace-shell .text-desk-compare mark { background:rgba(0,0,0,0.221)!important}
 :root[data-theme="light"] body main.workspace-shell .material-bento-tile.has-image::after { background:linear-gradient(0deg,rgba(249,247,248,0.94),rgba(249,247,248,0.35) 80%)!important}
-:root[data-theme="light"] body main.workspace-shell #history button.material-bento-tile { transition:transform .45s var(--nx-ease),border-color .3s,box-shadow .45s!important}
-:root[data-theme="light"] body main.workspace-shell #history button.material-bento-tile:hover { transform:translateY(-3px); border-color:rgba(0,0,0,0.367)!important; box-shadow:0 30px 60px -30px rgba(20,20,20,0.247),0 0 0 1px rgba(20,20,20,0.028)!important}
-:root[data-theme="light"] body main.workspace-shell #history button.material-bento-tile.tile-feature:not(.has-image) { background:linear-gradient(170deg,#0b0b0b,#1c1c1c)!important; color:#eaeaea!important}
+:root[data-theme="light"] body main.workspace-shell #history :is(button,div).material-bento-tile { transition:transform .45s var(--nx-ease),border-color .3s,box-shadow .45s!important}
+:root[data-theme="light"] body main.workspace-shell #history :is(button,div).material-bento-tile:hover { transform:translateY(-3px); border-color:rgba(0,0,0,0.367)!important; box-shadow:0 30px 60px -30px rgba(20,20,20,0.247),0 0 0 1px rgba(20,20,20,0.028)!important}
+:root[data-theme="light"] body main.workspace-shell #history :is(button,div).material-bento-tile.tile-feature:not(.has-image) { background:linear-gradient(170deg,#0b0b0b,#1c1c1c)!important; color:#eaeaea!important}
 :root[data-theme="light"] body:has(main.workspace-shell.is-dialogue) {
   --ui-tray:var(--nx-glass); --ui-control:rgba(0,0,0,0.047); --ui-hover:var(--nx-glass-hover); --ui-selected:var(--nx-glass-hover);
   --ui-text:var(--nx-text); --ui-muted:var(--nx-muted); --ui-action:#0d0d0d; --ui-action-text:#f4f4f4;
   --ui-surface:#e9e9e9; --ui-field:rgba(0,0,0,0.042); --ui-line:var(--nx-line); --ui-accent:#0d0d0d;
-  background:radial-gradient(1200px 700px at 50% -10%,#939393 0%,#c3c3c3 45%,#e2e2e2 100%) fixed!important}
+  background:#f9f9f9!important}
 :root[data-theme="light"] body main.workspace-shell.workspace-shell.is-dialogue:has(> .klio-glass),
 :root[data-theme="light"] body main.workspace-shell.workspace-shell.is-dialogue {
   --ck-bg:var(--nx-bg); --ck-rail:rgba(0,0,0,0.032); --ck-panel:rgba(0,0,0,0.042); --ck-hover:rgba(0,0,0,0.074);
@@ -274,7 +276,7 @@
     radial-gradient(900px 420px at 50% -120px,rgba(0,0,0,0.037),transparent 70%),
     radial-gradient(rgba(0,0,0,0.042) 1px,transparent 1.2px) 0 0/26px 26px,
     linear-gradient(180deg,#f7f7f7,#fafafa 60%,#f9f9f9)!important;
-  border:1px solid rgba(0,0,0,0.074)!important}
+  border:0!important}
 :root[data-theme="light"] body main.workspace-shell.is-dialogue .klio-glass .klio-aui-welcome h1>span { color:var(--nx-green)!important}
 :root[data-theme="light"] body main.workspace-shell.is-dialogue .klio-glass .klio-aui-welcome h1 { font-family:var(--font-sans),sans-serif!important; letter-spacing:-.05em!important}
 :root[data-theme="light"] body main.workspace-shell.is-dialogue .klio-glass .klio-glass-input-panel {
@@ -540,10 +542,10 @@
     linear-gradient(172deg,rgba(0,0,0,0.068),rgba(0,0,0,0.017) 55%)!important;
   box-shadow:inset 0 1px 0 rgba(20,20,20,0.039),0 -10px 0 -6px rgba(20,20,20,0.009),0 -18px 0 -11px rgba(20,20,20,0.005),0 40px 80px -46px rgba(20,20,20,0.247)!important}
 :root[data-theme="light"] body .workspace-shell.is-professional :is(.content-plan-deck-intro,.content-plan-actions) { border:0!important; background:none!important}
-:root[data-theme="light"] body main.workspace-shell #history button.material-bento-tile {
+:root[data-theme="light"] body main.workspace-shell #history :is(button,div).material-bento-tile {
   border-radius:26px!important;
   box-shadow:0 -9px 0 -5px rgba(20,20,20,0.01),0 -16px 0 -10px rgba(20,20,20,0.005),0 30px 60px -34px rgba(20,20,20,0.247)!important}
-:root[data-theme="light"] body main.workspace-shell #history button.material-bento-tile:hover {
+:root[data-theme="light"] body main.workspace-shell #history :is(button,div).material-bento-tile:hover {
   box-shadow:0 -12px 0 -5px rgba(20,20,20,0.031),0 -21px 0 -10px rgba(20,20,20,0.014),0 0 0 1px rgba(20,20,20,0.056),0 30px 60px -30px rgba(20,20,20,0.247)!important}
 :root[data-theme="light"] body main.workspace-shell .workspace-history-filters > button {
   border:1px solid var(--nx-line-2)!important; background:rgba(0,0,0,0.037)!important; color:var(--nx-text)!important; border-radius:999px!important}
@@ -766,12 +768,12 @@
   border:1px solid rgba(0,0,0,0.221)!important; box-shadow:0 -8px 50px -22px rgba(20,20,20,0.084)!important}
 :root[data-theme="light"] body main.workspace-shell:is(.is-professional,.is-dialogue) #competitors#competitors .competitor-summary-grid>article.competitor-summary-accent :is(span,b,p) { color:#171717!important}
 :root[data-theme="light"] body main.workspace-shell:is(.is-professional,.is-dialogue) #competitors#competitors .competitor-summary-grid>article.competitor-summary-accent b { color:var(--nx-green-hi)!important; text-shadow:0 0 20px rgba(120,230,150,.7)}
-:root[data-theme="light"] body main.workspace-shell #history button.material-bento-tile { isolation:isolate}
-:root[data-theme="light"] body main.workspace-shell #history button.material-bento-tile::before {
+:root[data-theme="light"] body main.workspace-shell #history :is(button,div).material-bento-tile { isolation:isolate}
+:root[data-theme="light"] body main.workspace-shell #history :is(button,div).material-bento-tile::before {
   content:""; position:absolute; z-index:6; top:-1px; left:50%; width:0; height:2px; border-radius:2px; pointer-events:none;
   background:linear-gradient(90deg,transparent,#000000 25%,#000000 75%,transparent); box-shadow:0 0 10px rgba(20,20,20,0.2),0 0 28px rgba(20,20,20,0.112);
   transition:left .6s var(--nx-ease),width .6s var(--nx-ease)}
-:root[data-theme="light"] body main.workspace-shell #history button.material-bento-tile:is(:hover,:focus-visible)::before { left:18%; width:64%}
+:root[data-theme="light"] body main.workspace-shell #history :is(button,div).material-bento-tile:is(:hover,:focus-visible)::before { left:18%; width:64%}
 :root[data-theme="light"] body main.workspace-shell .glass-calendar-day.has-publications:not(.is-today) { box-shadow:inset 0 1.5px 0 rgba(20,20,20,0.08),0 -4px 18px -12px rgba(20,20,20,0.08)!important}
 :root[data-theme="light"] body main.workspace-shell .glass-calendar-day { transition:box-shadow .4s,border-color .4s,background .4s!important}
 :root[data-theme="light"] body main.workspace-shell .glass-calendar-day:not(.is-today):hover { border-color:rgba(0,0,0,0.21)!important; box-shadow:inset 0 2px 0 rgba(20,20,20,0.1),0 -4px 18px -12px rgba(20,20,20,0.08)!important}
@@ -1373,10 +1375,10 @@
 :root[data-theme="light"] body main.workspace-shell:not(.__) #history#history .editorial-materials.is-stack .material-bento-tile.has-image::after,
 :root[data-theme="light"] body main.workspace-shell:not(.__) #publications#publications .glass-calendar-post:has(.glass-calendar-post-image)::after {
   background:linear-gradient(0deg,rgba(249,249,249,0.92) 8%,rgba(249,249,249,0.55) 55%,rgba(249,249,249,0.12))!important}
-:root[data-theme="light"] body main.workspace-shell:not(.__) #history#history .editorial-materials button.material-bento-tile.has-image { color:#0b0b0b!important}
-:root[data-theme="light"] body main.workspace-shell:not(.__) #history#history .editorial-materials.is-stack button.material-bento-tile:not([data-stack-active=true])::after {
+:root[data-theme="light"] body main.workspace-shell:not(.__) #history#history .editorial-materials :is(button,div).material-bento-tile.has-image { color:#0b0b0b!important}
+:root[data-theme="light"] body main.workspace-shell:not(.__) #history#history .editorial-materials.is-stack :is(button,div).material-bento-tile:not([data-stack-active=true])::after {
   background:linear-gradient(160deg,rgba(245,245,245,0.35),transparent 34%,rgba(79,191,114,.26) 78%,rgba(79,191,114,.5))!important}
-:root[data-theme="light"] body main.workspace-shell:not(.__) #history#history .editorial-materials.is-stack button.material-bento-tile[data-stack-active=true]::after {
+:root[data-theme="light"] body main.workspace-shell:not(.__) #history#history .editorial-materials.is-stack :is(button,div).material-bento-tile[data-stack-active=true]::after {
   background:linear-gradient(0deg,rgba(249,249,249,0.9) 8%,rgba(249,249,249,0.5) 60%,rgba(249,249,249,0.15))!important}
 :root[data-theme="light"] body main.workspace-shell:not(.__) #history#history .editorial-materials:not(.is-stack) .material-bento-tile.has-image > img { opacity:.7}
 :root[data-theme="light"] body main.workspace-shell:not(.__) #content-plan#content-plan .kb-goal-arc .kb-goal-read { justify-content:center; padding:28px 0!important}
@@ -1674,6 +1676,97 @@
 @media (max-width:959px) {
 :root[data-theme="light"] body main.workspace-shell.is-dialogue .klio-studio:not(#__ds):not(#__ds0) .klio-aui-root.is-empty .klio-glass-input-panel { background:linear-gradient(180deg,rgba(229,229,229,0.94),rgba(241,241,241,0.96))!important; border-color:rgba(0,0,0,0.126)!important; box-shadow:0 22px 44px -20px rgba(20,20,20,0.247),inset 0 1px 0 rgba(20,20,20,0.016)!important; backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px)}
 }
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image {
+  color: #0d0d0d !important;
+  background: linear-gradient(170deg, #eaeaea, #f4f4f4) !important}
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image > .material-bento-tile-meta { color: #707070 !important}
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.is-image-only > .material-bento-tile-meta > span:first-child,
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image > strong { color: #0d0d0d !important}
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials.is-stack :is(button,div).material-bento-tile:not(.has-image) {
+  color: #0d0d0d !important;
+  background: radial-gradient(80% 60% at 50% 0, rgba(0,0,0,0.074), transparent 70%), linear-gradient(170deg, #e8e8e8, #f4f4f4) !important;
+  border-color: rgba(0,0,0,0.168) !important}
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials.is-stack :is(button,div).material-bento-tile[data-stack-active=true] {
+  border-color: rgba(0,0,0,0.441) !important;
+  box-shadow: 0 0 0 1px rgba(20,20,20,0.012), 0 40px 90px -30px rgba(20,20,20,0.247) !important}
+:root[data-theme="light"] .klio-chatkit-thread-dialog-layer.has-floating-close .klio-modal-floating-close {
+  color: #0d0d0d;
+  border: 1px solid rgba(0,0,0,0.21);
+  background: rgba(237,237,237,0.72);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 30px -10px rgba(20,20,20,0.234)}
+:root[data-theme="light"] .klio-chatkit-thread-dialog-layer.has-floating-close .klio-modal-floating-close:is(:hover, :focus-visible) {
+  color: #f4f4f4;
+  border-color: transparent;
+  background: #0d0d0d}
+:root[data-theme="light"] body main.workspace-shell #content-plan .content-plan-deck .content-plan-item:not(#__cs):not(#__cs0):not(#__cs1) {
+  --cp-edge:transparent; --cp-wash:transparent;
+  background:
+    linear-gradient(var(--cp-edge),var(--cp-edge)) 0 50%/3px 44% no-repeat,
+    linear-gradient(100deg,var(--cp-wash),transparent 64%),
+    linear-gradient(172deg,rgba(0,0,0,0.026),rgba(0,0,0,0.008))!important}
+:root[data-theme="light"] body main.workspace-shell #content-plan .content-plan-deck .content-plan-item[data-scroll-active=true]:not(#__cs):not(#__cs0):not(#__cs1) {
+  background:
+    linear-gradient(90deg,transparent,#000000 20%,#000000 50%,#000000 80%,transparent) 50% 0/72% 2px no-repeat,
+    linear-gradient(var(--cp-edge),var(--cp-edge)) 0 50%/3px 44% no-repeat,
+    radial-gradient(60% 180px at 50% 0,rgba(0,0,0,0.147),rgba(0,0,0,0.044) 55%,transparent 88%),
+    linear-gradient(100deg,var(--cp-wash),transparent 64%),
+    linear-gradient(180deg,rgba(0,0,0,0.051),rgba(0,0,0,0.016)),
+    #f0f0f0!important}
+:root[data-theme="light"] body main.workspace-shell #content-plan .content-plan-deck .content-plan-item.status-work:not(#__cs):not(#__cs0):not(#__cs1) {
+  --cp-edge:rgba(0,0,0,0.88); --cp-wash:rgba(0,0,0,0.079);
+  border-color:rgba(0,0,0,0.189)!important}
+:root[data-theme="light"] body main.workspace-shell #content-plan .content-plan-deck .content-plan-item.status-done:not(#__cs):not(#__cs0):not(#__cs1) {
+  --cp-edge:#4fbf72; --cp-wash:rgba(79,191,114,.08);
+  border-color:rgba(79,191,114,.32)!important}
+:root[data-theme="light"] body main.workspace-shell #content-plan .content-plan-deck .content-plan-item.status-done:not(#__cs):not(#__cs0):not(#__cs1) .content-plan-item-copy h3 button { opacity:.78}
+:root[data-theme="light"] body main.workspace-shell #content-plan .content-plan-deck .content-plan-item.status-work:not(#__cs):not(#__cs0):not(#__cs1) .content-plan-status .module-select-trigger {
+  background:linear-gradient(180deg,#080808,#232323)!important; border-color:transparent!important;
+  box-shadow:inset 0 1px 0 rgba(20,20,20,0.2),0 8px 20px -12px rgba(20,20,20,0.1)!important}
+:root[data-theme="light"] body main.workspace-shell #content-plan .content-plan-deck .content-plan-item.status-done:not(#__cs):not(#__cs0):not(#__cs1) .content-plan-status .module-select-trigger {
+  background:#4fbf72!important; border-color:transparent!important;
+  box-shadow:inset 0 1px 0 rgba(20,20,20,0.09),0 8px 20px -12px rgba(79,191,114,.6)!important}
+:root[data-theme="light"] body main.workspace-shell #content-plan .content-plan-deck .content-plan-item:is(.status-work,.status-done):not(#__cs):not(#__cs0):not(#__cs1) .content-plan-status .module-select-trigger :is(span,b,svg) {
+  color:#f4f4f4!important; -webkit-text-fill-color:#f4f4f4!important}
+:root[data-theme="light"] body main.workspace-shell:not(#__lf):not(#__lf0):not(#__lf1) #adaptation {:is(.adaptation-input-card,.adaptation-result-card) {
+    border:0!important; border-radius:0!important; background:none!important; box-shadow:none!important;
+    padding:6px 0 0!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important}
+  :is(.adaptation-input-card,.adaptation-result-card)::before,
+  :is(.adaptation-input-card,.adaptation-result-card)::after { content:none!important}
+  .adaptation-shell { column-gap:44px!important}
+  /* fields: fill, no outline */
+  :is(.adaptation-source-textarea,.adaptation-field textarea) {
+    border:0!important; border-radius:20px!important; background:rgba(0,0,0,0.037)!important;
+    box-shadow:none!important; transition:background .3s,box-shadow .3s}
+  :is(.adaptation-source-textarea,.adaptation-field textarea):hover { background:rgba(0,0,0,0.053)!important}
+  :is(.adaptation-source-textarea,.adaptation-field textarea):focus { background:rgba(0,0,0,0.058)!important; box-shadow:0 0 0 1px rgba(20,20,20,0.044),0 0 40px -18px rgba(20,20,20,0.07)!important; outline:none!important}
+  :is(.text-desk-settings,.adaptation-brand-switch) { border:0!important; background:rgba(0,0,0,0.032)!important; box-shadow:none!important}
+  /* modes and tones: soft tiles, the active one stays lit */
+  .adaptation-goals>article>button:not(.active),
+  .editor-tone-picker button:not(.active) { border-color:transparent!important; background:rgba(0,0,0,0.037)!important; box-shadow:none!important}
+  .adaptation-goals>article>button:not(.active):hover,
+  .editor-tone-picker button:not(.active):hover { background:rgba(0,0,0,0.068)!important}
+  /* manuscript: typography on the canvas */
+  .text-desk-preview { border:0!important; background:none!important; box-shadow:none!important; padding:0!important}
+  .text-desk-manuscript {
+    border:0!important; border-radius:0!important; box-shadow:none!important; padding:4px 0 26px!important;
+    background:none!important}
+  .text-desk-manuscript::before,.text-desk-manuscript::after { content:none!important}
+  .text-desk-paper-head { border:0!important; padding:0 0 18px!important}
+  .text-desk-paper-lines { opacity:.6}
+  .text-desk-source-preview { background:none!important; border:0!important}
+  .text-desk-paper-foot { border:0!important; border-top:1px solid rgba(0,0,0,0.084)!important; padding-top:14px!important}
+  .text-desk-plan {
+    border:0!important; border-radius:0!important; background:none!important; box-shadow:none!important;
+    border-top:1px solid rgba(0,0,0,0.084)!important; padding:26px 0 0!important; margin-top:6px!important}
+  .text-desk-plan::before,.text-desk-plan::after { content:none!important}}
+:root[data-theme="light"] body main.workspace-shell:not(#__pt):not(#__pt0):not(#__pt1) #history .material-bento-tile.is-plan {--plan-rule:color-mix(in srgb,currentColor 12%,transparent);
+  .material-bento-topics li { color:inherit}
+  .material-bento-topics li i { color:#4fbf72}
+  .material-bento-topics-toggle { border:1px solid color-mix(in srgb,currentColor 22%,transparent); background:color-mix(in srgb,currentColor 6%,transparent); color:inherit}
+  .material-bento-topics-toggle:hover { border-color:color-mix(in srgb,currentColor 45%,transparent); background:color-mix(in srgb,currentColor 11%,transparent)}
+  .material-bento-topics-more { color:inherit; opacity:.6}}
 
 /* ===== END GENERATED — hand-tuned light fixes below ===== */
 /* brand header: the old canvas painted its title near-white for a dark header */
@@ -1876,3 +1969,49 @@
 :root[data-theme="light"] body main.workspace-shell:not(#__lt) :is(#adaptation .editor-tone-picker > span,.publications-channel-limit) { color:#6b6b6b!important; }
 :root[data-theme="light"] body main.workspace-shell:not(#__lt) #images .canvas-sample-settings b { color:#141414!important; }
 :root[data-theme="light"] body main.workspace-shell:not(#__lt) #brand-profile .brand-profile-footer button { color:#3a3a3a!important; }
+
+/* ---- Materials (section 36): paper tiles, no rose leftovers ---- */
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image {
+  color: #141414 !important;
+  background: linear-gradient(170deg, #ffffff, #f4f4f4) !important;
+  border-color: rgba(0, 0, 0, .08) !important;
+}
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image > .material-bento-tile-meta { color: #6b6b6b !important; }
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.is-image-only > .material-bento-tile-meta > span:first-child,
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile.has-image > strong { color: #141414 !important; }
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile:not(.has-image) {
+  color: #141414 !important;
+  background: radial-gradient(80% 60% at 50% 0, rgba(255, 255, 255, .9), transparent 70%), linear-gradient(170deg, #ffffff, #f1f1f1) !important;
+  border-color: rgba(0, 0, 0, .08) !important;
+}
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile:not(.has-image) > strong { color: #141414 !important; }
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile:not(.has-image) :is(.material-bento-tile-meta, .material-bento-tile-excerpt) { color: #6b6b6b !important; }
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials :is(button,div).material-bento-tile:not(.has-image) .material-bento-tile-bottom { color: #141414 !important; border-color: rgba(0, 0, 0, .1) !important; }
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .editorial-materials.is-stack :is(button,div).material-bento-tile[data-stack-active=true] {
+  border-color: rgba(0, 0, 0, .22) !important;
+  box-shadow: 0 40px 80px -36px rgba(0, 0, 0, .35) !important;
+}
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .material-bento-search {
+  background: #ffffff !important;
+  border-color: rgba(0, 0, 0, .1) !important;
+}
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .material-bento-search input { background: transparent !important; color: #141414 !important; }
+:root[data-theme="light"] .klio-chatkit-thread-dialog-layer.has-floating-close .klio-modal-floating-close {
+  color: #141414;
+  border: 1px solid rgba(0, 0, 0, .12);
+  background: rgba(255, 255, 255, .85);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .35);
+}
+:root[data-theme="light"] .klio-chatkit-thread-dialog-layer.has-floating-close .klio-modal-floating-close:is(:hover, :focus-visible) {
+  color: #ffffff;
+  border-color: transparent;
+  background: #141414;
+}
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .material-bento-brand { color: #141414 !important; }
+:root[data-theme="light"] body main.workspace-shell:not(#__mt):not(#__mt0):not(#__mt1) #history .material-bento-total > span { color: #6b6b6b !important; }
+/* editors without plates: the manuscript is ink on the paper canvas */
+:root[data-theme="light"] body main.workspace-shell:not(#__lf):not(#__lf0):not(#__lf1) #adaptation .text-desk-manuscript :is(h3,.text-desk-source-preview) { color:#141414!important; -webkit-text-fill-color:#141414!important; }
+:root[data-theme="light"] body main.workspace-shell:not(#__lf):not(#__lf0):not(#__lf1) #adaptation .text-desk-manuscript :is(.text-desk-paper-head,.text-desk-paper-foot) span { color:#6b6b6b!important; -webkit-text-fill-color:#6b6b6b!important; }
+:root[data-theme="light"] body main.workspace-shell:not(#__lf):not(#__lf0):not(#__lf1) #adaptation .text-desk-paper-lines i { background:rgba(0,0,0,.07)!important; }
