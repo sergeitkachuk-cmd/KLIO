@@ -3259,3 +3259,67 @@ html body main.workspace-shell:not(#__pt):not(#__pt0):not(#__pt1) #history .mate
   .material-bento-topics-toggle:hover { border-color:color-mix(in srgb,currentColor 45%,transparent); background:color-mix(in srgb,currentColor 11%,transparent); }
   .material-bento-topics-more { color:inherit; opacity:.6; }
 }
+
+/* ==========================================================================
+   41. Calm phones (≤720px) — fewer frames inside frames. On a narrow screen
+   module heroes dissolve into the page (no plate, no lamp tube), working
+   panels keep one soft surface without outline, lamp or stacked sheets, and
+   controls inside them lose their own outlines (fills only). Selected /
+   primary controls stay lit, so the hierarchy is carried by light, not lines.
+   ========================================================================== */
+@media (max-width:720px) {
+  /* nav: no outline; a quiet frosted strip so it still reads when it sticks */
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .workspace-module-navigation {
+    border-color:transparent!important; box-shadow:none!important; background:#0a0a0a!important;
+  }
+  /* «Профиль бренда» is a plain switch, not a pill */
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .workspace-brand-pill {
+    border-color:transparent!important; background:none!important; box-shadow:none!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
+  }
+  /* module heroes: the title stands on the page */
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.workspace-module-banner,.workspace-history-head,.brand-board-header) {
+    min-height:0!important; padding:6px 6px 4px!important; margin:0 0 14px!important; border:0!important; border-radius:0!important; background:none!important; box-shadow:none!important; overflow:visible!important;
+  }
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.workspace-module-banner,.workspace-history-head,.brand-board-header)::before,
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.workspace-module-banner,.workspace-history-head,.brand-board-header)::after { display:none!important; }
+  /* working panels: one soft surface, no outline, lamp, cone or sheets behind */
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.brief-panel,.content-plan-setup,.content-plan-summary,.image-generator-form,.image-generator-preview,.adaptation-input-card,.adaptation-result-card,.semantic-search-card,.semantic-waiting-state,.competitor-optional-body,.glass-calendar,.publications-channels-bar,.workspace-history-toolbar,.result-panel,.kb-tile,.brand-profile-field,.brand-photo-card,.text-desk-plan,.advice-tip,.competitor-matrix-card,.competitor-setup-footer,.nd-panel,.nd-continue) {
+    border:0!important; box-shadow:none!important; background:rgba(255,255,255,.03)!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; border-radius:22px!important;
+  }
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .nd-continue-lamp { display:none!important; }
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) #images .image-brief-heading::before,
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) #images .image-brief-heading::after { display:none!important; }
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) #images .image-generator-layout { padding-top:0!important; }
+  /* competitors: the tiles already are the surfaces — their wrapper is not a plate */
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .competitor-optional-body:has(.kb-bento) { background:none!important; padding:0!important; }
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .competitor-search-status { border-color:transparent!important; background:rgba(255,255,255,.035)!important; box-shadow:none!important; }
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.kb-scope,.competitor-market-scope) button:not(.is-active) { border-color:transparent!important; box-shadow:none!important; }
+  /* brand profile: the bar over every field lights only while that field is edited */
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) #brand-profile .brand-profile-field:not(:focus-within):not(.is-editing)::before,
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) #brand-profile .brand-photo-card::before { display:none!important; }
+  /* the material search bar sits inside the toolbar: no second plate */
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .material-bento-bar { border:0!important; box-shadow:none!important; background:none!important; }
+  /* image modes: a plain list — the chosen one is lit, the rest are quiet rows */
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .image-generator-mode-switch {
+    border:0!important; box-shadow:none!important; background:none!important; padding:0!important; gap:6px!important;
+  }
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .image-generator-mode-switch button:not(.is-active) { border-color:transparent!important; background:rgba(255,255,255,.035)!important; box-shadow:none!important; }
+  /* controls inside panels: fills only */
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.brief-panel,.content-plan-setup,.image-generator-form,.adaptation-input-card,.semantic-search-card,.glass-calendar,.publications-channels-bar,.workspace-history-toolbar,.kb-tile,.brand-profile-field,.brand-photo-card,.competitor-setup-footer,.nd-panel,.nd-continue,.content-plan-actions) :is(button,.button,input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select):not(.primary):not(.active):not(.is-active):not(.is-selected):not(.is-today):not([aria-pressed=true]):not([aria-checked=true]):not(.glass-calendar-add) {
+    border-color:transparent!important;
+  }
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.brief-panel,.content-plan-setup,.image-generator-form,.adaptation-input-card,.semantic-search-card,.kb-tile,.brand-profile-field,.competitor-setup-footer) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea) {
+    background:rgba(255,255,255,.045)!important; box-shadow:none!important;
+  }
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.brief-panel,.content-plan-setup,.image-generator-form,.adaptation-input-card,.semantic-search-card,.kb-tile,.brand-profile-field,.competitor-setup-footer) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea):focus {
+    box-shadow:0 0 0 1px rgba(255,255,255,.22)!important;
+  }
+  /* segmented switches and inner cards: no second outline */
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.glass-calendar-view,.generator-mode-switch,.kb-seg,.brand-profile-field li,.image-prompt-card,.image-generator-advanced,.semantic-geo-trigger,.competitor-source-row,.workspace-history-filters) {
+    border-color:transparent!important; box-shadow:none!important;
+  }
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.image-prompt-card,.image-generator-advanced,.semantic-geo-trigger) { background:rgba(255,255,255,.04)!important; }
+  /* calendar days: soft cells instead of a grid of outlined boxes */
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .glass-calendar-day:not(.is-today) { border-color:transparent!important; background:rgba(255,255,255,.035)!important; }
+  :root:not([data-theme="light"]) body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .glass-calendar-day.is-outside { background:none!important; }
+}
