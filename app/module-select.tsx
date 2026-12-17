@@ -140,7 +140,7 @@ export function ModuleSelect({ label, value, options, onChange, help, variant, d
         event.preventDefault();
         toggleOpen();
       }
-    }} disabled={disabled} aria-haspopup="listbox" aria-expanded={open} aria-controls={open ? listId : undefined}>
+    }} disabled={disabled} aria-label={variant === "materials-period" ? `${label}: ${activeOption?.label || value}` : undefined} aria-haspopup="listbox" aria-expanded={open} aria-controls={open ? listId : undefined}>
       <b>{activeOption?.label || value}</b>
       <em className="ui-chevron" aria-hidden="true" />
     </button>

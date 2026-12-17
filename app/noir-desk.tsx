@@ -261,7 +261,7 @@ export function NoirDesk({ material, publication, count, tools, statistics, numb
     <div className="nd-toolbar">
       <div className="nd-chips">
         <button type="button" className="nd-chip" onClick={() => onTool("history")}><FolderOpen size={16}/>Материалы <em>({count})</em></button>
-        <button type="button" className="nd-chip" onClick={() => go(Math.max(0, deck.findIndex(tool => tool.id === "generator")))}><Layers size={16}/>Инструменты <em>({deck.length})</em></button>
+          <button type="button" className="nd-chip nd-tools-shortcut" onClick={() => go(Math.max(0, deck.findIndex(tool => tool.id === "generator")))}><Layers size={16}/>Инструменты <em>({deck.length})</em></button>
         <button type="button" className="nd-chip" onClick={onPublications}><CalendarDays size={16}/>Календарь</button>
       </div>
       <button type="button" className="nd-timeline" onClick={onPublications}>

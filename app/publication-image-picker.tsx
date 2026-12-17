@@ -56,9 +56,11 @@ export function PublicationImagePicker({ label, items, activeUrl, onSelect }: {
       const spaceBelow = Math.max(0, window.innerHeight - rect.bottom - edgeGap);
       const spaceAbove = Math.max(0, rect.top - edgeGap);
       const maxHeight = Math.max(160, Math.min(maxMenuHeight, openUp ? spaceAbove : spaceBelow));
+      const width = Math.min(Math.max(rect.width, 280), window.innerWidth - edgeGap * 2);
+      const left = Math.max(edgeGap, Math.min(rect.left, window.innerWidth - width - edgeGap));
       setMenuRect(openUp
-        ? { bottom: window.innerHeight - rect.top + 8, left: rect.left, width: Math.max(rect.width, 280), maxHeight }
-        : { top: rect.bottom + 8, left: rect.left, width: Math.max(rect.width, 280), maxHeight });
+        ? { bottom: window.innerHeight - rect.top + 8, left, width, maxHeight }
+        : { top: rect.bottom + 8, left, width, maxHeight });
     };
     const repositionOnScroll = (event: Event) => {
       if (listRef.current?.contains(event.target as Node)) return;
@@ -92,9 +94,11 @@ export function PublicationImagePicker({ label, items, activeUrl, onSelect }: {
       const openUp = spaceBelow < 220 && spaceAbove > spaceBelow;
       openUpRef.current = openUp;
       const maxHeight = Math.max(160, Math.min(maxMenuHeight, openUp ? spaceAbove : spaceBelow));
+      const width = Math.min(Math.max(rect.width, 280), window.innerWidth - edgeGap * 2);
+      const left = Math.max(edgeGap, Math.min(rect.left, window.innerWidth - width - edgeGap));
       setMenuRect(openUp
-        ? { bottom: window.innerHeight - rect.top + 8, left: rect.left, width: Math.max(rect.width, 280), maxHeight }
-        : { top: rect.bottom + 8, left: rect.left, width: Math.max(rect.width, 280), maxHeight });
+        ? { bottom: window.innerHeight - rect.top + 8, left, width, maxHeight }
+        : { top: rect.bottom + 8, left, width, maxHeight });
     }
     setOpen((current) => !current);
   }

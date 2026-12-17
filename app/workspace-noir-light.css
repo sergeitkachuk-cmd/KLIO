@@ -1777,7 +1777,7 @@
 :root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.workspace-module-banner,.workspace-history-head,.brand-board-header)::before,
 :root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.workspace-module-banner,.workspace-history-head,.brand-board-header)::after { display:none!important}
 :root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.brief-panel,.content-plan-setup,.content-plan-summary,.image-generator-form,.image-generator-preview,.adaptation-input-card,.adaptation-result-card,.semantic-search-card,.semantic-waiting-state,.competitor-optional-body,.glass-calendar,.publications-channels-bar,.workspace-history-toolbar,.result-panel,.kb-tile,.brand-profile-field,.brand-photo-card,.text-desk-plan,.advice-tip,.competitor-matrix-card,.competitor-setup-footer,.nd-panel,.nd-continue) {
-    border:0!important; box-shadow:none!important; background:rgba(0,0,0,0.032)!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; border-radius:22px!important}
+    border:0!important; box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(0,0,0,.06)!important; background:var(--workspace-mobile-panel)!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; border-radius:22px!important}
 :root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .nd-continue-lamp { display:none!important}
 :root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) #images .image-brief-heading::before,
 :root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) #images .image-brief-heading::after { display:none!important}
@@ -1790,7 +1790,7 @@
 :root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .material-bento-bar { border:0!important; box-shadow:none!important; background:none!important}
 :root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .image-generator-mode-switch {
     border:0!important; box-shadow:none!important; background:none!important; padding:0!important; gap:6px!important}
-:root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .image-generator-mode-switch button:not(.is-active) { border-color:transparent!important; background:rgba(0,0,0,0.037)!important; box-shadow:none!important}
+:root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .image-generator-mode-switch button:not(.is-active) { border-color:transparent!important; background:var(--workspace-mobile-control)!important; box-shadow:none!important}
 :root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.brief-panel,.content-plan-setup,.image-generator-form,.adaptation-input-card,.semantic-search-card,.glass-calendar,.publications-channels-bar,.workspace-history-toolbar,.kb-tile,.brand-profile-field,.brand-photo-card,.competitor-setup-footer,.nd-panel,.nd-continue,.content-plan-actions) :is(button,.button,input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select):not(.primary):not(.active):not(.is-active):not(.is-selected):not(.is-today):not([aria-pressed=true]):not([aria-checked=true]):not(.glass-calendar-add) {
     border-color:transparent!important}
 :root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.brief-panel,.content-plan-setup,.image-generator-form,.adaptation-input-card,.semantic-search-card,.kb-tile,.brand-profile-field,.competitor-setup-footer) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea) {
@@ -1799,8 +1799,8 @@
     box-shadow:0 0 0 1px rgba(20,20,20,0.044)!important}
 :root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.glass-calendar-view,.generator-mode-switch,.kb-seg,.brand-profile-field li,.image-prompt-card,.image-generator-advanced,.semantic-geo-trigger,.competitor-source-row,.workspace-history-filters) {
     border-color:transparent!important; box-shadow:none!important}
-:root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.image-prompt-card,.image-generator-advanced,.semantic-geo-trigger) { background:rgba(0,0,0,0.042)!important}
-:root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .glass-calendar-day:not(.is-today) { border-color:transparent!important; background:rgba(0,0,0,0.037)!important}
+:root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) :is(.image-prompt-card,.image-generator-advanced,.semantic-geo-trigger) { background:var(--workspace-mobile-control)!important}
+:root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .glass-calendar-day:not(.is-today):not(.is-selected) { border-color:transparent!important; background:var(--workspace-mobile-control)!important}
 :root[data-theme="light"] body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) .glass-calendar-day.is-outside { background:none!important}
 }
 

@@ -83,6 +83,29 @@ function NativeWorkspace(props: DialogueWorkspaceProps) {
   const chatReady = true;
   const [historyOpen, setHistoryOpen] = useState(false);
   const [brandMenuOpen, setBrandMenuOpen] = useState(false);
+  const chatShellRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const shell = chatShellRef.current?.closest<HTMLElement>(".workspace-shell");
+    const viewport = window.visualViewport;
+    if (!props.visible || !shell || !viewport) return;
+
+    const mobile = window.matchMedia("(max-width: 820px)");
+    const fitViewport = () => {
+      if (mobile.matches && viewport.scale === 1) {
+        shell.style.setProperty("--dialogue-viewport-height", `${viewport.height}px`);
+      } else {
+        shell.style.removeProperty("--dialogue-viewport-height");
+      }
+    };
+    fitViewport();
+    viewport.addEventListener("resize", fitViewport);
+    mobile.addEventListener("change", fitViewport);
+    return () => {
+      viewport.removeEventListener("resize", fitViewport);
+      mobile.removeEventListener("change", fitViewport);
+      shell.style.removeProperty("--dialogue-viewport-height");
+    };
+  }, [props.visible]);
   const brandMenu = useRef<HTMLDivElement>(null);
   const brandMenuId = useId();
   useEffect(() => {
@@ -505,6 +528,7 @@ function NativeWorkspace(props: DialogueWorkspaceProps) {
 
   return (
     <div
+      ref={chatShellRef}
       className={`klio-chatkit-shell klio-glass klio-studio ${railOpen ? "rail-open" : ""}`}
       hidden={!props.visible}
     >

@@ -5,7 +5,7 @@ import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState }
 import type { CSSProperties, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, ReactNode, TextareaHTMLAttributes } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, FileText, LayoutTemplate, Megaphone, MessageSquareText, Shuffle, UserRound, X } from "lucide-react";
+import { ArrowUpRight, Check, FileText, LayoutTemplate, Megaphone, MessageSquareText, Shuffle, UserRound, X } from "lucide-react";
 import { KbArcPicker, KbDial, KbDots, KbGauge, KbOrbit, KbRadar, KbRange, KbSignal } from "./kb-bento";
 import { BufferedWorkspaceInput, WorkspaceInput, WorkspaceTextarea } from "./workspace-text-field";
 import { BrandCreateDialog } from "./brand-create-dialog";
@@ -47,6 +47,7 @@ import { BILLING_PERIODS, PLAN_PRICES, periodAmount, LAUNCH_DISCOUNT_PERCENT, ty
 import { KlioMark as KlioKMark } from "./klio-mark";
 import "./workspace-noir.css";
 import "./workspace-noir-light.css";
+import "./workspace-mobile.css";
 
 // startViewTransition isn't in every TS lib.dom.d.ts snapshot yet and
 // isn't implemented in every browser either (Safari/Firefox caught up
@@ -6726,6 +6727,23 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
             </button>
             {accountMenuOpen && <div className="account-menu-list" role="menu">
               <Link href="/account" role="menuitem">Личный кабинет</Link>
+              {workspaceMode === "professional" && <details className="account-brand-picker" role="group" aria-label="Бренды">
+                <summary>
+                  <span>Бренды <b>{activeWorkspaceBrand?.name}</b></span>
+                  <em className="ui-chevron" aria-hidden="true"/>
+                </summary>
+                <div className="account-brand-options">
+                  {workspaceBrands.map((item) => <button type="button" role="menuitemradio" aria-checked={item.id === activeBrandId} disabled={brandSwitchBusy} key={item.id} onClick={() => {
+                    setAccountMenuOpen(false);
+                    void switchWorkspaceBrand(item.id);
+                  }}><span>{item.name}</span>{item.id === activeBrandId && <Check size={16} aria-hidden="true"/>}</button>)}
+                  <button type="button" role="menuitem" disabled={workspaceBrands.length >= workspaceAccount.brandLimit || brandSwitchBusy} onClick={() => {
+                    setAccountMenuOpen(false);
+                    setBrandCreatorOpen(true);
+                  }}>Добавить бренд</button>
+                  {activeWorkspaceBrand && <button type="button" role="menuitem" disabled={brandSwitchBusy} onClick={() => void deleteWorkspaceBrand()}>Удалить кабинет бренда</button>}
+                </div>
+              </details>}
               {/* Mobile-only now (see the header's own .theme-toggle above,
                   hidden on mobile via CSS) - this copy is what the header
                   button was moved into for mobile specifically, where
@@ -6904,7 +6922,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
               <div className="workspace-history-filters" role="group" aria-label="Фильтр материалов по типу">
                 {materialsFilterOptions.filter(option => workspaceMode !== "dialogue" || option.count > 0 || ["all", "article", "dialogue_topic", "dialogue_note"].includes(option.id)).map((option) => <button type="button" className={materialsFilter === option.id ? "active" : ""} aria-pressed={materialsFilter === option.id} onClick={() => setMaterialsFilter(option.id)} key={option.id}><span>{option.label}</span><b>{option.count}</b></button>)}
               </div>
-              <ModuleSelect label="Период" value={materialsDateRange} options={MATERIALS_DATE_RANGE_OPTIONS} onChange={(value) => setMaterialsDateRange(value as MaterialsDateRange)}/>
+              <ModuleSelect variant="materials-period" label="Период" value={materialsDateRange} options={MATERIALS_DATE_RANGE_OPTIONS} onChange={(value) => setMaterialsDateRange(value as MaterialsDateRange)}/>
             </div>}
             {visibleMaterials.length ? <DialogueMaterialGallery enabled={true} className={`workspace-history-list ${materialsFilter === "content_plan" ? "is-content-plan-filter" : ""}`} items={visibleMaterials.map(({ kind, item }) => ({ id: `${kind}:${item.id}`, imageOnly: kind === "article" && item.topic === "Изображение", title: kind === "article" && item.topic === "Изображение" ? "Изображение" : item.title, label: kind === "article" ? materialFormatLabel(item) : item.type === "content_plan" ? "Контент-план" : item.type === "semantics" ? "Семантика" : "Исследование", date: archiveDate(item.createdAt), body: kind === "article" ? item.topic === "Изображение" ? "" : item.body : item.status, imageUrl: kind === "article" ? item.imageUrl : undefined, topics: kind !== "article" && item.type === "content_plan" ? (normalizeStoredContentPlanResult((item.payload as BrandWorkspaceSnapshot["contentPlan"])?.result)?.items || []).map((planItem) => planItem.title.trim()).filter(Boolean) : undefined }))}>{visibleMaterials.map(({ kind, item }) => {
               if (kind === "article") {
