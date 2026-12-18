@@ -7742,7 +7742,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                   <div className="image-generator-style-field">
                     <div className="image-generator-style-heading"><span className="field-label-help">Стиль изображения<HelpTip label="Стиль изображения" text={IMAGE_STYLE_OPTIONS.find(option => option.value === imageStyle)?.instruction || "КЛИО выберет визуальный подход по смыслу задачи."}/></span></div>
                     <div className="image-generator-style-picker" role="radiogroup" aria-label="Стиль изображения">
-                      {IMAGE_STYLE_OPTIONS.map(option => <button key={option.value || "auto"} type="button" className={imageStyle === option.value ? "is-selected" : ""} data-visual-style={option.value || "auto"} role="radio" aria-checked={imageStyle === option.value} title={option.instruction} disabled={imageBusy || carouselBusy} onClick={() => setImageStyle(option.value)}><span className="image-style-swatch" aria-hidden="true"/><span>{option.label}</span>{imageStyle === option.value && <i aria-hidden="true">✓</i>}</button>)}
+                      {IMAGE_STYLE_OPTIONS.map(option => <button key={option.value || "auto"} type="button" className={imageStyle === option.value ? "is-selected" : ""} data-visual-style={option.value || "auto"} role="radio" aria-checked={imageStyle === option.value} title={option.instruction} disabled={imageBusy || carouselBusy} onClick={() => setImageStyle(option.value)}><span className="image-style-swatch" aria-hidden="true"/><span>{option.label}</span>{imageStyle === option.value && <i className="icon-mark" aria-hidden="true"><Check size={14} aria-hidden="true"/></i>}</button>)}
                     </div>
                   </div>
                   {imageGeneratorMode !== "carousel" && <ModuleSelect
@@ -7827,7 +7827,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                   <div className="image-generator-template-field">
                     <div className="image-generator-template-heading"><span>Шаблон карусели</span><small>{CAROUSEL_TEMPLATE_OPTIONS.find(option => option.value === carouselTemplate)?.description}</small></div>
                     <div className="image-generator-template-picker" role="radiogroup" aria-label="Шаблон карусели">
-                      {CAROUSEL_TEMPLATE_OPTIONS.map(option => <button key={option.value} type="button" className={carouselTemplate === option.value ? "is-selected" : ""} role="radio" aria-checked={carouselTemplate === option.value} title={option.instruction} disabled={imageBusy || carouselBusy} onClick={() => setCarouselTemplate(option.value)}><strong>{option.label}</strong><small>{option.description}</small>{carouselTemplate === option.value && <i aria-hidden="true">✓</i>}</button>)}
+                      {CAROUSEL_TEMPLATE_OPTIONS.map(option => <button key={option.value} type="button" className={carouselTemplate === option.value ? "is-selected" : ""} role="radio" aria-checked={carouselTemplate === option.value} title={option.instruction} disabled={imageBusy || carouselBusy} onClick={() => setCarouselTemplate(option.value)}><strong>{option.label}</strong><small>{option.description}</small>{carouselTemplate === option.value && <i className="icon-mark" aria-hidden="true"><Check size={14} aria-hidden="true"/></i>}</button>)}
                     </div>
                   </div>
                   {carouselError && <p className="generation-error" role="alert">{carouselError}</p>}
@@ -8137,7 +8137,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                 <div className="adaptation-task"><span>Выберите режим КЛИО</span><div className="adaptation-goals">{adaptationGoals.map((item) => {
                   const active = adaptationGoal === item.id;
                   return <article className={active ? "active" : ""} key={item.id}>
-                    <button type="button" className={active ? "active" : ""} onClick={() => { setAdaptationGoal(item.id); setAdaptationResult(null); setAdaptationMode("example"); }} aria-pressed={active}><i aria-hidden="true">{active ? "✓" : ""}</i><span><b>{item.label}</b><small className="editor-mode-description">{item.detail}</small></span></button><HelpTip label={item.label} text={item.detail}/>
+                    <button type="button" className={active ? "active" : ""} onClick={() => { setAdaptationGoal(item.id); setAdaptationResult(null); setAdaptationMode("example"); }} aria-pressed={active}><i className="icon-mark" aria-hidden="true">{active && <Check size={12} aria-hidden="true"/>}</i><span><b>{item.label}</b><small className="editor-mode-description">{item.detail}</small></span></button><HelpTip label={item.label} text={item.detail}/>
                   </article>;
                 })}</div></div>
 
