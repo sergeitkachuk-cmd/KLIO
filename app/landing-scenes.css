@@ -265,3 +265,31 @@ html:root body .cinematic-home .kl-scene-stage :is(.kl-orbit-track,.kl-features)
   -webkit-mask-image:linear-gradient(to bottom,transparent,#000 24px);
   mask-image:linear-gradient(to bottom,transparent,#000 24px);
 }
+
+@media (max-width: 700px) {
+  html:root body .cinematic-home .kl-scene-stage { height:auto; }
+  html:root body .cinematic-home .kl-scene-stage+.kl-scene-stage { margin-top:0; }
+  html:root body .cinematic-home .kl-scene-panel { position:relative; top:auto; min-height:0; filter:none; }
+  html:root body .cinematic-home .kl-scene-stage :is(.kl-orbit-track,.kl-features) { -webkit-mask-image:none; mask-image:none; }
+  html:root body .cinematic-home .kl-scene-stage :is(.kl-hero-track,.kl-orbit-track,.kl-story,.kl-story-sticky) { height:auto; min-height:0; }
+  html:root body .cinematic-home .kl-scene-stage .kl-hero-track .kl-hero { height:auto; min-height:100svh; }
+  html:root body .cinematic-home .kl-scene-stage .kl-story { clip-path:none; }
+  html:root body .cinematic-home .kl-scene-stage .kl-story-sticky { padding:0; }
+  html:root body .cinematic-home .kl-scene-stage .kl-orbit-track .kl-orbit-section { height:auto; padding-bottom:28px; }
+  html:root body .cinematic-home .kl-orbit-section .kl-orbit { position:relative; width:100%; aspect-ratio:1; }
+  html:root body .cinematic-home .kl-orbit-section .kl-globe-canvas {
+    inset:0;
+    width:100%;
+    height:100%;
+    transform:none;
+    will-change:auto;
+  }
+  html:root body .cinematic-home :is(.kl-opening,.kl-packet-aura,.kl-packet-core,.kl-processor-glint) { display:none; }
+  html:root body .cinematic-home :is(.kl-beam,.kl-motion-hero .kl-motion-word,.kl-hero-copy>.kl-label,.kl-hero-copy>p,.kl-actions) { animation:none; }
+  html:root body .cinematic-home .kl-nav {
+    background:#292929;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+    will-change:auto;
+  }
+}

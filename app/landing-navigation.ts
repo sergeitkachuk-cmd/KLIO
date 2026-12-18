@@ -24,7 +24,7 @@ export function useLandingNavigation(root: RefObject<HTMLElement | null>) {
       const marker = target.querySelector<HTMLElement>(".kl-label") || target;
       const nav = page.querySelector<HTMLElement>(".kl-nav");
       // All section links are below the hero, where the header has its compact position.
-      const navTop = innerWidth <= 700 ? 60 : 18;
+      const navTop = innerWidth <= 700 ? nav?.getBoundingClientRect().top ?? 0 : 18;
       const readingTop = navTop + (nav?.offsetHeight || 64) + 24;
       let destination: number;
       if (panel && stage) {

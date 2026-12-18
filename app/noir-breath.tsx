@@ -32,7 +32,9 @@ export function NoirBreath({ overlay }: { overlay?: string } = {}) {
     const shell = canvas?.closest<HTMLElement>("main");
     const ctx = canvas?.getContext("2d");
     if (!canvas || !shell || !ctx) return;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const motionDisabled = window.matchMedia(shell.classList.contains("cinematic-home")
+      ? "(prefers-reduced-motion: reduce), (max-width: 700px)"
+      : "(prefers-reduced-motion: reduce)");
     let frame = 0;
     let width = 0, height = 0, ratio = 1;
     const sparks: Spark[] = [];
@@ -43,9 +45,6 @@ export function NoirBreath({ overlay }: { overlay?: string } = {}) {
       canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     };
-    resize();
-    window.addEventListener("resize", resize);
-
     const draw = (now: number) => {
       frame = requestAnimationFrame(draw);
       if (getComputedStyle(canvas).display === "none") return;
@@ -94,8 +93,21 @@ export function NoirBreath({ overlay }: { overlay?: string } = {}) {
         ctx.beginPath(); ctx.arc(x, y, 1.15, 0, Math.PI * 2); ctx.fill();
       }
     };
-    frame = requestAnimationFrame(draw);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("resize", resize); };
+    const syncMotion = () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", resize);
+      if (motionDisabled.matches) return;
+      resize();
+      window.addEventListener("resize", resize);
+      frame = requestAnimationFrame(draw);
+    };
+    motionDisabled.addEventListener("change", syncMotion);
+    syncMotion();
+    return () => {
+      cancelAnimationFrame(frame);
+      motionDisabled.removeEventListener("change", syncMotion);
+      window.removeEventListener("resize", resize);
+    };
   }, [overlay]);
   return <canvas ref={ref} className={`noir-breath${overlay ? " is-overlay" : ""}`} aria-hidden="true"/>;
 }

@@ -65,6 +65,12 @@ main:is(.cinematic-home, .auth-shell) > .noir-breath {
   height: 100vh;
   pointer-events: none;
 }
+@media (max-width: 700px) {
+  main.cinematic-home {
+    --sky-dots: radial-gradient(rgba(255, 255, 255, .045) 1px, transparent 1.2px) 0 0 / 26px 26px;
+  }
+  main.cinematic-home > .noir-breath { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   main:is(.cinematic-home, .auth-shell) > .noir-breath { display: none; }
 }

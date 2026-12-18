@@ -85,19 +85,7 @@ export default function CinematicHome() {
       if (node.getBoundingClientRect().top > innerHeight) node.classList.add("kl-waiting");
       observer.observe(node);
     });
-    const story = element.querySelector<HTMLElement>(".kl-story");
-    const hero = element.querySelector<HTMLElement>(".kl-hero");
-    const globe = element.querySelector<HTMLElement>(".kl-orbit-section");
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      if (story) { const r = story.getBoundingClientRect(); const progress = Math.max(0, Math.min(1, -r.top / Math.max(1,r.height-innerHeight))); story.style.setProperty("--story-progress",String(progress)); }
-      if (hero) hero.style.setProperty("--hero-scroll",String(Math.max(0, Math.min(1, -hero.getBoundingClientRect().top/innerHeight))));
-      if (globe) { const r=globe.getBoundingClientRect(); if(r.top<innerHeight&&r.bottom>0) globe.style.setProperty("--orbit-turn",`${(innerHeight-r.top)*.025}deg`); }
-    };
-    const schedule = () => { if (!frame) frame=requestAnimationFrame(update); };
-    window.addEventListener("scroll",schedule,{passive:true}); window.addEventListener("resize",schedule); update();
-    return () => { observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule); };
+    return () => observer.disconnect();
   }, []);
   return <main ref={root} className="cinematic-home" id="top">
     <NoirBreath overlay=".cinematic-home, .kl-features, .kl-orbit-track, .kl-scene-panel, .kl-closing"/>

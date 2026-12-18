@@ -9,15 +9,19 @@ export function LandingGlobe() {
     const canvas=ref.current;if(!canvas)return;
     const ctx=canvas.getContext("2d");if(!ctx)return;
     const track=canvas.closest<HTMLElement>(".kl-orbit-track");
-    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const staticGlobe = window.matchMedia("(max-width: 700px), (prefers-reduced-motion: reduce)");
     // Natural Earth 1:110m land outline, public domain. Pre-sampled to keep animation inexpensive.
     const points=landPoints;
     let width=0,height=0,frame=0,visible=false,last=0,angle=.35;
-    const resize=()=>{width=canvas.clientWidth;height=canvas.clientHeight;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);if(reduced)draw(0);};
+    const scheduleDraw = () => {
+      if (visible && !frame) frame = requestAnimationFrame(draw);
+    };
+    const resize=()=>{width=canvas.clientWidth;height=canvas.clientHeight;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);scheduleDraw();};
     const draw=(time:number)=>{
-      frame=0;if(!visible&&!reduced)return;
-      if(time-last<32&&!reduced){frame=requestAnimationFrame(draw);return;}last=time;
-      if(!reduced)angle+=.0009;
+      frame=0;if(!visible)return;
+      const still = staticGlobe.matches;
+      if(time-last<32&&!still){scheduleDraw();return;}last=time;
+      if(!still)angle+=.0009;
       ctx.clearRect(0,0,width,height);
       const radius=Math.min(width,height)*.43,cx=width/2,cy=height/2;
       // Sparse stars sit behind the atmosphere and never obscure the continent pattern.
@@ -42,13 +46,16 @@ export function LandingGlobe() {
       const surface=ctx.createRadialGradient(cx-radius*.2,cy-radius*.6,radius*.1,cx,cy,radius);
       surface.addColorStop(0,"#1a1a1a");surface.addColorStop(.5,"#121212");surface.addColorStop(.85,"#0b0b0b");surface.addColorStop(1,"#2b2b2b");
       ctx.fillStyle=surface;ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);ctx.fill();
-      const scrollTurn=track?Number(track.style.getPropertyValue("--globe-progress")||0)*.85:0;
+      const scrollTurn=track&&!still?Number(track.style.getPropertyValue("--globe-progress")||0)*.85:0;
       const rotation=angle+scrollTurn;
       const rotated=points.map(([x,y,z])=>{const xx=x*Math.cos(rotation)+z*Math.sin(rotation),zz=z*Math.cos(rotation)-x*Math.sin(rotation);const yy=y*Math.cos(-.2)-zz*Math.sin(-.2),depth=y*Math.sin(-.2)+zz*Math.cos(-.2);return [xx,yy,depth];}).filter(p=>p[2]>-.1).sort((a,b)=>a[2]-b[2]);
       for(const [x,y,z] of rotated){const perspective=1+z*.07;const alpha=.08+Math.pow(Math.max(0,z),.6)*.8;ctx.fillStyle=`rgba(214,214,214,${alpha})`;ctx.beginPath();ctx.arc(cx+x*radius*perspective,cy+y*radius*perspective,Math.max(.45,(.55+z)*radius/230),0,Math.PI*2);ctx.fill();}
-      const shade=ctx.createLinearGradient(0,cy-radius,0,cy+radius);shade.addColorStop(0,"#12121200");shade.addColorStop(.4,"#12121200");shade.addColorStop(1,"#121212ed");ctx.fillStyle=shade;ctx.fillRect(cx-radius-50,cy-radius,radius*2+100,radius*2+50);
+      const shade=ctx.createLinearGradient(0,cy-radius,0,cy+radius);shade.addColorStop(0,"#12121200");shade.addColorStop(.4,"#12121200");shade.addColorStop(1,"#121212ed");ctx.fillStyle=shade;
+      if (still) {
+        ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);ctx.fill();
+      } else ctx.fillRect(cx-radius-50,cy-radius,radius*2+100,radius*2+50);
       // Platforms grow out of illuminated surface points, with leaders attached to the sphere.
-      const progress=reduced?1:(track?Number(track.style.getPropertyValue("--globe-progress")||0):1);
+      const progress=still?1:(track?Number(track.style.getPropertyValue("--globe-progress")||0):1);
       const platforms=[
         {name:"Telegram",mark:"↗"},{name:"ВКонтакте",mark:"VK"},
         {name:"Instagram",mark:"◎"},{name:"YouTube",mark:"▶"},
@@ -62,10 +69,10 @@ export function LandingGlobe() {
       platforms.forEach((platform,index)=>{
         // Each pulse selects a new real land vertex; it uses exactly the globe's rotation matrix.
         const cycleLength=10;
-        const clock=reduced?4:time/1000+index*2.1;
+        const clock=still?4:time/1000+index*2.1;
         const cycle=Math.floor(clock/cycleLength);
         const phase=(clock%cycleLength)/cycleLength;
-        const envelope=reduced?1:Math.min(1,phase/.15,(1-phase)/.2);
+        const envelope=still?1:Math.min(1,phase/.15,(1-phase)/.2);
         const raw=Math.max(0,Math.min(1,(progress-.1-index%4*.05)/.18))*Math.max(0,envelope);
         const reveal=raw*raw*(3-2*raw);
         if(reveal<=0)return;
@@ -89,7 +96,7 @@ export function LandingGlobe() {
         ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(lx+boxWidth/2,ly+boxHeight/2);ctx.stroke();
         ctx.fillStyle="#6fd08f";ctx.shadowColor="#6fd08f";ctx.shadowBlur=14;
         ctx.beginPath();ctx.arc(ax,ay,3,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
-        const pulse=reduced?0:(time/1800+index*.3)%1;
+        const pulse=still?0:(time/1800+index*.3)%1;
         ctx.strokeStyle=`rgba(111,208,143,${(1-pulse)*.6})`;
         ctx.beginPath();ctx.arc(ax,ay,4+pulse*13,0,Math.PI*2);ctx.stroke();
         ctx.translate(lx+boxWidth/2,ly+boxHeight/2);ctx.scale(.75+.25*reveal,.75+.25*reveal);
@@ -101,11 +108,12 @@ export function LandingGlobe() {
         ctx.textAlign="left";ctx.fillStyle="#eaf7ee";ctx.font=`500 ${font}px system-ui, sans-serif`;
         ctx.fillText(platform.name,-boxWidth/2+font*2.6,0);ctx.restore();
       });
-      if(!reduced&&visible)frame=requestAnimationFrame(draw);
+      if(!still)scheduleDraw();
     };
     const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!frame)frame=requestAnimationFrame(draw);else if(!visible){cancelAnimationFrame(frame);frame=0;}},{rootMargin:"150px"});
     observer.observe(canvas);const sizes=new ResizeObserver(resize);sizes.observe(canvas);resize();
-    return()=>{observer.disconnect();sizes.disconnect();cancelAnimationFrame(frame);};
+    staticGlobe.addEventListener("change", scheduleDraw);
+    return()=>{observer.disconnect();sizes.disconnect();cancelAnimationFrame(frame);staticGlobe.removeEventListener("change", scheduleDraw);};
   },[]);
   return <canvas ref={ref} className="kl-globe-canvas" aria-hidden="true"/>;
 }
