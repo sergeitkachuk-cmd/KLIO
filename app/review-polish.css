@@ -127,13 +127,15 @@ html:root body main.workspace-shell .image-generator-module .image-generator-sou
 html:root body main.workspace-shell .studio.has-result .result-panel { animation:none; opacity:1; transform:none; }
 
 @media(max-width:900px) {
- html:root body main.workspace-shell.is-professional .workspace-sidebar>nav.workspace-module-navigation {
+ html:root body main.workspace-shell.is-professional .workspace-layout .workspace-sidebar>nav.workspace-module-navigation {
    position:fixed!important; top:auto!important; left:16px!important; right:16px!important;
    bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;
    display:flex!important; flex-direction:row!important; flex-wrap:nowrap!important;
-   width:calc(100% - 32px)!important; min-height:52px; max-height:62px; padding:5px;
+   width:calc(100% - 32px)!important; min-height:56px; max-height:62px;
+   margin:0!important; padding:5px 8px 9px!important;
    background:var(--ui-surface)!important; backdrop-filter:none!important; z-index:80;
-   border:1px solid var(--ui-line)!important; border-radius:26px; overflow-x:auto!important;
+   border:1px solid var(--ui-line)!important; border-radius:26px;
+   overflow-x:auto!important; overflow-y:hidden!important; overscroll-behavior-x:contain;
  }
  html:root body main.workspace-shell.is-professional .workspace-content { padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important; }
 }

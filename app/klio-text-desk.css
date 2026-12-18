@@ -81,3 +81,17 @@
 
 :root body .workspace-shell.is-professional .klio-text-desk .adaptation-card-head>b { font-size:14px; }
 @media(max-width:700px) { :root body .workspace-shell.is-professional .klio-text-desk .adaptation-card-head h3 { font-size:22px; } }
+
+@media (max-width: 720px) {
+  :root body .workspace-shell.is-professional .text-desk-manuscript h3 {
+    margin: 16px 0 14px;
+    font-size: 20px;
+    line-height: 1.25;
+  }
+
+  :root body .workspace-shell.is-professional .text-desk-manuscript .text-desk-source-preview {
+    margin-bottom: 20px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}

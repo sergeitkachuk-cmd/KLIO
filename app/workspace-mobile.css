@@ -15,6 +15,10 @@
     --workspace-mobile-muted: #565656;
   }
 
+  main.workspace-shell.is-professional > .workspace-header {
+    top: auto;
+  }
+
   main.workspace-shell.is-professional .workspace-sidebar .brand-project-switcher,
   main.workspace-shell.is-professional .noir-desk .nd-tools-shortcut {
     display: none !important;
@@ -101,6 +105,9 @@
   html:root body main.workspace-shell #images .image-generator-mode-switch button:not(.is-active) :is(small, .image-generator-mode-index) {
     color: var(--workspace-mobile-muted) !important;
     -webkit-text-fill-color: currentColor !important;
+  }
+  main.workspace-shell.is-professional #images .image-generator-mode-switch + .image-generator-layout {
+    margin-top: 16px;
   }
 
   html:root body main.workspace-shell.is-professional:not(#__mc):not(#__mc0):not(#__mc1) #content-plan .kb-run {

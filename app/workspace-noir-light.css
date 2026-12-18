@@ -483,12 +483,6 @@
 :root[data-theme="light"] body main.workspace-shell .nd-folder[data-hover=true][data-far=true] .nd-folder-label { font-size:12px!important}
 :root[data-theme="light"] body main.workspace-shell .nd-folder[data-side=c][data-hover=true] .nd-folder-body { transform:translateY(-6px) scale(1.02)}
 :root[data-theme="light"] body main.workspace-shell .nd-fan[data-hovering=true] .nd-folder[data-side=c] { filter:brightness(.92)}
-@media (max-width:900px) {
-:root[data-theme="light"] body .workspace-shell.is-professional .workspace-sidebar nav.workspace-module-navigation {
-    position:sticky!important; top:8px!important; bottom:auto!important; left:auto!important; right:auto!important;
-    width:auto!important; max-width:100%!important; max-height:none!important; margin:0 0 22px!important; z-index:400!important}
-:root[data-theme="light"] body .workspace-shell.is-professional .workspace-layout { padding-bottom:28px!important}
-}
 :root[data-theme="light"] body .workspace-shell.is-professional :is(.workspace-module-banner,#brand-profile .brand-board-header) {
   position:relative!important; isolation:isolate; overflow:hidden!important;
   display:flex!important; flex-direction:column; justify-content:center; align-items:flex-start; gap:18px;
@@ -824,10 +818,6 @@
 :root[data-theme="light"] body main.workspace-shell:not(.__) :is(.klio-aui-composer,.klio-glass-writing-field) textarea:not(#__nx):not(#__nx0):is(:focus,:focus-visible) {
   border-color:transparent!important; background:transparent!important; box-shadow:none!important; outline:none!important}
 :root[data-theme="light"] body:has(main.workspace-shell) :is(input,textarea,[contenteditable=true]) { caret-color:#000000!important}
-@media (max-width:900px) {
-:root[data-theme="light"] body .workspace-shell.is-professional:not(.__) .workspace-sidebar nav.workspace-module-navigation {
-    -webkit-mask-image:linear-gradient(90deg,#ffffff calc(100% - 36px),transparent); mask-image:linear-gradient(90deg,#ffffff calc(100% - 36px),transparent)}
-}
 :root[data-theme="light"] body .workspace-shell.is-professional:not(.__) .workspace-history-toolbar { padding:24px 26px!important; box-sizing:border-box}
 :root[data-theme="light"] body .workspace-shell.is-professional:not(.__) .material-bento-bar { padding:12px 14px 12px 24px!important; box-sizing:border-box}
 :root[data-theme="light"] body .workspace-shell.is-professional:not(.__) :is(.image-generator-form,.adaptation-input-card,.competitor-optional-body) { padding:26px 28px!important; box-sizing:border-box}

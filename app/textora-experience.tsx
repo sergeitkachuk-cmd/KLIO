@@ -1809,6 +1809,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
   // same way, so there's no separate toggle-to-close behavior anywhere.
   const [activeModule, setActiveModule] = useState<WorkspaceModule>("start");
   const workspaceContentRef = useRef<HTMLElement>(null);
+  const workspaceNavigationRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const content = workspaceContentRef.current;
     if (!workspace || !content || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -6666,6 +6667,18 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
     return () => window.cancelAnimationFrame(frame);
   }, [activeModule]);
 
+  useEffect(() => {
+    const navigation = workspaceNavigationRef.current;
+    const activeLink = navigation?.querySelector<HTMLAnchorElement>("a.active");
+    if (!navigation || !activeLink || workspaceMode !== "professional" || !window.matchMedia("(max-width: 900px)").matches) return;
+
+    const left = activeLink.offsetLeft;
+    const right = left + activeLink.offsetWidth;
+    if (left < navigation.scrollLeft || right > navigation.scrollLeft + navigation.clientWidth) {
+      navigation.scrollLeft = left - (navigation.clientWidth - activeLink.offsetWidth) / 2;
+    }
+  }, [activeModule, workspaceMode]);
+
   if (workspace) {
     // One-line, rule-based (not AI-generated) note for the "Начните здесь"
     // stats block — reads the same account numbers already shown in the
@@ -6875,7 +6888,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
             <small>{workspaceBrands.length} из {workspaceAccount.brandLimit} брендов · данные раздельны</small>
             {brandCreatorOpen && <BrandCreateDialog onClose={() => setBrandCreatorOpen(false)}><div className="brand-create-form"><WorkspaceInput id="new-workspace-brand" value={newBrandName} onChange={(event) => setNewBrandName(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") void createWorkspaceBrand(); }} placeholder="Название бренда" autoFocus autoComplete="off"/><button type="button" onClick={() => void createWorkspaceBrand()} disabled={brandSwitchBusy || !newBrandName.trim()}>{brandSwitchBusy ? "Создаю…" : "Создать"}</button></div></BrandCreateDialog>}
           </div>
-          <nav aria-label="Рабочие модули" className="workspace-module-navigation">
+          <nav aria-label="Рабочие модули" className="workspace-module-navigation" ref={workspaceNavigationRef}>
             <a href="#start" aria-label="Начните здесь" className={activeModule === "start" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("start"); }}><i><Icon name="home"/></i><span><b><span className="nav-full">{workspaceMode === "dialogue" ? "Диалоги" : "Начните здесь"}</span><span className="nav-short">Главная</span></b></span></a>
             <a href="#brand-profile" aria-label="Профиль бренда" className={activeModule === "brand" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("brand"); }}><i><Icon name="building"/></i><span><b><span className="nav-full">Профиль бренда</span><span className="nav-short">Бренд</span></b></span></a>
             <a href="#history" aria-label="Материалы" className={activeModule === "history" ? "active" : ""} onClick={(event) => { event.preventDefault(); openModule("history"); }}><i><Icon name="folder"/></i><span><b>Материалы</b></span></a>
