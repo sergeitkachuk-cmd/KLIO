@@ -1,4 +1,6 @@
 "use client";
+
+import { X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
@@ -25,9 +27,9 @@ export function DialogueModal({ title, onClose, children, busy = false, floating
   }, []);
   return createPortal(<div ref={layer} className={`klio-chatkit-thread-dialog-layer${floatingClose ? " has-floating-close" : ""}${className ? ` ${className}` : ""}`}>
     <section ref={panel} className="klio-chatkit-thread-dialog" role="dialog" aria-modal="true" aria-label={title} aria-busy={busy}>
-      <header className="klio-aui-modal-head"><h2>{title}</h2>{!floatingClose && <button type="button" disabled={busy} aria-label="Закрыть" onClick={onClose}>×</button>}</header>
+      <header className="klio-aui-modal-head"><h2>{title}</h2>{!floatingClose && <button type="button" className="icon-only-button" disabled={busy} aria-label="Закрыть" onClick={onClose}><X size={18} aria-hidden="true"/></button>}</header>
       {children}
     </section>
-    {floatingClose && <button type="button" className="klio-modal-floating-close" disabled={busy} aria-label="Закрыть" title="Закрыть (Esc)" onClick={onClose}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>}
+    {floatingClose && <button type="button" className="klio-modal-floating-close icon-only-button" disabled={busy} aria-label="Закрыть" title="Закрыть (Esc)" onClick={onClose}><X size={20} aria-hidden="true" strokeWidth={1.8}/></button>}
   </div>, document.body);
 }

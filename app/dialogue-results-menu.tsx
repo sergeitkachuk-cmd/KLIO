@@ -1,5 +1,7 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
+
 import { useEffect, useRef, useState } from "react";
 import { isStandaloneImage, type DialogueCard, type DialogueThread } from "./dialogue-model";
 
@@ -60,7 +62,7 @@ export function DialogueResultsMenu({ threadId, ready, visible, revision, onOpen
   if (!threadId) return null;
   return <div ref={container} className="klio-chatkit-results">
     <button ref={trigger} type="button" className="klio-chatkit-results-trigger" disabled={!ready} aria-expanded={open} aria-controls={open ? "chatkit-results-list" : undefined} onClick={() => setOpen((value) => !value)}>
-      Результаты{cards.length > 0 && <span>{cards.length}</span>}<span aria-hidden="true">⌄</span>
+      Результаты{cards.length > 0 && <span>{cards.length}</span>}<span className="icon-mark" aria-hidden="true"><ChevronDown size={14} aria-hidden="true"/></span>
     </button>
     {open && <div id="chatkit-results-list" className="klio-chatkit-results-list" role="group" aria-label="Результаты этого диалога">
       {cards.map((card) => <button key={card.id} type="button" onClick={() => { setOpen(false); onOpen(card); }}>

@@ -1,5 +1,7 @@
 "use client";
 
+import { Ellipsis } from "lucide-react";
+
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import type { DialogueThread } from "./dialogue-model";
@@ -47,14 +49,14 @@ export function DialogueThreadMenu({ title, disabled, onAction }: {
   }, [position]);
 
   return <>
-    <button ref={trigger} className="klio-chatkit-thread-more" type="button" disabled={disabled}
+    <button ref={trigger} className="klio-chatkit-thread-more icon-only-button" type="button" disabled={disabled}
       aria-label={`Действия диалога «${title}»`} aria-haspopup="menu" aria-expanded={Boolean(position)} aria-controls={position ? id : undefined}
       onClick={() => {
         if (position) { setPosition(null); return; }
         const rect = trigger.current!.getBoundingClientRect();
         setPosition({ left: Math.max(12, Math.min(rect.right - 184, window.innerWidth - 196)),
           top: Math.max(12, Math.min(rect.bottom + 4, window.innerHeight - 104)) });
-      }}><span aria-hidden="true">⋯</span></button>
+      }}><Ellipsis size={18} aria-hidden="true"/></button>
     {position && createPortal(<div id={id} ref={panel} className="klio-chatkit-thread-menu" role="menu" aria-label="Действия с диалогом" style={position}>
       {(["rename", "delete"] as const).map((action) => <button key={action} role="menuitem" type="button" data-action={action} onClick={() => {
         setPosition(null); trigger.current?.focus(); onAction(action);

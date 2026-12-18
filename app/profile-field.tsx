@@ -1,7 +1,7 @@
 "use client";
 
 import { HelpTip } from "./help-tip";
-import { Pencil, Check, ArrowUpRight, Quote, MapPin, Sparkles, ShieldCheck, Users, Package, Fingerprint } from "lucide-react";
+import { Pencil, Check, ArrowUpRight, Quote, MapPin, Sparkles, ShieldCheck, Users, Package, Fingerprint, Minus } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
 export function ProfileField({ id, label, help, wide, value, children }: {
@@ -30,10 +30,10 @@ export function ProfileField({ id, label, help, wide, value, children }: {
       <HelpTip id={`${id}-help`} label={label} text={help}/>
     </div>
     {value !== undefined ? <>
-      <button className="brand-field-edit" type="button" aria-label={editing ? `Готово: ${label}` : `Редактировать: ${label}`} onClick={() => setEditing(current => !current)}>{editing ? <Check size={14}/> : <Pencil size={13}/>}</button>
+      <button className="brand-field-edit icon-only-button" type="button" aria-label={editing ? `Готово: ${label}` : `Редактировать: ${label}`} onClick={() => setEditing(current => !current)}>{editing ? <Check size={14}/> : <Pencil size={13}/>}</button>
       {!editing && <div className={`brand-editorial-value${listStyle ? " is-list" : ""}${id === "brand-vocabulary" ? " is-vocabulary" : ""}`}>
         {!value.trim() ? <button className="brand-field-empty" type="button" onClick={() => setEditing(true)}>Добавить {label.toLocaleLowerCase("ru-RU")} <ArrowUpRight size={16}/></button>
-          : listStyle ? <ul>{entries.map((text, index) => <li key={index}><span className="brand-list-marker" aria-hidden="true">{id === "brand-restrictions" || id === "brand-prohibited" ? "−" : "✓"}</span><span>{text}</span></li>)}</ul>
+          : listStyle ? <ul>{entries.map((text, index) => <li key={index}><span className="brand-list-marker icon-mark" aria-hidden="true">{id === "brand-restrictions" || id === "brand-prohibited" ? <Minus size={12} aria-hidden="true"/> : <Check size={12} aria-hidden="true"/>}</span><span>{text}</span></li>)}</ul>
           : id === "brand-vocabulary" ? <div className="brand-word-pills">{entries.map((text, index) => <span key={index}>{text}</span>)}</div>
           : <p>{value}</p>}
       </div>}

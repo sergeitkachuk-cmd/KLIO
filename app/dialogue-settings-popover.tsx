@@ -1,5 +1,7 @@
 "use client";
 
+import { ChevronDown, ChevronUp } from "lucide-react";
+
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
@@ -88,7 +90,7 @@ export function DialogueSettingsPopover({ open, onOpenChange, title, children }:
   return <>
     <button ref={trigger} type="button" className="klio-chatkit-settings-toggle" aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? "chatkit-generation-settings" : undefined} onClick={() => { if (!open) measure(); onOpenChange(!open); }}>
       <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 5h14M3 15h14" /><circle cx="7" cy="5" r="2" fill="var(--ck-bg)" /><circle cx="13" cy="15" r="2" fill="var(--ck-bg)" /></svg>
-      <span>Настройки</span><span aria-hidden="true">{open ? "⌄" : "⌃"}</span>
+      <span>Настройки</span><span className="icon-mark" aria-hidden="true">{open ? <ChevronDown size={14} aria-hidden="true"/> : <ChevronUp size={14} aria-hidden="true"/>}</span>
     </button>
     {open && position && createPortal(<div ref={panel} id="chatkit-generation-settings" role="dialog" aria-label={title} className="klio-chatkit-settings klio-chatkit-settings-popover" style={position}>
       <h2>{title}</h2>

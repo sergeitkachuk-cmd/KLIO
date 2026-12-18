@@ -1,5 +1,7 @@
 "use client";
 
+import { X } from "lucide-react";
+
 import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -88,7 +90,7 @@ export function AdminAnnouncements({ users, rows }: { users: AdminClient[]; rows
               : recipients.map((item) => (
                 <span className="admin-client-picker-chip" key={item.email} title={item.email}>
                   {item.displayName}
-                  <button type="button" aria-label={`Убрать ${item.displayName} из получателей`} onClick={() => removeRecipient(item.email)}>×</button>
+                  <button type="button" className="icon-only-button" aria-label={`Убрать ${item.displayName} из получателей`} onClick={() => removeRecipient(item.email)}><X size={12} aria-hidden="true"/></button>
                 </span>
               ))}
             <div className="admin-client-picker-search">

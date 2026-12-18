@@ -1,5 +1,31 @@
 @import "tailwindcss";
 
+:where(button.icon-only-button, .icon-mark) {
+  display: inline-grid;
+}
+
+button.icon-only-button,
+.icon-mark {
+  place-items: center;
+  place-content: center;
+  line-height: 1;
+}
+
+:where(button.icon-only-button) {
+  padding: 0;
+}
+
+button.icon-only-button > svg,
+.icon-mark > svg {
+  display: block;
+  flex: none;
+}
+
+.icon-mark {
+  flex: none;
+  vertical-align: middle;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -10195,6 +10221,13 @@ footer nav a {
   color: rgba(255, 255, 255, 0.78);
   font-size: 13px;
   line-height: 1.45;
+}
+
+.adaptation-changes p > .icon-mark,
+.archive-editor-change-log p > .icon-mark {
+  font-size: inherit;
+  line-height: inherit;
+  min-height: 1lh;
 }
 
 .adaptation-changes p i {

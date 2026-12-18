@@ -94,7 +94,7 @@ export function DialogueMaterialGallery({ enabled, items, children, className }:
   return <div className={`material-bento editorial-materials is-${view}`}>
     <div className="material-bento-bar">
       <span className="material-bento-brand">КЛИО / КОЛЛЕКЦИЯ</span>
-      <label className="material-bento-search"><Search size={16}/><input type="search" value={query} onChange={event => { setQuery(event.target.value); resetStack(); }} placeholder="Найти в материалах" aria-label="Найти в материалах"/>{query && <button type="button" onClick={() => setQuery("")} aria-label="Очистить поиск"><X size={15}/></button>}</label>
+      <label className="material-bento-search"><Search size={16}/><input type="search" value={query} onChange={event => { setQuery(event.target.value); resetStack(); }} placeholder="Найти в материалах" aria-label="Найти в материалах"/>{query && <button type="button" onClick={() => setQuery("")} className="icon-only-button" aria-label="Очистить поиск"><X size={15}/></button>}</label>
       <div className="editorial-view-switch" aria-label="Вид коллекции"><button type="button" aria-label="Плитки" aria-pressed={view==="grid"} onClick={()=>setView("grid")}><LayoutGrid size={17}/><span>Плитки</span></button><button type="button" aria-label="Стопка" aria-pressed={view==="stack"} onClick={()=>setView("stack")}><Layers size={17}/><span>Стопка</span></button></div>
       <span className="material-bento-total">{filtered.length} <span>в коллекции</span></span>
     </div>

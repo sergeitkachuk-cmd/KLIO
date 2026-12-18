@@ -1,5 +1,7 @@
 "use client";
 
+import { X } from "lucide-react";
+
 import { useEffect, useRef, type ReactNode } from "react";
 import type { DialogueCard } from "./dialogue-model";
 
@@ -28,7 +30,7 @@ export function DialogueResultPreview({ card, onClose, onImage, actions }: {
 
   return <div className="klio-chatkit-editor-layer">
     <section ref={panel} className="klio-chatkit-editor klio-chatkit-result-preview" role="dialog" aria-modal="true" aria-label="Просмотр результата">
-      <header><h2>{card.title}</h2><button type="button" aria-label="Закрыть просмотр" onClick={onClose}>×</button></header>
+      <header><h2>{card.title}</h2><button type="button" className="icon-only-button" aria-label="Закрыть просмотр" onClick={onClose}><X size={20} aria-hidden="true"/></button></header>
       <div className="klio-chatkit-result-body">{card.body}</div>
       {card.imageUrl && <button className="klio-chatkit-result-image" type="button" onClick={onImage} aria-label="Открыть изображение целиком">
         {/* eslint-disable-next-line @next/next/no-img-element -- preserve intrinsic proportions of stored images */}

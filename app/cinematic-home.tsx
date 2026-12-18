@@ -99,7 +99,7 @@ export default function CinematicHome() {
       <nav aria-label="Главное меню" className={menuOpen ? "is-open" : ""}>
         {[["Возможности","#features"],["Как работает","#workflow"],["Для кого","#audience"],["Тарифы","#pricing"],["Вопросы","#faq"]].map(([text,href])=><a key={href} href={href} onClick={()=>setMenuOpen(false)}>{text}</a>)}
       </nav>
-      <button className="kl-menu-toggle" type="button" onClick={()=>setMenuOpen(!menuOpen)} aria-label={menuOpen?"Закрыть меню":"Открыть меню"} aria-expanded={menuOpen}>{menuOpen?<X size={19}/>:<Menu size={19}/>}</button>
+      <button className="kl-menu-toggle icon-only-button" type="button" onClick={()=>setMenuOpen(!menuOpen)} aria-label={menuOpen?"Закрыть меню":"Открыть меню"} aria-expanded={menuOpen}>{menuOpen?<X size={19}/>:<Menu size={19}/>}</button>
     </header>
 
     <ScrollScene order={0}><div className="kl-hero-track"><section className="kl-hero kl-section">

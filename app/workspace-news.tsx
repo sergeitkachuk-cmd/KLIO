@@ -52,7 +52,7 @@ export function WorkspaceNews({ items, onClose }: { items: NewsItem[]; onClose: 
     onPointerDown={event => { backdropDown.current = event.target; }}
     onClick={event => { if (event.target === drawer.current && backdropDown.current === event.target) onClose(); }}>
     <section className="workspace-news-drawer" aria-labelledby="workspace-news-title">
-      <header className="news-drawer-head"><div><span><Bell size={13}/> КЛИО / ЖУРНАЛ</span><h2 id="workspace-news-title">Новости<span>{items.length}</span></h2><p>Обновления и объявления команды.</p></div><button type="button" className="news-icon-button" aria-label="Закрыть новости" onClick={onClose} autoFocus><X size={19}/></button></header>
+      <header className="news-drawer-head"><div><span><Bell size={13}/> КЛИО / ЖУРНАЛ</span><h2 id="workspace-news-title">Новости<span>{items.length}</span></h2><p>Обновления и объявления команды.</p></div><button type="button" className="news-icon-button icon-only-button" aria-label="Закрыть новости" onClick={onClose} autoFocus><X size={19}/></button></header>
       <div className="news-drawer-scroll" ref={newsList}>
         {items.length === 0 ? <div className="news-empty"><Bell size={30}/><h3>Здесь скоро появятся новости</h3><p>Обновления и важные объявления будут собраны в этой ленте.</p></div> : items.map((item, i) => {
           const { title, body } = parts(item.message);
@@ -71,7 +71,7 @@ export function WorkspaceNews({ items, onClose }: { items: NewsItem[]; onClose: 
       <footer className="news-drawer-foot"><span>Всё новое — в одном месте.</span><span>КЛИО<span className="news-foot-dot">●</span></span></footer>
     </section>
     {selected && <section ref={reader} id="workspace-news-article" className="workspace-news-reader" aria-labelledby="workspace-news-article-title">
-      <header className="news-reader-head"><span>КЛИО / НОВОСТИ</span><button type="button" className="news-icon-button" aria-label="Вернуться к списку новостей" onClick={() => setSelectedId(null)}><X size={19}/></button></header>
+      <header className="news-reader-head"><span>КЛИО / НОВОСТИ</span><button type="button" className="news-icon-button icon-only-button" aria-label="Вернуться к списку новостей" onClick={() => setSelectedId(null)}><X size={19}/></button></header>
       <article className="news-reader-article"><time dateTime={selected.createdAt}>{date(selected.createdAt)}</time><h2 id="workspace-news-article-title">{parts(selected.message).title}</h2>{parts(selected.message).body && <div className="news-reader-body">{parts(selected.message).body}</div>}</article>
       <footer className="news-reader-foot"><button type="button" disabled={index <= 0} onClick={() => setSelectedId(items[index - 1].id)}><ArrowLeft size={16}/>Предыдущая</button><span>{index + 1} / {items.length}</span><button type="button" disabled={index >= items.length - 1} onClick={() => setSelectedId(items[index + 1].id)}>Следующая<ArrowRight size={16}/></button></footer>
     </section>}

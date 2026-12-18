@@ -1,5 +1,7 @@
 "use client";
 
+import { X } from "lucide-react";
+
 import { useEffect, useRef } from "react";
 import type { MouseEvent as ReactMouseEvent, ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -74,8 +76,8 @@ export function ImageLightbox({ src, alt, onClose, actions, navigation }: { src:
       onMouseDown={handleBackdropDown}
       onClick={handleBackdropClick}
     >
-      <button ref={closeButton} type="button" className="image-lightbox-close" aria-label="Закрыть превью" onClick={onClose}>
-        ×
+      <button ref={closeButton} type="button" className="image-lightbox-close icon-only-button" aria-label="Закрыть превью" onClick={onClose}>
+        <X size={20} aria-hidden="true"/>
       </button>
       {/* eslint-disable-next-line @next/next/no-img-element -- full-size
           preview of an already-loaded, already-optimized thumbnail's own

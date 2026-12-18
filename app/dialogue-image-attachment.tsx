@@ -69,7 +69,7 @@ export function DialogueImageAttachment({ source, url, busy, onChange, onBusy, l
           { value: "reference", label: "Взять за основу" },
         ]} onChange={(purpose) => onChange({ ...source, purpose: purpose as DialogueImageSource["purpose"] })} />
       </div>}
-      <button type="button" aria-label="Убрать исходное изображение" disabled={busy} onClick={() => { replaceLocal(null); onChange(null); }}><X size={16} /></button>
+      <button type="button" className="icon-only-button" aria-label="Убрать исходное изображение" disabled={busy} onClick={() => { replaceLocal(null); onChange(null); }}><X size={16} /></button>
     </div> : <button type="button" className="klio-aui-attach-trigger" disabled={busy} title="PNG, JPEG или WEBP до 15 МБ" onClick={() => input.current?.click()}><ImagePlus size={16} />Добавить файл</button>}
     {uploading && <small role="status">Загружаю изображение…</small>}
     {error && <small role="alert">{error}</small>}

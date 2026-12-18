@@ -47,7 +47,7 @@ export function EditorialDesk({ material, publication, count, tools, statistics,
     </article>)}</div>
     <dialog ref={dialogRef} className="editorial-tool-dialog" aria-labelledby="editorial-tool-title" onClose={()=>setSelectedTool(null)} onClick={event=>{if(event.target===event.currentTarget) dialogRef.current?.close();}}>
       {toolDetails && <div className="editorial-tool-dialog-content">
-        <button type="button" className="editorial-tool-close" aria-label="Закрыть описание" onClick={()=>dialogRef.current?.close()}><X size={22}/></button>
+        <button type="button" className="editorial-tool-close icon-only-button" aria-label="Закрыть описание" onClick={()=>dialogRef.current?.close()}><X size={22}/></button>
         <span className="editorial-tool-kicker">КЛИО / Инструменты редакции</span>
         <h2 id="editorial-tool-title">{toolDetails.title}</h2>
         <p>{toolDetails.text}</p>

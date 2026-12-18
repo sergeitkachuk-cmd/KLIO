@@ -1,5 +1,7 @@
 "use client";
 
+import { X } from "lucide-react";
+
 import { Fragment, useEffect, useMemo, useState } from "react";
 
 export type AdminUserRow = {
@@ -87,7 +89,7 @@ export function AdminUsersTable({ users }: Props) {
     </div>
     {avatarPreview && <div className="admin-avatar-preview" role="dialog" aria-modal="true" aria-label={`Аватар ${avatarPreview.name}`} onMouseDown={(event) => { if (event.target === event.currentTarget) setAvatarPreview(null); }}>
       <div className="admin-avatar-preview-card">
-        <button type="button" className="admin-avatar-preview-close" aria-label="Закрыть крупный аватар" onClick={() => setAvatarPreview(null)}>×</button>
+        <button type="button" className="admin-avatar-preview-close icon-only-button" aria-label="Закрыть крупный аватар" onClick={() => setAvatarPreview(null)}><X size={20} aria-hidden="true"/></button>
         {/* eslint-disable-next-line @next/next/no-img-element -- same authenticated/external avatar URL as the table image above */}
         <img src={avatarPreview.url} alt={`Аватар ${avatarPreview.name}`} />
         <div><strong>{avatarPreview.name}</strong><small>{avatarPreview.email}</small></div>

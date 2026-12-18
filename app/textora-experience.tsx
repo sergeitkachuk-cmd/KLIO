@@ -5,7 +5,7 @@ import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState }
 import type { CSSProperties, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, ReactNode, TextareaHTMLAttributes } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Check, FileText, LayoutTemplate, Megaphone, MessageSquareText, Shuffle, UserRound, X } from "lucide-react";
+import { ArrowUpRight, Check, FileText, LayoutTemplate, Megaphone, MessageSquareText, Shuffle, UserRound, X, Minus, Plus, ChevronDown } from "lucide-react";
 import { KbArcPicker, KbDial, KbDots, KbGauge, KbOrbit, KbRadar, KbRange, KbSignal } from "./kb-bento";
 import { BufferedWorkspaceInput, WorkspaceInput, WorkspaceTextarea } from "./workspace-text-field";
 import { BrandCreateDialog } from "./brand-create-dialog";
@@ -3758,7 +3758,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
       <div className="advice-tip" key={id}>
         <span className="advice-tip-badge">КЛИО</span>
         <p>{text}</p>
-        <button type="button" className="advice-tip-dismiss" onClick={() => dismissTip(id)} aria-label="Скрыть совет">×</button>
+        <button type="button" className="advice-tip-dismiss icon-only-button" onClick={() => dismissTip(id)} aria-label="Скрыть совет"><X size={16} aria-hidden="true"/></button>
       </div>
     );
   }
@@ -6780,7 +6780,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
         <section className="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title">
           <div className="archive-editor-head">
             <div><span>КЛИО / Обратная связь</span><h2 id="feedback-modal-title">Обращения</h2></div>
-            <div className="archive-editor-head-actions"><button type="button" onClick={() => setFeedbackOpen(false)} aria-label="Закрыть обращения"><X size={19}/></button></div>
+            <div className="archive-editor-head-actions"><button type="button" className="icon-only-button" onClick={() => setFeedbackOpen(false)} aria-label="Закрыть обращения"><X size={19}/></button></div>
           </div>
           <div className="feedback-thread">
             <div className="feedback-thread-bubbles" ref={feedbackThreadRef}>
@@ -6851,7 +6851,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
               <button type="button" aria-label="Выбрать бизнес" aria-expanded={brandMenuOpen} disabled={brandSwitchBusy} onClick={() => workspaceBrands.length ? setBrandMenuOpen((value) => !value) : openModule("brand")}>
                 <i>{activeBrandLogoUrl ? <Image className="workspace-brand-avatar-logo" src={activeBrandLogoUrl} alt="" width={30} height={30} unoptimized/> : (activeWorkspaceBrand?.name || brand.name || "Л").trim().charAt(0).toLocaleUpperCase("ru-RU")}</i>
                 <span title={activeWorkspaceBrand?.name || "Личное пространство"}>{activeWorkspaceBrand?.name || "Личное пространство"}</span>
-                <em aria-hidden="true">⌄</em>
+                <em className="icon-mark" aria-hidden="true"><ChevronDown size={12} aria-hidden="true"/></em>
               </button>
               {brandMenuOpen && <div className="klio-chatkit-brand-options">
                 {workspaceBrands.length > 0 && <div role="listbox" aria-label="Выберите бизнес">
@@ -6877,10 +6877,10 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                 {workspaceBrands.map((item) => <button type="button" role="option" aria-selected={item.id === activeBrandId} className={item.id === activeBrandId ? "active" : ""} onClick={() => void switchWorkspaceBrand(item.id)} key={item.id}>
                   <i>{item.profile.logoKey ? <Image className="workspace-brand-avatar-logo" src={`/api/brand/logo?brandId=${encodeURIComponent(item.id)}`} alt="" width={34} height={34} unoptimized/> : item.name.trim().charAt(0).toLocaleUpperCase("ru-RU") || "К"}</i>
                   <span><b>{item.name}</b><small>{item.website || "Профиль без сайта"}</small></span>
-                  <em>{item.id === activeBrandId ? "✓" : ""}</em>
+                  <em className="icon-mark" aria-hidden="true">{item.id === activeBrandId && <Check size={14} aria-hidden="true"/>}</em>
                 </button>)}
                 <button type="button" className="brand-menu-add" onClick={() => { setBrandMenuOpen(false); setBrandCreatorOpen(true); }} disabled={workspaceBrands.length >= workspaceAccount.brandLimit || brandSwitchBusy}>
-                  <i>+</i><span><b>Добавить бренд</b><small>{workspaceBrands.length} из {workspaceAccount.brandLimit} доступно</small></span><em>→</em>
+                  <i className="icon-mark" aria-hidden="true"><Plus size={14} aria-hidden="true"/></i><span><b>Добавить бренд</b><small>{workspaceBrands.length} из {workspaceAccount.brandLimit} доступно</small></span><em>→</em>
                 </button>
                 {activeWorkspaceBrand && <button type="button" className="brand-menu-delete" onClick={() => void deleteWorkspaceBrand()} disabled={brandSwitchBusy}>Удалить кабинет бренда</button>}
               </div>}
@@ -6995,7 +6995,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
             <section className="archive-editor-modal" role="dialog" aria-modal="true" aria-labelledby="archive-editor-title">
               <div className="archive-editor-head">
                 <div><span>Материалы / редактор КЛИО</span><h2 id="archive-editor-title">{materialFormatLabel(archiveEditorItem)}</h2><p>Работайте с сохранённой статьёй отдельно: текущий черновик генератора не изменяется.</p></div>
-                <div className="archive-editor-head-actions"><span className={archiveEditorDirty ? "is-dirty" : ""}>{archiveEditorDirty ? "Есть несохранённые правки" : "Версия сохранена"}</span><button type="button" onClick={closeArchiveEditor} aria-label="Закрыть редактор">×</button></div>
+                <div className="archive-editor-head-actions"><span className={archiveEditorDirty ? "is-dirty" : ""}>{archiveEditorDirty ? "Есть несохранённые правки" : "Версия сохранена"}</span><button type="button" className="icon-only-button" onClick={closeArchiveEditor} aria-label="Закрыть редактор"><X size={20} aria-hidden="true"/></button></div>
               </div>
               <div className="archive-editor-meta">
                 <span><b>Исходная тема</b>{archiveEditorItem.topic}</span>
@@ -7029,7 +7029,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                     <label><span className="seo-field-label"><b>Метаописание</b></span><AutoTextarea rows={2} value={archiveEditorItem.metaDescription} onChange={(event) => setArchiveEditorItem((current) => current ? { ...current, metaDescription: event.target.value } : current)}/><button type="button" className="seo-field-copy" onClick={() => copyPlainText(archiveEditorItem.metaDescription, "Метаописание")}><Icon name="copy"/> Копировать</button></label>
                   </div>
                   <label className="archive-editor-comment"><span>Редакторский комментарий</span><AutoTextarea rows={3} value={archiveEditorItem.editorialComment} onChange={(event) => setArchiveEditorItem((current) => current ? { ...current, editorialComment: event.target.value } : current)}/><small>Служебное поле не копируется вместе с публикацией.</small></label>
-                  {archiveEditorChanges.length > 0 && <div className="archive-editor-change-log"><span>Что изменил режим КЛИО</span><div>{archiveEditorChanges.map((item) => <p key={item}><i>✓</i>{item}</p>)}</div></div>}
+                  {archiveEditorChanges.length > 0 && <div className="archive-editor-change-log"><span>Что изменил режим КЛИО</span><div>{archiveEditorChanges.map((item) => <p key={item}><i className="icon-mark" aria-hidden="true"><Check size={14} aria-hidden="true"/></i>{item}</p>)}</div></div>}
                   {archiveEditorError && <p className="generation-error" role="alert">{archiveEditorError}</p>}
                 </article>
                 <aside className="archive-transform-panel">
@@ -7037,7 +7037,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                   <div className="archive-transform-tools">{adaptationGoals.map((item) => {
                     const active = archiveTransformGoal === item.id;
                     return <article className={active ? "active" : ""} key={item.id}>
-                      <button type="button" className={active ? "active" : ""} onClick={() => setArchiveTransformGoal(item.id)} aria-pressed={active}><i>{active ? "✓" : ""}</i><span><b>{item.label}</b><small className="editor-mode-description">{item.detail}</small></span></button><HelpTip label={item.label} text={item.detail}/>
+                      <button type="button" className={active ? "active" : ""} onClick={() => setArchiveTransformGoal(item.id)} aria-pressed={active}><i className="icon-mark" aria-hidden="true">{active && <Check size={14} aria-hidden="true"/>}</i><span><b>{item.label}</b><small className="editor-mode-description">{item.detail}</small></span></button><HelpTip label={item.label} text={item.detail}/>
                       {active && <div className="archive-transform-inline"><span>Сценарий режима</span><b>{ADAPTATION_PLANS[item.id].result}</b><ol>{ADAPTATION_PLANS[item.id].steps.map((step) => <li key={step}>{step}</li>)}</ol></div>}
                     </article>;
                   })}</div>
@@ -7139,9 +7139,9 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
             <section className="publications-editor-modal" role="dialog" aria-modal="true" aria-labelledby="publications-editor-title">
               <div className="archive-editor-head">
                 <div><span>Публикации / {pubEditor.id ? "изменить" : "новая запись"}</span><h2 id="publications-editor-title">{pubEditor.id ? "Публикация" : "Новая публикация"}</h2><p>Текст можно править прямо здесь — правки касаются только этой публикации.</p></div>
-                <div className="archive-editor-head-actions"><button type="button" onClick={() => setPubEditor(null)} aria-label="Закрыть">×</button></div>
+                <div className="archive-editor-head-actions"><button type="button" className="icon-only-button" onClick={() => setPubEditor(null)} aria-label="Закрыть"><X size={20} aria-hidden="true"/></button></div>
               </div>
-              {pubEditor.status === "published" && <p className="publications-published-note">✓ Telegram подтвердил публикацию{pubEditor.providerPostUrl ? <>. <a href={pubEditor.providerPostUrl} target="_blank" rel="noreferrer">Открыть сообщение ↗</a></> : "."}</p>}
+              {pubEditor.status === "published" && <p className="publications-published-note"><span className="icon-mark" aria-hidden="true"><Check size={14} aria-hidden="true"/></span> Telegram подтвердил публикацию{pubEditor.providerPostUrl ? <>. <a href={pubEditor.providerPostUrl} target="_blank" rel="noreferrer">Открыть сообщение ↗</a></> : "."}</p>}
               {pubEditor.status === "scheduled" && pubEditor.retryCount > 0 && <p className="publications-retry-note">Отправка временно не удалась. Публикация остаётся в очереди: следующая попытка будет автоматически выполнена в течение минуты.</p>}
               <label className="publications-editor-field"><span>Заголовок <small>необязательно</small></span><AutoTextarea rows={1} value={pubEditor.title} onChange={(event) => setPubEditor((current) => current && { ...current, title: event.target.value })}/></label>
               <label className="publications-editor-field"><span>Текст публикации</span><AutoTextarea rows={8} value={pubEditor.body} onChange={(event) => setPubEditor((current) => current && { ...current, body: event.target.value })} placeholder="Текст, который уйдёт в канал"/></label>
@@ -7226,7 +7226,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
             <section className="publications-channel-modal" role="dialog" aria-modal="true" aria-labelledby="publications-channel-title">
               <div className="archive-editor-head">
                 <div><span>Публикации / новый канал</span><h2 id="publications-channel-title">Подключить канал</h2></div>
-                <div className="archive-editor-head-actions"><button type="button" onClick={() => setPubChannelModalOpen(false)} aria-label="Закрыть">×</button></div>
+                <div className="archive-editor-head-actions"><button type="button" className="icon-only-button" onClick={() => setPubChannelModalOpen(false)} aria-label="Закрыть"><X size={20} aria-hidden="true"/></button></div>
               </div>
               <div className="publications-platform-switch" role="group" aria-label="Площадка">
                 <button type="button" className={pubChannelPlatform === "telegram" ? "active" : ""} onClick={() => setPubChannelPlatform("telegram")}>Telegram</button>
@@ -7380,7 +7380,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                   </button>
 
                   {selectedGeoScopes.length > 0 && <div className="semantic-geo-chips" aria-label="Выбранная география">
-                    {selectedGeoScopes.slice(0, 8).map((scope) => <button type="button" key={scope.key} onClick={() => removeSemanticGeoScope(scope)} title={`Убрать: ${scope.label}`}><span><b>{scope.label}</b><small>{scope.detail}</small></span><i>×</i></button>)}
+                    {selectedGeoScopes.slice(0, 8).map((scope) => <button type="button" key={scope.key} onClick={() => removeSemanticGeoScope(scope)} title={`Убрать: ${scope.label}`}><span><b>{scope.label}</b><small>{scope.detail}</small></span><i className="icon-mark" aria-hidden="true"><X size={12} aria-hidden="true"/></i></button>)}
                     {selectedGeoScopes.length > 8 && <span>+{selectedGeoScopes.length - 8}</span>}
                   </div>}
 
@@ -7396,7 +7396,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                         const districtExpanded = Boolean(semanticGeoSearch) || openGeoDistricts.includes(district.name);
                         return <section className="semantic-geo-district" key={district.name}>
                           <div className="semantic-geo-node district-node" role="treeitem" aria-expanded={districtExpanded} aria-selected={districtState.checked || districtState.mixed}>
-                            <button type="button" className={`semantic-geo-checkbox ${districtState.checked ? "is-checked" : ""} ${districtState.mixed ? "is-mixed" : ""}`} role="checkbox" aria-checked={districtState.mixed ? "mixed" : districtState.checked} aria-label={`Выбрать ${district.name}`} onClick={() => updateSemanticGeo(districtIds)}><i>{districtState.mixed ? "−" : districtState.checked ? "✓" : ""}</i></button>
+                            <button type="button" className={`semantic-geo-checkbox ${districtState.checked ? "is-checked" : ""} ${districtState.mixed ? "is-mixed" : ""}`} role="checkbox" aria-checked={districtState.mixed ? "mixed" : districtState.checked} aria-label={`Выбрать ${district.name}`} onClick={() => updateSemanticGeo(districtIds)}><i className="icon-mark" aria-hidden="true">{districtState.mixed ? <Minus size={14} aria-hidden="true"/> : districtState.checked ? <Check size={14} aria-hidden="true"/> : null}</i></button>
                           <button type="button" className="semantic-geo-node-label" onClick={() => toggleGeoDistrictOpen(district.name)}><span><b>{district.name}</b><small>{district.regions.length} регионов</small></span><i className={`ui-chevron ${districtExpanded ? "is-expanded" : ""}`} aria-hidden="true" /></button>
                           </div>
                           {districtExpanded && <div className="semantic-geo-regions" role="group">
@@ -7406,14 +7406,14 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                               const regionExpanded = Boolean(semanticGeoSearch) || openGeoRegions.includes(region.name);
                               return <div className="semantic-geo-region" key={region.name}>
                                 <div className="semantic-geo-node region-node" role="treeitem" aria-expanded={regionExpanded} aria-selected={regionState.checked || regionState.mixed}>
-                                  <button type="button" className={`semantic-geo-checkbox ${regionState.checked ? "is-checked" : ""} ${regionState.mixed ? "is-mixed" : ""}`} role="checkbox" aria-checked={regionState.mixed ? "mixed" : regionState.checked} aria-label={`Выбрать ${region.name}`} onClick={() => updateSemanticGeo(regionIds)}><i>{regionState.mixed ? "−" : regionState.checked ? "✓" : ""}</i></button>
+                                  <button type="button" className={`semantic-geo-checkbox ${regionState.checked ? "is-checked" : ""} ${regionState.mixed ? "is-mixed" : ""}`} role="checkbox" aria-checked={regionState.mixed ? "mixed" : regionState.checked} aria-label={`Выбрать ${region.name}`} onClick={() => updateSemanticGeo(regionIds)}><i className="icon-mark" aria-hidden="true">{regionState.mixed ? <Minus size={14} aria-hidden="true"/> : regionState.checked ? <Check size={14} aria-hidden="true"/> : null}</i></button>
                                   <button type="button" className="semantic-geo-node-label" onClick={() => toggleGeoRegionOpen(region.name)}><span><b>{region.name}</b><small>{region.cities.length} {region.cities.length === 1 ? "город" : region.cities.length < 5 ? "города" : "городов"}</small></span><i className={`ui-chevron ${regionExpanded ? "is-expanded" : ""}`} aria-hidden="true" /></button>
                                 </div>
                                 {regionExpanded && <div className="semantic-geo-cities" role="group">
                                   {region.cities.map((city) => {
                                     const cityId = geoCityId(region.name, city);
                                     const checked = selectedGeoCityIds.has(cityId);
-                                    return <button type="button" className={checked ? "is-checked" : ""} role="checkbox" aria-checked={checked} onClick={() => updateSemanticGeo([cityId])} key={cityId}><i>{checked ? "✓" : ""}</i><span>{city}</span></button>;
+                                    return <button type="button" className={checked ? "is-checked" : ""} role="checkbox" aria-checked={checked} onClick={() => updateSemanticGeo([cityId])} key={cityId}><i className="icon-mark" aria-hidden="true">{checked && <Check size={12} aria-hidden="true"/>}</i><span>{city}</span></button>;
                                   })}
                                 </div>}
                               </div>;
@@ -7476,7 +7476,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
 
                   <div className={`semantic-selected-strip ${selectedSemanticKeywords.length ? "has-items" : ""}`}>
                     <span>Выбрано для генератора</span>
-                    <div>{selectedSemanticKeywords.length ? selectedSemanticKeywords.map((item) => <button type="button" onClick={() => toggleSemanticKeyword(item.id)} key={item.id}>{item.phrase}<i>×</i></button>) : <small>Отметьте фразы в таблице — они появятся здесь.</small>}</div>
+                    <div>{selectedSemanticKeywords.length ? selectedSemanticKeywords.map((item) => <button type="button" onClick={() => toggleSemanticKeyword(item.id)} key={item.id}>{item.phrase}<i className="icon-mark" aria-hidden="true"><X size={12} aria-hidden="true"/></i></button>) : <small>Отметьте фразы в таблице — они появятся здесь.</small>}</div>
                   </div>
 
                   <div className="semantic-table" aria-label="Ключевые запросы">
@@ -7485,7 +7485,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                       const selected = selectedSemanticIds.includes(keyword.id);
                       const breadthClass = keyword.breadth === "Широкий" ? "high" : keyword.breadth === "Средний" ? "medium" : "niche";
                       return <div className={`semantic-keyword-row ${selected ? "is-selected" : ""}`} role="button" tabIndex={0} onClick={() => toggleSemanticKeyword(keyword.id)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); toggleSemanticKeyword(keyword.id); } }} aria-pressed={selected} key={keyword.id}>
-                        <span><i>{selected ? "✓" : ""}</i></span>
+                        <span><i className="icon-mark" aria-hidden="true">{selected && <Check size={14} aria-hidden="true"/>}</i></span>
                         <span><b>{keyword.phrase}</b>{keyword.note && <small>{keyword.note}</small>}<em>{keyword.role}{keyword.recommended ? " · рекомендует КЛИО" : ""}</em></span>
                         <span>{keyword.intent}</span>
                         <span>{keyword.relation}</span>
@@ -7505,7 +7505,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                   <button className={`button primary large ${semanticArticleBusy ? "is-busy" : ""}`} type="button" onClick={generateFromSemantics} disabled={!activeBrandId || !selectedSemanticKeywords.length || semanticNeedsRefresh || semanticArticleBusy || aiConnection !== "connected"}><Icon name="spark"/>{semanticArticleBusy ? "Создаю статью…" : !activeBrandId ? "Загружаю кабинет" : aiConnection !== "connected" ? "ИИ не подключён" : workspaceAccount.generationsRemaining <= 0 ? "Лимит материалов исчерпан" : semanticNeedsRefresh ? "Сначала обновите семантику" : "Сгенерировать материал"}</button>
                 </div>
                 <div className="module-material-bar"><span><b>{moduleMaterialSources.semantics ? "Продолжаете сохранённую версию" : "Зафиксировать исследование"}</b><small>Сохранение и экспорт не расходуют лимиты.</small></span><div><button type="button" onClick={() => void saveModuleMaterial("semantics")} disabled={materialSavingType === "semantics"}>{materialSavingType === "semantics" ? "Сохраняю…" : moduleMaterialSources.semantics ? "Сохранить новую версию" : "Сохранить в материалы"}</button>{moduleMaterialSources.semantics && <button type="button" onClick={() => void saveModuleMaterial("semantics", "copy")} disabled={materialSavingType === "semantics"}>Сохранить копию</button>}</div></div>
-                <div className="semantic-optional-route"><span><i>+</i><b className="field-label-help">Нужен более глубокий SEO‑разбор?<HelpTip label="Нужен более глубокий SEO‑разбор?" text="Только тогда откройте анализ конкурентов. Он сравнит сайты прямых конкурентов и передаст выбранные выводы в дополнительный акцент, не создавая новую семантику."/></b></span><button type="button" onClick={openCompetitorAnalysis}>Сравнить конкурентов</button></div>
+                <div className="semantic-optional-route"><span><i className="icon-mark" aria-hidden="true"><Plus size={14} aria-hidden="true"/></i><b className="field-label-help">Нужен более глубокий SEO‑разбор?<HelpTip label="Нужен более глубокий SEO‑разбор?" text="Только тогда откройте анализ конкурентов. Он сравнит сайты прямых конкурентов и передаст выбранные выводы в дополнительный акцент, не создавая новую семантику."/></b></span><button type="button" onClick={openCompetitorAnalysis}>Сравнить конкурентов</button></div>
               </div>
               </> : <div className="semantic-waiting-state">
                 <div className="semantic-waiting-mark"><span>02</span><i>→</i></div>
@@ -7575,7 +7575,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                   <i>{String(index + 1).padStart(2, "0")}</i>
                   <label><span>Название {competitor.origin === "ai" && <em>{competitor.segment === "industry_leader" ? "лидер отрасли" : competitor.segment === "regional_competitor" ? "конкурент в выбранной географии" : "конкурент за аудиторию"}</em>}</span><WorkspaceInput value={competitor.label} onChange={(event) => updateCompetitorEntry(competitor.id, "label", event.target.value)} placeholder={`Конкурент ${index + 1}`} autoComplete="off"/></label>
                   <label className="competitor-url-field"><span>Ссылка на страницу компании</span><WorkspaceInput type="url" value={competitor.url} onChange={(event) => updateCompetitorEntry(competitor.id, "url", event.target.value)} placeholder="https://site.ru/usluga" autoComplete="off"/>{competitor.origin === "ai" && /^https?:\/\//i.test(competitor.url) && <><a href={competitor.url} target="_blank" rel="noreferrer">Открыть найденную страницу <Icon name="arrow"/></a>{competitor.note && <small>{competitor.note}</small>}</>}</label>
-                  <button type="button" className="competitor-remove" onClick={() => removeCompetitorEntry(competitor.id)} aria-label={`Удалить строку ${index + 1}`}><X size={16}/></button>
+                  <button type="button" className="competitor-remove icon-only-button" onClick={() => removeCompetitorEntry(competitor.id)} aria-label={`Удалить строку ${index + 1}`}><X size={16}/></button>
                 </div>)}
                 <button type="button" className="competitor-add" onClick={addCompetitorEntry} disabled={competitors.length >= 5}>+ Добавить конкурента <span>{competitors.length}/5</span></button>
               </div>
@@ -7611,7 +7611,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                     const selected = selectedCompetitorTopicIds.includes(item.id);
                     const brandMeta = competitorCoverageMeta[item.brandCoverage];
                     return <tr className={selected ? "is-selected" : ""} key={item.id}>
-                      <th><button type="button" onClick={() => toggleCompetitorTopic(item.id)} aria-pressed={selected}><i>{selected ? "✓" : ""}</i><span><b>{item.title}</b><small>{item.cluster} · приоритет {item.priority.toLocaleLowerCase("ru-RU")}</small><em>{item.rationale}</em></span></button></th>
+                      <th><button type="button" onClick={() => toggleCompetitorTopic(item.id)} aria-pressed={selected}><i className="icon-mark" aria-hidden="true">{selected && <Check size={14} aria-hidden="true"/>}</i><span><b>{item.title}</b><small>{item.cluster} · приоритет {item.priority.toLocaleLowerCase("ru-RU")}</small><em>{item.rationale}</em></span></button></th>
                       <td className="brand-column"><span className={`coverage coverage-${item.brandCoverage}`} title={item.brandEvidence ? `${brandMeta.label}: ${item.brandEvidence}` : brandMeta.label} aria-label={brandMeta.label}><i><CoverageIcon coverage={item.brandCoverage}/></i></span></td>
                       {competitorResult.competitors.map((source) => { const coverage = item.coverage[source.id] ?? "unknown"; const meta = competitorCoverageMeta[coverage]; const evidence = item.coverageEvidence?.[source.id]; return <td key={source.id}><span className={`coverage coverage-${coverage}`} title={evidence ? `${meta.label}: ${evidence}` : meta.label} aria-label={meta.label}><i><CoverageIcon coverage={coverage}/></i></span></td>; })}
                     </tr>;
@@ -7624,7 +7624,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
             <div className="competitor-insights-grid">
               <article>
                 <span>Что стоит учесть</span><h3>Что читатель ожидает увидеть</h3>
-                <div>{competitorResult.commonTopics.length ? competitorResult.commonTopics.map((item) => <p key={item}><i>✓</i>{item}</p>) : <p><i>·</i>Недостаточно доступных страниц для общего вывода</p>}</div>
+                <div>{competitorResult.commonTopics.length ? competitorResult.commonTopics.map((item) => <p key={item}><i className="icon-mark" aria-hidden="true"><Check size={14} aria-hidden="true"/></i>{item}</p>) : <p><i>·</i>Недостаточно доступных страниц для общего вывода</p>}</div>
                 <small>Это базовые темы для полноценного ответа на запрос.</small>
               </article>
               {competitorResult.gaps.length > 0 && <article className="competitor-opportunity-card">
@@ -7984,8 +7984,8 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                   <h3 className="kb-title field-label-help">КЛИО разложит темы по отдельным статьям<HelpTip label="КЛИО разложит темы по отдельным статьям" text="Если вы пришли из раздела с запросами, КЛИО возьмёт все найденные направления. Каждая будущая статья будет отвечать на один понятный вопрос читателя — без смешения тем."/></h3>
                   <label className="kb-field"><span className="kb-label">Тема или фокус <small>необязательно</small></span><WorkspaceInput value={contentPlanQuery} onChange={(event) => { const next = event.target.value; setContentPlanQuery(next); setContentPlanNeedsRefresh(true); setContentPlanError(""); persistContentPlan({ query: next, needsRefresh: true }); }} placeholder="Оставьте пустым для общего плана по вашему бизнесу" autoComplete="off"/></label>
                   <div className="kb-basis content-plan-basis-actions">
-                    <button type="button" className={brandPlanBasisSelected ? "is-active" : ""} aria-pressed={brandPlanBasisSelected} onClick={useBrandForPlan} disabled={!useBrand || !foundationReady}><Icon name="arrow"/> По профилю бренда{brandPlanBasisSelected && <b aria-label="Выбрано">✓</b>}</button>
-                    <button type="button" className={semanticPlanBasisSelected ? "is-active" : ""} aria-pressed={semanticPlanBasisSelected} onClick={applyCurrentSemanticsForPlan} disabled={!semanticAnalysisReady} title={semanticAnalysisReady ? undefined : "Сначала найдите запросы в модуле «Семантика»"}><Icon name="arrow"/> Из найденных тем{semanticPlanBasisSelected && <b aria-label="Выбрано">✓</b>}</button>
+                    <button type="button" className={brandPlanBasisSelected ? "is-active" : ""} aria-pressed={brandPlanBasisSelected} onClick={useBrandForPlan} disabled={!useBrand || !foundationReady}><Icon name="arrow"/> По профилю бренда{brandPlanBasisSelected && <b className="icon-mark" aria-hidden="true"><Check size={14} aria-hidden="true"/></b>}</button>
+                    <button type="button" className={semanticPlanBasisSelected ? "is-active" : ""} aria-pressed={semanticPlanBasisSelected} onClick={applyCurrentSemanticsForPlan} disabled={!semanticAnalysisReady} title={semanticAnalysisReady ? undefined : "Сначала найдите запросы в модуле «Семантика»"}><Icon name="arrow"/> Из найденных тем{semanticPlanBasisSelected && <b className="icon-mark" aria-hidden="true"><Check size={14} aria-hidden="true"/></b>}</button>
                     <HelpTip label="Из найденных тем" text={semanticAnalysisReady
                       ? "Нажмите «Из найденных тем», чтобы использовать карту запросов. Без неё КЛИО расширит план вокруг отрасли, задач аудитории и уместных сезонных поводов."
                       : <>Кнопка «Из найденных тем» включится, когда в модуле <button type="button" className="inline-text-link" onClick={() => openModule("semantics")}>«Семантика»</button> будут найдены реальные запросы — оттуда их можно передать сюда. Без них КЛИО расширит план вокруг отрасли, задач аудитории и уместных сезонных поводов.</>}/>
@@ -8068,7 +8068,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                     const statusClass = item.status === "Готово" ? "done" : item.status === "В работе" ? "work" : "plan";
                     return <article className={`content-plan-item status-${statusClass} ${expanded ? "is-expanded" : ""}`} key={item.id}>
                       <div className="content-plan-item-main">
-                        <label className={`content-plan-select ${selectedPlanItemIds.includes(item.id) ? "is-selected" : ""}`}><WorkspaceInput type="checkbox" checked={selectedPlanItemIds.includes(item.id)} onChange={() => togglePlanItemSelection(item.id)}/><i>{selectedPlanItemIds.includes(item.id) ? "✓" : ""}</i><span>Выбрать</span></label>
+                        <label className={`content-plan-select ${selectedPlanItemIds.includes(item.id) ? "is-selected" : ""}`}><WorkspaceInput type="checkbox" checked={selectedPlanItemIds.includes(item.id)} onChange={() => togglePlanItemSelection(item.id)}/><i className="icon-mark" aria-hidden="true">{selectedPlanItemIds.includes(item.id) && <Check size={14} aria-hidden="true"/>}</i><span>Выбрать</span></label>
                         <span className="content-plan-index">{String(originalIndex + 1).padStart(2, "0")}</span>
                         <div className="content-plan-item-copy">
                           <div><span>{item.cluster}</span><i>{item.format}</i><i>{item.pillar}</i><i>{item.intent}</i><i>{item.stage}</i><em className={`priority-${item.priority === "Высокий" ? "high" : item.priority === "Средний" ? "medium" : "extra"}`}>{item.priority}</em></div>
@@ -8107,7 +8107,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                 </div>
 
                 {planReplacementOpen && <section className="content-plan-replacement" aria-label="Замена выбранных тем">
-                  <div className="content-plan-replacement-head"><div><span>Точечная замена</span><h3>Новые варианты только для выбранных тем</h3><p>Один запрос заменяет до пяти тем и расходует одно редакторское действие.</p></div><button type="button" onClick={() => { setPlanReplacementOpen(false); setPlanReplacements([]); setPlanReplacementError(""); }} aria-label="Закрыть замену">×</button></div>
+                  <div className="content-plan-replacement-head"><div><span>Точечная замена</span><h3>Новые варианты только для выбранных тем</h3><p>Один запрос заменяет до пяти тем и расходует одно редакторское действие.</p></div><button type="button" className="icon-only-button" onClick={() => { setPlanReplacementOpen(false); setPlanReplacements([]); setPlanReplacementError(""); }} aria-label="Закрыть замену"><X size={18} aria-hidden="true"/></button></div>
                   <div className="content-plan-replacement-options"><span>Что изменить</span><div>{["Другой ракурс", "Исключить похожие темы", "Более продающая тема", "Другой формат"].map((option) => <button type="button" className={planReplacementPreference === option ? "active" : ""} onClick={() => setPlanReplacementPreference(option)} key={option}>{option}</button>)}</div></div>
                   <label className="content-plan-replacement-comment"><span>Дополнительное пожелание · необязательно</span><AutoTextarea rows={2} value={planReplacementComment} onChange={(event) => setPlanReplacementComment(event.target.value)} placeholder="Например: больше практических тем для аудитории 45+"/></label>
                   {planReplacementError && <p className="generation-error" role="alert">{planReplacementError}</p>}
@@ -8128,7 +8128,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                 <div className="adaptation-card-head"><div><span>01 / Ваш текст</span><h3 className="field-label-help">Дайте словам новую форму<HelpTip label="Вставьте готовый текст" text="Поле увеличивается вместе с текстом, а для длинного материала включает внутреннюю прокрутку. Исходник не перезаписывается."/></h3></div><b>{adaptationSource.trim().length.toLocaleString("ru-RU")} знаков</b></div>
                 <label className="adaptation-source-field"><AutoTextarea aria-label="Исходный текст для редактуры" className="adaptation-source-textarea" rows={10} value={adaptationSource} onChange={(event) => setAdaptationSource(event.target.value)} placeholder="Вставьте статью, пост, описание услуги или другой готовый материал…"/></label>
 
-                <details className="text-desk-settings"><summary>Уточнения к тексту <span>+</span></summary>
+                <details className="text-desk-settings"><summary>Уточнения к тексту <span className="icon-mark" aria-hidden="true"><Plus size={14} aria-hidden="true"/></span></summary>
                 <label className="adaptation-field"><span>Ключевые фразы <small>необязательно</small></span><AutoTextarea rows={2} value={adaptationKeywords} onChange={(event) => setAdaptationKeywords(event.target.value)} placeholder="Например: санаторий в Карелии, восстановление"/></label>
                 <label className="adaptation-field"><span>Комментарий редактору <small>необязательно</small></span><AutoTextarea rows={2} value={adaptationInstructions} onChange={(event) => setAdaptationInstructions(event.target.value)} placeholder="Что важно сохранить, убрать или подчеркнуть"/></label>
 
@@ -8157,7 +8157,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                   <AutoTextarea className="adaptation-result-title" rows={1} value={adaptationResult.title} onChange={(event) => setAdaptationResult((current) => current ? { ...current, title: event.target.value } : current)} aria-label="Заголовок адаптированного текста"/>
                   <AutoTextarea className="adaptation-result-body" value={adaptationResult.body} onChange={(event) => setAdaptationResult((current) => current ? { ...current, body: event.target.value } : current)} aria-label="Адаптированный текст"/>
                   <div className="adaptation-seo-fields"><label><span className="seo-field-label"><b>SEO‑заголовок</b></span><AutoTextarea rows={1} value={adaptationResult.metaTitle} onChange={(event) => setAdaptationResult((current) => current ? { ...current, metaTitle: event.target.value } : current)}/><button type="button" className="seo-field-copy" onClick={() => copyPlainText(adaptationResult.metaTitle, "SEO‑заголовок")}><Icon name="copy"/> Копировать</button></label><label><span className="seo-field-label"><b>Метаописание</b></span><AutoTextarea rows={2} value={adaptationResult.metaDescription} onChange={(event) => setAdaptationResult((current) => current ? { ...current, metaDescription: event.target.value } : current)}/><button type="button" className="seo-field-copy" onClick={() => copyPlainText(adaptationResult.metaDescription, "Метаописание")}><Icon name="copy"/> Копировать</button></label></div>
-                  <aside className="adaptation-changes"><span>Что изменено</span><div>{adaptationResult.changes.map((item) => <p key={item}><i>✓</i>{item}</p>)}</div></aside>
+                  <aside className="adaptation-changes"><span>Что изменено</span><div>{adaptationResult.changes.map((item) => <p key={item}><i className="icon-mark" aria-hidden="true"><Check size={14} aria-hidden="true"/></i>{item}</p>)}</div></aside>
                   <div className="adaptation-result-footer"><span>Новая версия автоматически сохранена в «Материалы»</span><div><button type="button" className="button ghost" onClick={copyAdaptation}><Icon name="copy"/> Копировать</button><button type="button" className="button ghost" onClick={() => void openPublicationDraft({ title: adaptationResult.title, body: [adaptationResult.subtitle, adaptationResult.body].filter(Boolean).join("\n\n"), generationId: generatedArchiveId })}>В публикацию</button><button type="button" className="button ghost" onClick={() => prepareImageGeneration(generatedArchiveId ? { generationId: generatedArchiveId } : { text: buildArticleImagePrompt(adaptationResult.title, adaptationResult.subtitle, adaptationResult.body) }, buildArticleImagePrompt(adaptationResult.title, adaptationResult.subtitle, adaptationResult.body), adaptationResult.title)}>Создать картинку</button><button type="button" className="button ghost" onClick={() => prepareImageGeneration({ text: buildArticleCarouselSource(adaptationResult.title, adaptationResult.subtitle, adaptationResult.body) }, buildArticleCarouselSource(adaptationResult.title, adaptationResult.subtitle, adaptationResult.body), adaptationResult.title, "carousel")}>Создать карусель</button></div></div>
                 </> : <KlioTextManuscript source={adaptationSource} plan={activeAdaptationPlan} busy={adaptationBusy}/> }
               </article>
@@ -8177,9 +8177,9 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
                     {channel.avatarUrl ? <Image unoptimized width={28} height={28} src={channel.avatarUrl} alt=""/> : <i>{channel.platform === "vk" ? "VK" : "TG"}</i>}
                     <b>{channel.label}</b>
                     {channel.platform === "vk" && (channel.vkPhotoReady
-                      ? <em className="publications-channel-chip-photo" title="Изображения публикуются как настоящие фото VK">фото ✓</em>
+                      ? <em className="publications-channel-chip-photo" title="Изображения публикуются как настоящие фото VK">фото <span className="icon-mark" aria-hidden="true"><Check size={12} aria-hidden="true"/></span></em>
                       : <a className="publications-channel-chip-photo-connect" href={`/api/auth/vk/publish/start?channelId=${encodeURIComponent(channel.id)}`} title="Войти через VK, чтобы изображения публиковались как настоящие фото, а не документы">+ фото</a>)}
-                    <button type="button" onClick={() => void removePubChannel(channel.id, channel.label)} aria-label={`Отключить канал «${channel.label}»`}>×</button>
+                    <button type="button" className="icon-only-button" onClick={() => void removePubChannel(channel.id, channel.label)} aria-label={`Отключить канал «${channel.label}»`}><X size={12} aria-hidden="true"/></button>
                   </span>)}
                   <span className="publications-channel-limit">{pubChannels.length} из {pubChannelLimit} {pubChannelLimit === 1 ? "канала" : "каналов"} на тарифе «{workspaceAccount.planName}»</span>
                 </div>
@@ -8280,7 +8280,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
         <div className="social-content-board" aria-label="Пример подготовки публикации для соцсетей">
           <div className="social-content-board-head"><span><i/>Соцсети / новый выпуск</span><b>готово к публикации</b></div>
           <div className="social-post-card">
-            <div className="social-post-card-top"><span className="social-post-platform">TG</span><span>Сегодня · 10:00</span><i>✓</i></div>
+            <div className="social-post-card-top"><span className="social-post-platform">TG</span><span>Сегодня · 10:00</span><i className="icon-mark" aria-hidden="true"><Check size={14} aria-hidden="true"/></i></div>
             <h3>Как оставаться на виду, когда у бизнеса много задач</h3>
             <p>КЛИО превращает одну идею в понятный пост, который можно сразу отправить аудитории.</p>
             <div className="social-post-image"><span>Визуал<br/>готов</span><i>✦</i></div>
@@ -8327,7 +8327,7 @@ export default function TextoraExperience({ workspace = false }: { workspace?: b
 
     <section className="modules section" id="modules">
       <div className="section-heading"><div><p className="kicker">Глава 02 / Полный цикл</p><h2>Не просто генерация.<br/><em>Система контента<span className="klio-mark-dot">.</span></em></h2></div><p>Каждый модуль связан с остальными: данные компании и поисковой выдачи переходят в статьи, контент‑план и материалы для разных площадок.</p></div>
-      <div className="module-grid">{modules.map(([number, moduleTitle, text]) => { const active = ["01", "02", "03", "04", "05", "06"].includes(number); const displayText = number === "01" ? "Опишите компанию, добавьте сайт и примеры текстов. КЛИО определит аудиторию, сильные стороны, услуги и тон коммуникации — материалы будут звучать как ваш бренд." : text; return <article className={active ? "module-active" : ""} key={number}><span>{number}</span>{active && <b className="module-state">Уже доступно</b>}<div className="module-icon">{number === "01" ? "Aa" : number === "02" ? "↗" : number === "03" ? "▦" : number === "04" ? "✦" : number === "05" ? "25" : "✓"}</div><h3>{moduleTitle}</h3><p>{displayText}</p><button type="button" onClick={() => openLandingModule(number)}>Протестировать ↗</button></article>; })}</div>
+      <div className="module-grid">{modules.map(([number, moduleTitle, text]) => { const active = ["01", "02", "03", "04", "05", "06"].includes(number); const displayText = number === "01" ? "Опишите компанию, добавьте сайт и примеры текстов. КЛИО определит аудиторию, сильные стороны, услуги и тон коммуникации — материалы будут звучать как ваш бренд." : text; return <article className={active ? "module-active" : ""} key={number}><span>{number}</span>{active && <b className="module-state">Уже доступно</b>}<div className="module-icon">{number === "01" ? "Aa" : number === "02" ? "↗" : number === "03" ? "▦" : number === "04" ? "✦" : number === "05" ? "25" : <Check size={16} aria-hidden="true"/>}</div><h3>{moduleTitle}</h3><p>{displayText}</p><button type="button" onClick={() => openLandingModule(number)}>Протестировать ↗</button></article>; })}</div>
     </section>
 
     <section className="use-cases section" id="cases">

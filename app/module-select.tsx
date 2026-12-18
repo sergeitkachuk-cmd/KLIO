@@ -1,5 +1,7 @@
 "use client";
 
+import { Check } from "lucide-react";
+
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { HelpTip } from "./help-tip";
@@ -156,7 +158,7 @@ export function ModuleSelect({ label, value, options, onChange, help, variant, d
          trigger regardless of how tall the content turns out to be. */
       <div id={listId} className={`module-select-list ${variantClass}`} role="listbox" aria-label={label} ref={listRef} onKeyDown={(event) => handleListboxKeyDown(event, listRef.current, () => setOpen(false), triggerRef.current)} style={{ position: "fixed", top: menuRect.top, bottom: menuRect.bottom, left: menuRect.left, width: menuRect.width, maxHeight: menuRect.maxHeight }}>
         {options.map((item) => <button data-listbox-value={item.value} type="button" role="option" tabIndex={-1} aria-selected={item.value === value} className={item.value === value ? "active" : ""} onClick={() => { onChange(item.value); setOpen(false); triggerRef.current?.focus(); }} key={item.value}>
-          <span>{item.label}</span><em>{item.value === value ? "✓" : ""}</em>
+          <span>{item.label}</span><em className="icon-mark" aria-hidden="true">{item.value === value && <Check size={14} aria-hidden="true"/>}</em>
         </button>)}
       </div>,
       document.body,

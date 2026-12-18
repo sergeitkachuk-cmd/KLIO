@@ -3,7 +3,7 @@
 import { SiteToggle } from "./site-toggle";
 
 import { useCallback, useEffect, useEffectEvent, useId, useRef, useState, useSyncExternalStore } from "react";
-import { Building2, FolderClosed, CalendarDays, Plus, ArrowUpRight, History, UserRound } from "lucide-react";
+import { Building2, FolderClosed, CalendarDays, Plus, ArrowUpRight, History, UserRound, X, Menu, ChevronDown } from "lucide-react";
 import { DialogueRailToggle } from "./dialogue-rail-toggle";
 import { DialogueAssistantThread } from "./dialogue-assistant-thread";
 import { DialogueStudioActions, DialogueStudioAgents, DialogueStudioBar, DialogueStudioFiles } from "./dialogue-studio";
@@ -536,12 +536,12 @@ function NativeWorkspace(props: DialogueWorkspaceProps) {
         <div className="klio-chatkit-rail-head">
           <span className="klio-glass-rail-caption">Ваше пространство</span>
           {props.onRailToggle && <DialogueRailToggle collapsed={Boolean(props.railCollapsed)} onToggle={() => { setBrandMenuOpen(false); props.onRailToggle?.(); }}/>}
-          <button className="klio-chatkit-close-rail"
+          <button className="klio-chatkit-close-rail icon-only-button"
             type="button"
             aria-label="Закрыть меню"
             onClick={() => setRailOpen(false)}
           >
-            ×
+            <X size={16} aria-hidden="true" strokeWidth={2.5}/>
           </button>
         </div>
         <button
@@ -594,7 +594,7 @@ function NativeWorkspace(props: DialogueWorkspaceProps) {
             >
               <i>{props.brandLogoUrl ? <span className="klio-chatkit-brand-logo" style={{ backgroundImage: `url("${props.brandLogoUrl}"), linear-gradient(145deg, #dce5f5 0%, #bfcee7 52%, #aebfdd 100%)` }} /> : (props.brandName || "Л").trim().charAt(0).toUpperCase()}</i>
               <span title={props.brandName || "Личное пространство"}>{props.brandName || "Личное пространство"}</span>
-              <em aria-hidden="true">⌄</em>
+              <em className="icon-mark" aria-hidden="true"><ChevronDown size={12} aria-hidden="true"/></em>
             </button>
             {brandMenuOpen && <div id={brandMenuId} className="klio-chatkit-brand-options">
               {props.brands.length > 0 && <div role="listbox" aria-label="Выберите бизнес">
@@ -621,11 +621,11 @@ function NativeWorkspace(props: DialogueWorkspaceProps) {
         <div className="klio-chatkit-toolbar">
         <button
           type="button"
-          className="klio-chatkit-mobile-menu"
+          className="klio-chatkit-mobile-menu icon-only-button"
           aria-label="Открыть меню КЛИО"
           onClick={() => setRailOpen(true)}
         >
-          ☰
+          <Menu size={16} aria-hidden="true"/>
         </button>
           <DialogueStudioBar brandName={props.brandName} brandId={props.brandId} brands={props.brands} disabled={snapshot.sending || actionBusy} tool={activeTool}
             onBrandChange={props.onBrandChange} onManageBrands={() => props.onNavigate("brand")} onNew={() => void startNewThread()} onTool={chooseTool}/>
@@ -644,8 +644,8 @@ function NativeWorkspace(props: DialogueWorkspaceProps) {
               } else { void session.refresh(); setNotice("Обновляю результаты диалога. Выберите материал ещё раз."); }
             }}
           />
-          <button className="klio-chatkit-history-button" type="button" aria-label="История диалогов" title="История диалогов" disabled={!chatReady} onClick={() => void openRecentThread()}>
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 11a9 9 0 1 1 3 7M3 4v7h7M12 7v5l3 2" /></svg>
+          <button className="klio-chatkit-history-button icon-only-button" type="button" aria-label="История диалогов" title="История диалогов" disabled={!chatReady} onClick={() => void openRecentThread()}>
+            <History size={20} aria-hidden="true"/>
           </button>
           <DialogueStudioActions disabled={!chatReady} onHistory={() => void openRecentThread()} onPublications={() => props.onNavigate("publications")} onMaterials={() => props.onNavigate("history")} onBrand={() => props.onNavigate("brand")}/>
         </div>
