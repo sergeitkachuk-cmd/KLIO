@@ -19,7 +19,7 @@
   background:var(--ui-tray); box-shadow:none;
 }
 :root .workspace-shell.is-dialogue .klio-glass .klio-chatkit-rail>nav>button {
-  gap:11px; min-height:41px; padding:9px 12px; border:0!important; border-radius:19px;
+  gap:11px; min-height:41px; padding:9px 12px; border:0!important; border-radius:999px;
   background:transparent!important; color:var(--ui-muted)!important; font-size:12px; font-weight:450;
   transform:none!important; transition:background .2s,color .2s;
 }
@@ -33,7 +33,8 @@
 :root .workspace-shell.is-dialogue .klio-glass .klio-glass-new-icon { display:grid; place-items:center; width:29px; height:29px; border:0!important; border-radius:50%; background:var(--glass-selected-surface)!important; color:var(--glass-selected-ink)!important; }
 :root .workspace-shell.is-dialogue .klio-glass .klio-glass-new-icon svg { width:17px; height:17px; stroke-width:1.7; }
 /* Recent conversations are rows, with no nested beveled frames. */
-:root .workspace-shell.is-dialogue .klio-glass .klio-chatkit-recent li { border-color:transparent; border-radius:14px; background:transparent; }
+:root .workspace-shell.is-dialogue .klio-glass .klio-chatkit-recent li { border-color:transparent; border-radius:999px; background:transparent; }
+:root .workspace-shell.is-dialogue .klio-glass .klio-chatkit-recent .klio-chatkit-thread-open { border-radius:inherit; }
 :root .workspace-shell.is-dialogue .klio-glass .klio-chatkit-recent li:is(:hover,:focus-within),
 :root .workspace-shell.is-dialogue .klio-glass .klio-chatkit-recent li:has([aria-current="page"]) { background:var(--glass-control); border-color:transparent; }
 :root .workspace-shell.is-dialogue .klio-glass .klio-chatkit-recent :is(.klio-chatkit-thread-open,.klio-chatkit-thread-more,.klio-chatkit-all-history) { background:transparent!important; border-color:transparent!important; box-shadow:none!important; }
